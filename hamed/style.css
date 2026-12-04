@@ -130,7 +130,6 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   #section-work .exp-group:first-child{margin-top:0}
   #section-work .work{padding:59px 0 0}
   .entry-logo{height:calc(var(--logo-h,32px) * 0.6);margin-bottom:11px}
-  #fanengagement .entry-logo{width:323px;height:auto}
   .work-role{margin-top:8px}
   .work-desc{margin-top:5px}
   .duty-toggle{font-size:13px;margin-top:6px}
