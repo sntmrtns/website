@@ -129,7 +129,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   #section-work .exp-group{font-size:17px;margin:44px 0 10px}
   #section-work .exp-group:first-child{margin-top:0}
   #section-work .work{padding:59px 0 0}
-  .entry-logo{height:calc(var(--logo-h,32px) * 0.6);margin-bottom:11px}
+  .entry-logo{height:calc(var(--logo-h,32px) * 0.8);margin-bottom:11px}
   .work-role{margin-top:8px}
   .work-desc{margin-top:5px}
   .duty-toggle{font-size:13px;margin-top:6px}
@@ -153,6 +153,10 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   #lightbox img{width:80vw;height:auto;max-height:90vh}
   #lb-prev,#lb-next{padding:12px;justify-self:auto;margin:0}
   #lb-close{right:20px;height:84px;width:34px}
+}
+
+@media(max-width:600px){
+  .entry-logo{height:calc(var(--logo-h,32px) * 0.6)}
 }
 
 @media print{
