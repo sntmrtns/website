@@ -344,6 +344,9 @@
     rows.forEach(row => {
       const rowEl = document.createElement('div');
       rowEl.className = 'photos-row';
+      // Rows, videos and music tracks take no room until they start loading, so the
+      // page can't be scrolled into empty space below what has come in.
+      rowEl.style.display = 'none';
       const ratios = row.map(([, ratio]) => ratio);
       const missing = (ROW_SIZE - row.length) * ratios.reduce((sum, r) => sum + r, 0) / row.length;
       rowEl.style.aspectRatio = ratios.reduce((sum, r) => sum + r, 0) + missing;
@@ -353,7 +356,10 @@
         const img = zoomableImage(dir + name, label + ' ' + ++n + ' of ' + items.length);
         cell.appendChild(img);
         rowEl.appendChild(cell);
-        queueLoad(section, 'image', done => loadImage(img, done));
+        queueLoad(section, 'image', done => {
+          rowEl.style.display = '';
+          loadImage(img, done);
+        });
       });
       if (missing) {
         const spacer = document.createElement('div');
@@ -375,11 +381,13 @@
       iframe.title = v.title;
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
+      iframe.style.display = 'none';
       box.appendChild(iframe);
       let started = false;
       const mount = done => {
         if (started) return done();
         started = true;
+        iframe.style.display = '';
         revealEmbed(iframe, 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg', i < 2 && leadGate('videos', i));
         iframe.addEventListener('ready', done, { once: true });
         setTimeout(done, EMBED_SLOT_MS);
