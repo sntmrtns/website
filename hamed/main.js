@@ -437,11 +437,17 @@
       poster.src = track.poster;
     };
 
+    // The last group takes no room until each of its tracks starts loading, so the
+    // page can't be scrolled into empty space. The groups above keep their room so
+    // the jump buttons still land on their headings.
+    const groups = Object.entries(music);
     let leadCount = 0;
-    Object.entries(music).forEach(([group, tracks]) => {
+    groups.forEach(([group, tracks], g) => {
       const box = document.getElementById('gridbox-' + group);
+      const grow = g === groups.length - 1;
       tracks.forEach(track => {
         const cell = document.createElement('div');
+        cell.hidden = grow;
         box.appendChild(cell);
         const el = track.video ? videoCell(track) : scFrame(track);
         cell.appendChild(el);
@@ -450,6 +456,7 @@
         const load = done => {
           if (started) return done();
           started = true;
+          cell.hidden = false;
           (track.video ? mountVideo : mount)(el, track, done, rank);
         };
         queueLoad('music', 'embed', load);
