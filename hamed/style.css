@@ -71,12 +71,12 @@ iframe.fade{opacity:.01;will-change:opacity}
 .photos-row div{min-width:0;overflow:hidden}
 .photos-row img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 
-.videobox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:100px}
+.videobox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px;padding-bottom:100px}
 .videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 /* Each line is only as tall as its capitals, so any gap added here is exactly what shows. */
-.video-caption{margin:16px 0 0;line-height:.75}
+.video-caption{margin:12px 0 0;line-height:.75}
 .video-caption span{display:block}
-.video-caption span:first-child{margin-bottom:12px;font-weight:600;text-transform:uppercase}
+.video-caption span:first-child{margin-bottom:8px;font-weight:600;text-transform:uppercase}
 
 .music{margin-bottom:7px}
 .personal,.production{margin-bottom:77px}
@@ -141,7 +141,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .photos{margin-bottom:0}
   .photos-row{gap:15px;margin-bottom:15px}
   .photos-row:last-child{margin-bottom:0}
-  .videobox{grid-template-columns:1fr;gap:24px;padding-bottom:0}
+  .videobox{grid-template-columns:1fr;gap:48px;padding-bottom:0}
   .music{margin-bottom:0}
   .personal,.production{margin-bottom:0;padding-bottom:24px}
   .personal{margin-top:0}
