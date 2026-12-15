@@ -74,9 +74,9 @@ iframe.fade{opacity:.01;will-change:opacity}
 .videobox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:100px}
 .videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 /* Each line is only as tall as its capitals, so any gap added here is exactly what shows. */
-.video-caption{margin:12px 0 0;line-height:.75}
+.video-caption{margin:16px 0 0;line-height:.75}
 .video-caption span{display:block}
-.video-caption span:first-child{margin-bottom:8px;font-weight:600;text-transform:uppercase}
+.video-caption span:first-child{margin-bottom:12px;font-weight:600;text-transform:uppercase}
 
 .music{margin-bottom:7px}
 .personal,.production{margin-bottom:77px}
