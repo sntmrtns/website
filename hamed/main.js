@@ -28,7 +28,7 @@
   const videos = [
     hosted('Roxie - LostFile', 153),
     hosted('NOT A HUMAN - 2025-12-17', 153, 'Shot, Edited', ''),
-    hosted('sneak - THEY NEVER COMING BACK', 153),
+    hosted('sneak - THEY NEVER COMING BACK', 153, 'Shot, Edited'),
     hosted('sneak - OK BOOL', 150),
     hosted('sneak - OK WITH IT', 150, 'Edited, Coloured'),
     hosted('sneak - PUT DA CUP DOWN', 123),
