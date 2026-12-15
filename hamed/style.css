@@ -71,13 +71,13 @@ iframe.fade{opacity:.01;will-change:opacity}
 .photos-row div{min-width:0;overflow:hidden}
 .photos-row img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 
-.videobox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:40px 25px;padding-bottom:100px}
+.videobox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:0;padding-bottom:100px}
 .videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
-.video-caption{margin:13px 0 0;line-height:1.5}
+/* Each line is only as tall as its capitals, so any gap added here is exactly what shows.
+   The bottom padding is just room for the tail of the commas. */
+.video-caption{margin:0;padding-bottom:.15em;line-height:.75}
 .video-caption span{display:block}
 .video-caption span:first-child{font-weight:600;text-transform:uppercase}
-/* At -0.75em the two lines touch; the rest is the gap between them. */
-.video-caption span:last-child{margin-top:calc(13px - 0.75em)}
 
 .music{margin-bottom:7px}
 .personal,.production{margin-bottom:77px}
@@ -142,8 +142,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .photos{margin-bottom:0}
   .photos-row{gap:15px;margin-bottom:15px}
   .photos-row:last-child{margin-bottom:0}
-  .videobox{grid-template-columns:1fr;gap:28px;padding-bottom:0}
-  .video-caption{margin-top:8px}
+  .videobox{grid-template-columns:1fr;gap:0;padding-bottom:0}
   .music{margin-bottom:0}
   .personal,.production{margin-bottom:0;padding-bottom:24px}
   .personal{margin-top:0}
