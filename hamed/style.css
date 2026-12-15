@@ -17,7 +17,7 @@ p{font-size:16px}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 .site-root{display:flex;max-width:2560px;margin:0 auto}
-.header{width:185px;margin-left:clamp(32px,3.9vw,100px);padding-top:clamp(48px,3.9vw,100px);position:sticky;top:0;height:100%}
+.header{width:185px;margin-left:clamp(32px,3.9vw,100px);margin-left:round(clamp(32px,3.9vw,100px),1px);padding-top:clamp(48px,3.9vw,100px);position:sticky;top:0;height:100%}
 .logo-box,.nav,.sub-btns{display:flex;flex-direction:column}
 .logo-box{width:fit-content;margin-bottom:89px}
 .logo{width:155px;margin-bottom:44px}
@@ -34,6 +34,11 @@ p{font-size:16px}
 
 .main{flex:1;min-width:0;align-self:flex-start}
 .content{position:relative;margin:clamp(48px,3.9vw,100px) clamp(32px,3.9vw,100px) 0 clamp(40px,5.86vw,150px)}
+/* Whole pixels only: Safari leaves a sliver of the previous tab's images behind when
+   this edge falls partway through a pixel. */
+@supports(width:round(1.5px,1px)){
+  .content{margin-right:round(clamp(32px,3.9vw,100px),1px);margin-left:round(clamp(40px,5.86vw,150px),1px)}
+}
 .content h2{margin:0 0 20px;text-transform:uppercase}
 .href-section{scroll-margin-top:94px}
 
@@ -75,8 +80,8 @@ iframe.fade{opacity:.01;will-change:opacity}
 .video-caption{margin:13px 0 0;line-height:1.5}
 .video-caption span{display:block}
 .video-caption span:first-child{font-weight:600;text-transform:uppercase}
-/* At -0.7em the two lines touch; the rest is the gap between them. */
-.video-caption span:last-child{margin-top:calc(6.5px - 0.7em)}
+/* At -0.75em the two lines touch; the rest is the gap between them. */
+.video-caption span:last-child{margin-top:calc(13px - 0.75em)}
 
 .music{margin-bottom:7px}
 .personal,.production{margin-bottom:77px}
