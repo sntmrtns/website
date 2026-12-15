@@ -27,10 +27,6 @@ p{font-size:16px}
 .btn[aria-current="page"]{text-transform:uppercase;font-weight:600;pointer-events:none}
 .sub-btns{margin:-13px 0 13px 25px}
 .sub-btns .btn{margin-bottom:15px}
-.socials{display:flex;gap:24px;margin-top:68px}
-.social{display:block;color:inherit;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
-.social:hover{opacity:0.6}
-.social svg{display:block;width:20px;height:20px;fill:currentColor}
 
 .main{flex:1;min-width:0;align-self:flex-start}
 .content{position:relative;margin:clamp(48px,3.9vw,100px) clamp(32px,3.9vw,100px) 0 clamp(40px,5.86vw,150px)}
@@ -120,8 +116,6 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 .mobile-nav-links{display:flex;flex-direction:column}
 .mobile-nav-btn{padding:20px 0;border-bottom:1px solid #1c1c1c;font-size:17px;text-align:left}
 .mobile-nav-btn[aria-current="page"]{text-transform:uppercase;font-weight:600}
-.mobile-socials{flex-direction:row;gap:28px;margin-top:48px}
-.mobile-socials .social{padding:12px;margin:-12px}
 
 @media(max-width:1575px){
   .site-root{max-width:none;margin:0}
