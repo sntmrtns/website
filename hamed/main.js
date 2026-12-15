@@ -13,12 +13,18 @@
   const videos = [
     {
       title: 'Roxie - LostFile',
-      video: 'https://media.sntmrtns.com/LostFile.mp4',
+      video: 'https://media.sntmrtns.com/Roxie%20-%20LostFile.mp4',
       type: 'video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"',
-      fallback: 'videos/lostfile.mp4',
-      poster: 'videos/lostfile.jpg',
+      fallback: 'https://media.sntmrtns.com/Roxie%20-%20LostFile%20(H.264).mp4',
+      poster: 'videos/roxie-lostfile.jpg',
     },
-    { title: 'NOT A HUMAN - 2025-12-17', id: 'H-WfeQ_srrU' },
+    {
+      title: 'NOT A HUMAN - 2025-12-17',
+      video: 'https://media.sntmrtns.com/NOT%20A%20HUMAN%20-%202025-12-17',
+      type: 'video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"',
+      fallback: 'https://media.sntmrtns.com/NOT%20A%20HUMAN%20-%202025-12-17%20(H.264)',
+      poster: 'videos/not-a-human-2025-12-17.jpg',
+    },
     { title: 'sneak - THEY NEVER COMING BACK', id: 'RZ7iZbF2BtQ' },
     { title: 'sneak - OK BOOL', id: 'RGavUVuHw20' },
     { title: 'sneak - OK WITH IT', id: 'qQ57vtbpJLw' },
