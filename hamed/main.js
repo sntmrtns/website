@@ -401,7 +401,11 @@
       const el = videoPlayer(v);
       const caption = document.createElement('p');
       caption.className = 'video-caption fade';
-      [v.title, v.credit].forEach(text => {
+      // "artist - song" leads with the song, "name - date" with the name.
+      const [first, second] = v.title.split(' - ');
+      const dated = /^\d{4}-/.test(second);
+      const lines = dated ? [first, second] : [second, first];
+      [lines[0], lines[1] + ' · ' + v.credit].forEach(text => {
         const span = document.createElement('span');
         span.textContent = text;
         caption.appendChild(span);
