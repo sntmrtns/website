@@ -71,7 +71,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 .photos-row div{min-width:0;overflow:hidden}
 .photos-row img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 
-.videobox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:0;padding-bottom:100px}
+.videobox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-bottom:100px}
 .videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 /* Each line is only as tall as its capitals, so any gap added here is exactly what shows.
    The bottom padding is just room for the tail of the commas. */
