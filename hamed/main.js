@@ -80,7 +80,7 @@
       { title: 'TyFontaine - downer', sc: '1800tyfontaine/downer' },
       { title: 'Destroy Lonely - Not Ok', sc: 'cantmockit/destroy-lonely-okay' },
       { title: 'Vagex - Long Time', sc: 'vagexsm/long-time-prod-hamed-cargo' },
-      { title: 'FaZe Clan - Introducing FaZe Kaysan Trailer', video: 'music/faze-kaysan-trailer.mp4', poster: 'music/faze-kaysan-trailer.webp' },
+      { title: 'FaZe Clan - Introducing FaZe Kaysan', credit: 'Instrumental', video: 'music/faze-kaysan-trailer.mp4', poster: 'music/faze-kaysan-trailer.webp' },
     ],
     mixing: [
       { title: "sneak - IT'S DIFFERENT NOW", sc: 'sneakties/its-different-now' },
@@ -246,6 +246,18 @@
     return video;
   }
 
+  function videoCaption(item) {
+    const caption = document.createElement('p');
+    caption.className = 'video-caption fade';
+    const [artist, name] = item.title.split(' - ');
+    [name, artist + ' · ' + item.credit].forEach(text => {
+      const span = document.createElement('span');
+      span.textContent = text;
+      caption.appendChild(span);
+    });
+    return caption;
+  }
+
   function mountVideo(video, item, done, gate) {
     const fadeIn = () => afterSectionEnter(video, () => video.classList.add('loaded'));
     const poster = new Image();
@@ -399,17 +411,9 @@
     const box = document.getElementById('videobox');
     videos.forEach((v, i) => {
       const el = videoPlayer(v);
-      const caption = document.createElement('p');
-      caption.className = 'video-caption fade';
-      const [artist, name] = v.title.split(' - ');
-      [name, artist + ' · ' + v.credit].forEach(text => {
-        const span = document.createElement('span');
-        span.textContent = text;
-        caption.appendChild(span);
-      });
       const card = document.createElement('div');
       card.hidden = true;
-      card.append(el, caption);
+      card.append(el, videoCaption(v));
       box.appendChild(card);
       let started = false;
       const mount = done => {
@@ -460,6 +464,7 @@
         box.appendChild(cell);
         const el = track.video ? videoPlayer(track) : scFrame(track);
         cell.appendChild(el);
+        if (track.video) cell.appendChild(videoCaption(track));
         let started = false;
         const rank = !track.video && leadCount < 2 ? leadCount++ : null;
         const load = done => {
