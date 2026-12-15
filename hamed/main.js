@@ -13,10 +13,11 @@
   // Full-quality HEVC originals, each with an H.264 copy for browsers that can't play
   // them. Files over 512 MB are stored without .mp4: Cloudflare tries to cache that
   // extension and sends the whole file when it is too big, which breaks seeking.
-  const hosted = (title, level, ext = '.mp4') => {
+  const hosted = (title, level, credit = 'Edited', ext = '.mp4') => {
     const url = name => 'https://media.sntmrtns.com/' + encodeURIComponent(name + ext);
     return {
       title,
+      credit,
       video: url(title),
       type: 'video/mp4; codecs="hvc1.1.6.L' + level + '.B0, mp4a.40.2"',
       fallback: url(title + ' (H.264)'),
@@ -26,7 +27,7 @@
 
   const videos = [
     hosted('Roxie - LostFile', 153),
-    hosted('NOT A HUMAN - 2025-12-17', 153, ''),
+    hosted('NOT A HUMAN - 2025-12-17', 153, 'Recorded, Edited', ''),
     hosted('sneak - THEY NEVER COMING BACK', 153),
     hosted('sneak - OK BOOL', 150),
     hosted('sneak - OK WITH IT', 150),
@@ -398,12 +399,16 @@
     const box = document.getElementById('videobox');
     videos.forEach((v, i) => {
       const el = videoPlayer(v);
-      const title = document.createElement('p');
-      title.className = 'video-title fade';
-      title.textContent = v.title;
+      const caption = document.createElement('p');
+      caption.className = 'video-caption fade';
+      [v.title, v.credit].forEach(text => {
+        const span = document.createElement('span');
+        span.textContent = text;
+        caption.appendChild(span);
+      });
       const card = document.createElement('div');
       card.hidden = true;
-      card.append(el, title);
+      card.append(el, caption);
       box.appendChild(card);
       let started = false;
       const mount = done => {
