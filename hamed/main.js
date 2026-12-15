@@ -80,7 +80,7 @@
       { title: 'TyFontaine - downer', sc: '1800tyfontaine/downer' },
       { title: 'Destroy Lonely - Not Ok', sc: 'cantmockit/destroy-lonely-okay' },
       { title: 'Vagex - Long Time', sc: 'vagexsm/long-time-prod-hamed-cargo' },
-      { title: 'FaZe Clan - Introducing FaZe Kaysan', credit: 'Instrumental', video: 'music/faze-kaysan-trailer.mp4', poster: 'music/faze-kaysan-trailer.webp' },
+      { title: 'FaZe Clan - Introducing FaZe Kaysan', video: 'music/faze-kaysan-trailer.mp4', poster: 'music/faze-kaysan-trailer.webp' },
     ],
     mixing: [
       { title: "sneak - IT'S DIFFERENT NOW", sc: 'sneakties/its-different-now' },
@@ -464,7 +464,6 @@
         box.appendChild(cell);
         const el = track.video ? videoPlayer(track) : scFrame(track);
         cell.appendChild(el);
-        if (track.video) cell.appendChild(videoCaption(track));
         let started = false;
         const rank = !track.video && leadCount < 2 ? leadCount++ : null;
         const load = done => {
