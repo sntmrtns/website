@@ -10,28 +10,30 @@
 
   document.addEventListener('contextmenu', e => e.preventDefault());
 
+  // Full-quality HEVC originals, each with an H.264 copy for browsers that can't play
+  // them. Files over 512 MB are stored without .mp4: Cloudflare tries to cache that
+  // extension and sends the whole file when it is too big, which breaks seeking.
+  const hosted = (title, level, ext = '.mp4') => {
+    const url = name => 'https://media.sntmrtns.com/' + encodeURIComponent(name + ext);
+    return {
+      title,
+      video: url(title),
+      type: 'video/mp4; codecs="hvc1.1.6.L' + level + '.B0, mp4a.40.2"',
+      fallback: url(title + ' (H.264)'),
+      poster: 'videos/' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg',
+    };
+  };
+
   const videos = [
-    {
-      title: 'Roxie - LostFile',
-      video: 'https://media.sntmrtns.com/Roxie%20-%20LostFile.mp4',
-      type: 'video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"',
-      fallback: 'https://media.sntmrtns.com/Roxie%20-%20LostFile%20(H.264).mp4',
-      poster: 'videos/roxie-lostfile.jpg',
-    },
-    {
-      title: 'NOT A HUMAN - 2025-12-17',
-      video: 'https://media.sntmrtns.com/NOT%20A%20HUMAN%20-%202025-12-17',
-      type: 'video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"',
-      fallback: 'https://media.sntmrtns.com/NOT%20A%20HUMAN%20-%202025-12-17%20(H.264)',
-      poster: 'videos/not-a-human-2025-12-17.jpg',
-    },
-    { title: 'sneak - THEY NEVER COMING BACK', id: 'RZ7iZbF2BtQ' },
-    { title: 'sneak - OK BOOL', id: 'RGavUVuHw20' },
-    { title: 'sneak - OK WITH IT', id: 'qQ57vtbpJLw' },
-    { title: 'sneak - PUT DA CUP DOWN', id: 'wTvThmhuT9k' },
-    { title: 'sneak - LET ME KNOW', id: 'gVdQ4hNLcPA' },
-    { title: 'sneak - VOORHEES', id: 'h1lCqAssywg' },
-    { title: 'sneak - HEAVEN ABOVE ME', id: '0q0bmCZTVdM' },
+    hosted('Roxie - LostFile', 153),
+    hosted('NOT A HUMAN - 2025-12-17', 153, ''),
+    hosted('sneak - THEY NEVER COMING BACK', 153),
+    hosted('sneak - OK BOOL', 150),
+    hosted('sneak - OK WITH IT', 150),
+    hosted('sneak - PUT DA CUP DOWN', 123),
+    hosted('sneak - LET ME KNOW', 150),
+    hosted('sneak - VOORHEES', 150),
+    hosted('sneak - HEAVEN ABOVE ME', 150),
   ];
 
   const photos = [
@@ -130,8 +132,6 @@
   const READY_SETTLE = 120;
   const EMBED_SLOT_MS = 6000;
   const ROW_SIZE = 3;
-  const POSTER_SETTLE = 400;
-  const POSTER_WAIT = 8000;
   const LEAD_DELAY = 1500;
   const SCROLL_KEYS = [' ', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'];
 
@@ -189,36 +189,29 @@
     document.querySelectorAll('video').forEach(v => { if (v !== keep) v.pause(); });
     document.querySelectorAll('iframe[src]').forEach(f => {
       if (f.contentWindow === keep) return;
-      const command = f.src.includes('youtube')
-        ? { event: 'command', func: 'pauseVideo', args: '' }
-        : { method: 'pause' };
-      f.contentWindow.postMessage(JSON.stringify(command), '*');
+      f.contentWindow.postMessage('{"method":"pause"}', '*');
     });
   }
 
   document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO') pauseAll(e.target); }, true);
 
-  const PLAYER_ORIGINS = ['https://w.soundcloud.com', 'https://www.youtube-nocookie.com', 'https://www.youtube.com'];
+  const PLAYER_ORIGIN = 'https://w.soundcloud.com';
 
   window.addEventListener('message', e => {
-    if (!PLAYER_ORIGINS.includes(e.origin) || !e.source) return;
+    if (e.origin !== PLAYER_ORIGIN || !e.source) return;
     let data = e.data;
     if (typeof data === 'string') {
       try { data = JSON.parse(data); } catch { return; }
     }
     if (!data || typeof data !== 'object') return;
-    if (data.method === 'ready' || data.event === 'onReady') {
+    if (data.method === 'ready') {
       const iframe = Array.from(document.querySelectorAll('iframe')).find(f => f.contentWindow === e.source);
       if (iframe && !iframe.dataset.ready) {
         iframe.dataset.ready = '1';
         iframe.dispatchEvent(new Event('ready'));
       }
-    }
-    if (data.method === 'ready') {
       e.source.postMessage(JSON.stringify({ method: 'addEventListener', value: 'play' }), e.origin);
-    } else if (data.method === 'play' ||
-               (data.event === 'onStateChange' && data.info === 1) ||
-               (data.event === 'infoDelivery' && data.info && data.info.playerState === 1)) {
+    } else if (data.method === 'play') {
       pauseAll(e.source);
     }
   });
@@ -228,24 +221,11 @@
     else fn();
   }
 
-  function revealEmbed(iframe, poster, gate) {
+  function revealEmbed(iframe, gate) {
     const fadeIn = () => afterSectionEnter(iframe, () => iframe.classList.add('loaded'));
-    const show = once(() => (gate ? gate(fadeIn) : fadeIn()));
     iframe.addEventListener('ready', () => {
-      const settle = new Promise(resolve => setTimeout(resolve, poster ? POSTER_SETTLE : READY_SETTLE));
-      const drawn = poster && new Promise(resolve => {
-        const img = new Image();
-        onLoad(img, resolve, POSTER_WAIT);
-        img.src = poster;
-      });
-      Promise.all([settle, drawn]).then(show);
+      setTimeout(() => (gate ? gate(fadeIn) : fadeIn()), READY_SETTLE);
     }, { once: true });
-  }
-
-  function listenToYouTube(iframe) {
-    [0, 500, 1500, 3000].forEach(ms => setTimeout(() => {
-      iframe.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*');
-    }, ms));
   }
 
   // Browsers that can't play the main file's type use the fallback instead.
@@ -416,33 +396,21 @@
 
   (() => {
     const box = document.getElementById('videobox');
-    const youTubeFrame = v => {
-      const iframe = document.createElement('iframe');
-      iframe.className = 'fade';
-      iframe.title = v.title;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      return iframe;
-    };
-
-    const mountYouTube = (iframe, v, done, gate) => {
-      revealEmbed(iframe, 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg', gate);
-      iframe.addEventListener('ready', done, { once: true });
-      setTimeout(done, EMBED_SLOT_MS);
-      iframe.addEventListener('load', () => listenToYouTube(iframe), { once: true });
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?enablejsapi=1';
-    };
-
     videos.forEach((v, i) => {
-      const el = v.video ? videoPlayer(v) : youTubeFrame(v);
-      el.style.display = 'none';
-      box.appendChild(el);
+      const el = videoPlayer(v);
+      const title = document.createElement('p');
+      title.className = 'video-title fade';
+      title.textContent = v.title;
+      const card = document.createElement('div');
+      card.hidden = true;
+      card.append(el, title);
+      box.appendChild(card);
       let started = false;
       const mount = done => {
         if (started) return done();
         started = true;
-        el.style.display = '';
-        (v.video ? mountVideo : mountYouTube)(el, v, done, i < 2 && leadGate('videos', i));
+        card.hidden = false;
+        mountVideo(el, v, done, i < 2 && leadGate('videos', i));
       };
       queueLoad('videos', 'video', mount);
       if (i < 2) leads[i].push(next => {
@@ -466,7 +434,7 @@
     };
 
     const mount = (iframe, track, done, rank) => {
-      revealEmbed(iframe, null, rank != null && leadGate('music', rank));
+      revealEmbed(iframe, rank != null && leadGate('music', rank));
       iframe.addEventListener('ready', done, { once: true });
       setTimeout(done, EMBED_SLOT_MS);
       iframe.src = scSrc(track.sc);

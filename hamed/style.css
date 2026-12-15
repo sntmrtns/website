@@ -39,7 +39,7 @@ p{font-size:16px}
 
 .fade{opacity:0;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
 .fade:not(.loaded){pointer-events:none}
-.section-shown .fade.loaded{opacity:1}
+.section-shown .fade.loaded,.section-shown .fade.loaded+.video-title{opacity:1}
 .section-enter .fade{transition:none}
 .section-warm{display:block!important;height:0;overflow:hidden;visibility:hidden}
 iframe.fade{opacity:.01;will-change:opacity}
@@ -72,9 +72,9 @@ iframe.fade{opacity:.01;will-change:opacity}
 .photos-row div{min-width:0;overflow:hidden}
 .photos-row img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 
-.videobox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:25px;padding-bottom:100px}
-.videobox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.videobox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:40px 25px;padding-bottom:100px}
 .videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+.video-title{margin:13px 0 0;line-height:1.5}
 
 .music{margin-bottom:7px}
 .personal,.production{margin-bottom:77px}
@@ -141,7 +141,8 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .photos{margin-bottom:0}
   .photos-row{gap:15px;margin-bottom:15px}
   .photos-row:last-child{margin-bottom:0}
-  .videobox{grid-template-columns:1fr;gap:15px;padding-bottom:0}
+  .videobox{grid-template-columns:1fr;gap:28px;padding-bottom:0}
+  .video-title{margin-top:8px}
   .music{margin-bottom:0}
   .personal,.production{margin-bottom:0;padding-bottom:24px}
   .personal{margin-top:0}
