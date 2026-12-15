@@ -74,6 +74,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 
 .videobox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:25px;padding-bottom:100px}
 .videobox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 
 .music{margin-bottom:7px}
 .personal,.production{margin-bottom:77px}

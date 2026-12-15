@@ -11,7 +11,13 @@
   document.addEventListener('contextmenu', e => e.preventDefault());
 
   const videos = [
-    { title: 'Roxie - LostFile', id: 'NVAbdaUk4PQ' },
+    {
+      title: 'Roxie - LostFile',
+      video: 'https://media.sntmrtns.com/LostFile.mp4',
+      type: 'video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"',
+      fallback: 'videos/lostfile.mp4',
+      poster: 'videos/lostfile.jpg',
+    },
     { title: 'NOT A HUMAN - 2025-12-17', id: 'H-WfeQ_srrU' },
     { title: 'sneak - THEY NEVER COMING BACK', id: 'RZ7iZbF2BtQ' },
     { title: 'sneak - OK BOOL', id: 'RGavUVuHw20' },
@@ -236,6 +242,35 @@
     }, ms));
   }
 
+  // Browsers that can't play the main file's type use the fallback instead.
+  function videoPlayer(item) {
+    const video = document.createElement('video');
+    video.className = 'fade';
+    video.preload = 'none';
+    video.controls = true;
+    video.setAttribute('aria-label', item.title);
+    [[item.video, item.type], [item.fallback]].forEach(([src, type]) => {
+      if (!src) return;
+      const source = document.createElement('source');
+      source.src = src;
+      source.type = type || 'video/mp4';
+      video.appendChild(source);
+    });
+    return video;
+  }
+
+  function mountVideo(video, item, done, gate) {
+    const fadeIn = () => afterSectionEnter(video, () => video.classList.add('loaded'));
+    const poster = new Image();
+    onLoad(poster, () => {
+      video.poster = item.poster;
+      if (gate) gate(fadeIn);
+      else fadeIn();
+      done();
+    });
+    poster.src = item.poster;
+  }
+
   const LANE_LIMIT = { image: 16, video: 4, embed: 4 };
   const BACKGROUND_LANES = touch ? [] : ['image'];
   const queue = [];
@@ -375,24 +410,33 @@
 
   (() => {
     const box = document.getElementById('videobox');
-    videos.forEach((v, i) => {
+    const youTubeFrame = v => {
       const iframe = document.createElement('iframe');
       iframe.className = 'fade';
       iframe.title = v.title;
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
-      iframe.style.display = 'none';
-      box.appendChild(iframe);
+      return iframe;
+    };
+
+    const mountYouTube = (iframe, v, done, gate) => {
+      revealEmbed(iframe, 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg', gate);
+      iframe.addEventListener('ready', done, { once: true });
+      setTimeout(done, EMBED_SLOT_MS);
+      iframe.addEventListener('load', () => listenToYouTube(iframe), { once: true });
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?enablejsapi=1';
+    };
+
+    videos.forEach((v, i) => {
+      const el = v.video ? videoPlayer(v) : youTubeFrame(v);
+      el.style.display = 'none';
+      box.appendChild(el);
       let started = false;
       const mount = done => {
         if (started) return done();
         started = true;
-        iframe.style.display = '';
-        revealEmbed(iframe, 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg', i < 2 && leadGate('videos', i));
-        iframe.addEventListener('ready', done, { once: true });
-        setTimeout(done, EMBED_SLOT_MS);
-        iframe.addEventListener('load', () => listenToYouTube(iframe), { once: true });
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?enablejsapi=1';
+        el.style.display = '';
+        (v.video ? mountVideo : mountYouTube)(el, v, done, i < 2 && leadGate('videos', i));
       };
       queueLoad('videos', 'video', mount);
       if (i < 2) leads[i].push(next => {
@@ -422,29 +466,6 @@
       iframe.src = scSrc(track.sc);
     };
 
-    const videoCell = track => {
-      const video = document.createElement('video');
-      video.className = 'fade';
-      video.preload = 'none';
-      video.controls = true;
-      video.setAttribute('aria-label', track.title);
-      const source = document.createElement('source');
-      source.src = track.video;
-      source.type = 'video/mp4';
-      video.appendChild(source);
-      return video;
-    };
-
-    const mountVideo = (video, track, done) => {
-      const poster = new Image();
-      onLoad(poster, () => {
-        video.poster = track.poster;
-        afterSectionEnter(video, () => video.classList.add('loaded'));
-        done();
-      });
-      poster.src = track.poster;
-    };
-
     // The last group takes no room until each of its tracks starts loading, so the
     // page can't be scrolled into empty space. The groups above keep their room so
     // the jump buttons still land on their headings.
@@ -457,7 +478,7 @@
         const cell = document.createElement('div');
         cell.hidden = grow;
         box.appendChild(cell);
-        const el = track.video ? videoCell(track) : scFrame(track);
+        const el = track.video ? videoPlayer(track) : scFrame(track);
         cell.appendChild(el);
         let started = false;
         const rank = !track.video && leadCount < 2 ? leadCount++ : null;
@@ -465,7 +486,8 @@
           if (started) return done();
           started = true;
           cell.hidden = false;
-          (track.video ? mountVideo : mount)(el, track, done, rank);
+          if (track.video) mountVideo(el, track, done);
+          else mount(el, track, done, rank);
         };
         queueLoad('music', 'embed', load);
         if (rank != null) {
