@@ -76,7 +76,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 .videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 .video-caption{margin:13px 0 0;line-height:1.5}
 .video-caption span{display:block}
-.video-caption span:last-child{opacity:0.6}
+.video-caption span:first-child{font-weight:600}
 
 .music{margin-bottom:7px}
 .personal,.production{margin-bottom:77px}
