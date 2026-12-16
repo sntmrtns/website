@@ -120,7 +120,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 .mobile-nav-close span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
 .mobile-nav-close span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
 .mobile-nav-links{display:flex;flex-direction:column}
-.mobile-nav-btn{padding:24px 0;border-bottom:1px solid #1c1c1c;font-size:16px;line-height:.75;text-align:left}
+.mobile-nav-btn{padding:24px 0;border-bottom:1px solid #1c1c1c;font-size:17.5px;line-height:.75;text-align:left}
 .mobile-nav-btn[aria-current="page"]{text-transform:uppercase;font-weight:600}
 
 /* Phones: every gap and company logo is two thirds of its desktop size (12 to 8, 24 to 16, 48 to 32, 72 to 48,
@@ -131,21 +131,22 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .header{display:none}
   .content{margin:0;padding:calc(env(safe-area-inset-top,0px) + 72px) 24px 24px}
   .href-section{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
-  h2{font-size:16px}
-  p{font-size:13px;margin:0}
+  /* All text is seven eighths of its desktop size: 16 to 14, 20 to 17.5. */
+  h2{font-size:17.5px}
+  p{font-size:14px;margin:0}
   .content h2{margin:0 0 16px}
 
-  #section-work .exp-group{font-size:16px;margin:0 0 16px}
+  #section-work .exp-group{font-size:17.5px;margin:0 0 16px}
   .work{--gap:48px}
   .work:has(+.exp-group){--gap:64px}
   .entry-logo{height:calc(var(--logo-h,32px) * 2 / 3)}
   /* The widest logo: two thirds is wider than a phone, so it stops at the page edges. */
   #fanengagement .entry-logo{height:min(calc(var(--logo-h,32px) * 2 / 3),calc((100vw - 48px) * 30 / 419))}
   .work-role,.work-desc{margin-top:16px}
-  .duty-toggle{font-size:13px;margin-top:16px}
+  .duty-toggle{font-size:14px;margin-top:16px}
   .duty-toggle::after{inset:-14px -14px -12px}
   .duties{flex-direction:column;align-items:stretch;gap:16px;margin-top:calc(16px + 3px)}
-  .duties li{font-size:13px;padding-left:16px}
+  .duties li{font-size:14px;padding-left:16px}
   .duties li:not(:last-child){margin-bottom:16px}
 
   .photos-row{gap:16px;margin-bottom:16px}
