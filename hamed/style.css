@@ -47,7 +47,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 
 #section-work .exp-group{margin:0 0 24px;padding:0;font-size:20px;font-weight:600;letter-spacing:.015em}
 #section-work .exp-group+.work{padding-top:0}
-.work{--gap:48px;padding:0 0 var(--gap)}
+.work{--gap:72px;padding:0 0 var(--gap)}
 .work:has(+.exp-group){--gap:96px}
 .work:last-child{padding-bottom:0}
 /* Gaps under a closed entry count from the Details underline, which hangs 3px under the letters. */
