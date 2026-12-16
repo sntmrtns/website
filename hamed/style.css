@@ -48,7 +48,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 #section-work .exp-group{margin:0 0 24px;padding:0;font-size:20px;font-weight:600;letter-spacing:.015em}
 #section-work .exp-group+.work{padding-top:0}
 .work{--gap:48px;padding:0 0 var(--gap)}
-.work:has(+.exp-group){--gap:72px}
+.work:has(+.exp-group){--gap:96px}
 .work:last-child{padding-bottom:0}
 /* Gaps under a closed entry count from the Details underline, which hangs 3px under the letters. */
 .work.collapsed{padding-bottom:calc(var(--gap) + 3px)}
@@ -91,7 +91,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 
 /* Headings here are only as tall as their capitals, so any gap added is exactly what shows. */
 .music h2{margin:0 0 24px;line-height:.75}
-.personal,.production{margin-bottom:72px}
+.personal,.production{margin-bottom:96px}
 .gridbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .gridbox iframe{display:block;width:100%;height:178.5px;border:0;overflow:hidden}
 .gridbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
