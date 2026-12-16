@@ -66,6 +66,7 @@ iframe.fade{opacity:.01;will-change:opacity}
    added above is exactly what shows. */
 @media not all and (max-width:1575px){
   #section-work .exp-group,.work-role,.work-desc,.duties li,.duties li::before{text-box:trim-both cap alphabetic}
+  .duties li:not(:last-child){margin-bottom:24px}
   .duty-toggle{display:block;position:relative;line-height:.75}
   .duty-toggle::after{content:"";position:absolute;inset:-8px}
 }
