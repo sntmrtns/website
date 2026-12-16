@@ -64,7 +64,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 .collapsed .duties-wrap{display:none}
 .duties{display:flex;align-items:flex-start;gap:24px;margin:24px 0 0}
 .duty-col{flex:1 1 0;min-width:0;margin:0;padding:0;list-style:none}
-.duties li{position:relative;margin:0;padding-left:25px;font-size:16px;line-height:1.5;text-wrap:pretty}
+.duties li{position:relative;margin:0;padding-left:24px;font-size:16px;line-height:1.5;text-wrap:pretty}
 .duties li::before{content:"\2014";position:absolute;left:0;top:0}
 /* On desktop every line of text in Experience is trimmed to its capitals, so any gap
    added above is exactly what shows. */
