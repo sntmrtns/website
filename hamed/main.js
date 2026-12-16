@@ -510,8 +510,8 @@
       btn.setAttribute('aria-expanded', String(opening));
       btn.textContent = opening ? 'Hide' : 'Details';
       entry.classList.remove('collapsed');
-      const open = { height: wrap.scrollHeight + 'px', opacity: 1 };
-      const closed = { height: '0px', opacity: 0 };
+      const open = { height: wrap.offsetHeight + 'px', opacity: 1, overflow: 'hidden' };
+      const closed = { height: '0px', opacity: 0, overflow: 'hidden' };
       play(wrap, opening ? [closed, open] : [open, closed], () => {
         busy = false;
         if (!opening) entry.classList.add('collapsed');
