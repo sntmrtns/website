@@ -20,8 +20,8 @@ p{font-size:16px}
 .header{width:185px;margin-left:clamp(32px,3.9vw,100px);margin-left:round(clamp(32px,3.9vw,100px),1px);padding-top:clamp(48px,3.9vw,100px);position:sticky;top:0;height:100%}
 .logo-box,.nav,.sub-btns{display:flex;flex-direction:column}
 /* Sidebar text is only as tall as its capitals, so any gap added is exactly what shows. */
-.logo-box{width:fit-content;gap:48px;margin-bottom:72px}
-.nav{gap:48px}
+.logo-box{width:fit-content;gap:48px;margin-bottom:96px}
+.nav{gap:36px}
 .sub-btns{gap:24px}
 .logo{width:155px}
 .name{margin:0;font-weight:600;font-size:20px;line-height:.75}
@@ -30,7 +30,7 @@ p{font-size:16px}
 .btn[aria-current="page"]{text-transform:uppercase;font-weight:600;pointer-events:none}
 /* Clickable area reaches 12px past the text, halfway into the smallest gap. */
 .btn::after{content:"";position:absolute;inset:-12px 0}
-.sub-btns{margin:-24px 0 0 24px}
+.sub-btns{margin:-12px 0 0 24px}
 
 .main{flex:1;min-width:0;align-self:flex-start}
 .content{position:relative;margin:clamp(48px,3.9vw,100px) clamp(32px,3.9vw,100px) 0 clamp(40px,5.86vw,150px)}
