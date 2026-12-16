@@ -49,7 +49,8 @@ iframe.fade{opacity:.01;will-change:opacity}
 #section-work .exp-group+.work{padding-top:0}
 .work{padding:0 0 72px}
 .work:last-child{padding-bottom:0}
-/* The last Details underline hangs 3px under the letters. */
+/* Gaps under a closed entry count from the Details underline, which hangs 3px under the letters. */
+.work.collapsed{padding-bottom:calc(72px + 3px)}
 .work.collapsed:last-child{padding-bottom:3px}
 .entry-name{margin:0}
 .entry-logo{display:block;width:auto;height:var(--logo-h,32px);max-width:100%;margin:0}
