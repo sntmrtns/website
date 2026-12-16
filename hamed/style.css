@@ -33,7 +33,7 @@ p{font-size:16px}
 .sub-btns{margin:-12px 0 0 24px}
 
 .main{flex:1;min-width:0;align-self:flex-start}
-.content{position:relative;margin:clamp(48px,3.9vw,100px) clamp(32px,3.9vw,100px) 0 clamp(40px,5.86vw,150px)}
+.content{position:relative;padding-bottom:96px;margin:clamp(48px,3.9vw,100px) clamp(32px,3.9vw,100px) 0 clamp(40px,5.86vw,150px)}
 /* Whole pixels only: Safari leaves a sliver of the previous tab's images behind when
    this edge falls partway through a pixel. */
 @supports(width:round(1.5px,1px)){
@@ -53,6 +53,8 @@ iframe.fade{opacity:.01;will-change:opacity}
 #section-work .exp-group+.work{padding-top:0}
 .work{padding:0 0 72px}
 .work:last-child{padding-bottom:0}
+/* The last Details underline hangs 3px under the letters. */
+.work.collapsed:last-child{padding-bottom:3px}
 .entry-name{margin:0}
 .entry-logo{display:block;width:auto;height:var(--logo-h,32px);max-width:100%;margin:0}
 .work-role{margin:24px 0 0;line-height:1.5}
