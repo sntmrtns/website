@@ -34,7 +34,7 @@ p{font-size:16px}
 .sub-btns{margin:-12px 0 0 24px}
 
 .main{flex:1;min-width:0;align-self:flex-start}
-.content{position:relative;padding-bottom:96px;margin:96px 96px 0 0}
+.content{position:relative;padding-bottom:96px;margin:96px 96px 0}
 .content h2{margin:0 0 20px;text-transform:uppercase}
 .href-section{scroll-margin-top:94px}
 
