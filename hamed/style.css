@@ -67,7 +67,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 .design{margin-bottom:100px}
 
 .photos{margin-bottom:100px}
-.photos-row{display:flex;gap:25px;margin-bottom:25px}
+.photos-row{display:flex;gap:24px;margin-bottom:24px}
 .photos .photos-row{gap:24px;margin-bottom:24px}
 .photos .photos-row:last-child{margin-bottom:0}
 .photos-row div{min-width:0;overflow:hidden}
