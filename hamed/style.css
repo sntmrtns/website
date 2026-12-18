@@ -105,6 +105,14 @@ iframe.fade{opacity:.01;will-change:opacity}
 .personal,.production{margin-bottom:96px}
 .gridbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .gridbox iframe{display:block;width:100%;height:178.5px;border:0;overflow:hidden}
+/* Still copy of a SoundCloud player, laid out like the real one. */
+.gridbox > div{position:relative}
+.gridbox iframe.sc-over{position:absolute;top:0;left:0}
+.sc-facade{position:relative;display:block;width:100%;height:178.5px;padding:0;border:0;background:#000 center/cover no-repeat;cursor:pointer;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left}
+.sc-play{position:absolute;left:10px;top:15px;width:44px;height:44px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center}
+.sc-play::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff}
+.sc-user{position:absolute;left:60px;top:14px;padding:0 4px;background:#000;color:#ccc;font-size:12px;line-height:16px;text-decoration:underline}
+.sc-title{position:absolute;left:60px;top:36px;padding:0 4px;background:#000;color:#fff;font-size:16px;line-height:24px;white-space:nowrap}
 .gridbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 
 #site-lock{position:fixed;inset:0;z-index:9999}
@@ -174,7 +182,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .video-caption span:first-child{margin-bottom:8px}
   .personal,.production{margin-bottom:64px}
   .gridbox{grid-template-columns:1fr;gap:16px}
-  .gridbox iframe{height:120px}
+  .gridbox iframe,.sc-facade{height:120px}
 }
 
 @media(max-width:1575px) and (pointer:coarse){
