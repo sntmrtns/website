@@ -26,6 +26,9 @@ p{font-size:16px}
 .sub-btns{gap:24px}
 /* Ends exactly where the last letter of the name does. */
 .logo{width:142px}
+/* The logo goes back to the start of the page, and fades on hover like the menu. */
+.home-link{display:block;line-height:0;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.home-link:hover{opacity:0.6}
 .name{margin:0;white-space:nowrap;font-weight:600;font-size:20px;line-height:.75}
 .btn{position:relative;width:fit-content;font-size:20px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .btn:not([aria-current="page"]):hover{opacity:0.6}
@@ -186,5 +189,5 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 @media(prefers-reduced-motion:reduce){
   body.fade-in{animation-duration:0.01ms;animation-delay:0ms}
   #lightbox,.mobile-nav,.mobile-bar-logo,.mobile-bar-btn,.fade,.btn,.duty-toggle,
-  #lb-prev,#lb-next,#lb-close,.entry-link,.work-desc a,.duties a{transition-duration:0.01ms}
+  #lb-prev,#lb-next,#lb-close,.entry-link,.home-link,.work-desc a,.duties a{transition-duration:0.01ms}
 }
