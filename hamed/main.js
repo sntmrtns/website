@@ -74,8 +74,7 @@
 
   const music = {
     personal: [
-      { title: 'hamed, ARKMAN, legion, skai & yugen - fashion week', sc: '2-20-03/fashion-week', user: 'hamed',
-        art: 'https://i1.sndcdn.com/artworks-wyx7s2lkdQH7lnLF-kc8B5A-t500x500.jpg' },
+      { title: 'hamed, ARKMAN, legion, skai & yugen - fashion week', sc: '2-20-03/fashion-week' },
       { title: 'hamed, cargo, legion, Lucid & skai - october', sc: '2-20-03/october' },
       { title: 'hamed & Luca Malaspina - down', sc: '2-20-03/down' },
     ],
@@ -448,46 +447,6 @@
       return iframe;
     };
 
-    // A track with cover art shows a still copy of the player and loads nothing from
-    // SoundCloud until it is clicked. Then the real player loads on top, starts
-    // playing, and replaces the still once it is ready.
-    const scFacade = track => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'sc-facade fade';
-      const name = track.title.split(' - ')[1];
-      button.setAttribute('aria-label', 'Play ' + name);
-      [['sc-play', ''], ['sc-user', track.user], ['sc-title', name]].forEach(([cls, text]) => {
-        const span = document.createElement('span');
-        span.className = cls;
-        span.textContent = text;
-        button.appendChild(span);
-      });
-      button.addEventListener('click', () => {
-        button.disabled = true;
-        const iframe = scFrame(track);
-        iframe.classList.add('sc-over');
-        revealEmbed(iframe);
-        iframe.addEventListener('ready', () => setTimeout(() => {
-          iframe.classList.remove('sc-over');
-          button.remove();
-        }, READY_SETTLE + FADE_MS), { once: true });
-        iframe.src = scSrc(track.sc).replace('auto_play=false', 'auto_play=true');
-        button.after(iframe);
-      });
-      return button;
-    };
-
-    const mountFacade = (button, track, done) => {
-      const art = new Image();
-      onLoad(art, () => {
-        button.style.backgroundImage = 'url("' + track.art + '")';
-        afterSectionEnter(button, () => button.classList.add('loaded'));
-        done();
-      });
-      art.src = track.art;
-    };
-
     const mount = (iframe, track, done, rank) => {
       revealEmbed(iframe, rank != null && leadGate('music', rank));
       iframe.addEventListener('ready', done, { once: true });
@@ -507,16 +466,15 @@
         const cell = document.createElement('div');
         cell.hidden = grow;
         box.appendChild(cell);
-        const el = track.video ? videoPlayer(track) : track.art ? scFacade(track) : scFrame(track);
+        const el = track.video ? videoPlayer(track) : scFrame(track);
         cell.appendChild(el);
         let started = false;
-        const rank = !track.video && !track.art && leadCount < 2 ? leadCount++ : null;
+        const rank = !track.video && leadCount < 2 ? leadCount++ : null;
         const load = done => {
           if (started) return done();
           started = true;
           cell.hidden = false;
           if (track.video) mountVideo(el, track, done);
-          else if (track.art) mountFacade(el, track, done);
           else mount(el, track, done, rank);
         };
         queueLoad('music', 'embed', load);
