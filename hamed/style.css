@@ -182,17 +182,9 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   #lb-close{right:19px;height:80px;width:34px}
 }
 
+/* Printing and saving as a PDF give a blank page. */
 @media print{
-  html{color:#000}
-  body,body.fade-in{background:#fff;opacity:1;animation:none}
-  .mobile-bar,.mobile-nav,.header,#site-lock,#lightbox,.duty-toggle{display:none}
-  .collapsed .duties-wrap{display:block}
-  .site-root{display:block;max-width:none}
-  .content{margin:0;padding:0}
-  .entry-logo{filter:invert(1)}
-  .fade{opacity:1}
-  .work,.duties li{break-inside:avoid}
-  .exp-group{break-after:avoid}
+  html{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
