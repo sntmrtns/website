@@ -37,9 +37,8 @@ p{font-size:16px}
 .contact{display:flex;align-items:center;gap:24px;margin-top:96px}
 .contact-link{position:relative;display:block;color:#fff;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .contact-link:hover{opacity:0.6}
-.contact-link svg{display:block;width:24px;height:auto;fill:currentColor}
-.icon-linkedin{aspect-ratio:1}
-.icon-email{aspect-ratio:5/4}
+/* Both icons are the same 24px square. */
+.contact-link svg{display:block;width:24px;height:24px;fill:currentColor}
 /* Clickable area reaches 12px past the icon, halfway into the gap beside it. */
 .contact-link::after{content:"";position:absolute;inset:-12px}
 
@@ -139,7 +138,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 .mobile-nav-btn[aria-current="page"]{text-transform:uppercase;font-weight:600}
 /* Phones: gaps are two thirds of desktop (96 to 64, 24 to 16) and the icons seven eighths, like the text. */
 .mobile-nav-contact{display:flex;align-items:center;gap:16px;margin-top:64px}
-.mobile-nav-contact svg{width:21px}
+.mobile-nav-contact svg{width:21px;height:21px}
 .mobile-nav-contact .contact-link::after{inset:-12px -8px}
 
 /* Phones: every gap and company logo is two thirds of its desktop size (12 to 8, 24 to 16, 48 to 32, 72 to 48,
