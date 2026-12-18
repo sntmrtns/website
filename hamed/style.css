@@ -44,7 +44,7 @@ p{font-size:16px}
 .contact-link::after{content:"";position:absolute;inset:-12px}
 
 .main{flex:1;min-width:0;align-self:flex-start}
-.content{position:relative;padding-bottom:96px;margin:96px 96px 0 120px}
+.content{position:relative;padding-bottom:96px;margin:96px 96px 0 144px}
 .content h2{margin:0 0 20px;text-transform:uppercase}
 .href-section{scroll-margin-top:94px}
 
