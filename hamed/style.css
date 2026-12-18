@@ -22,7 +22,12 @@ p{font-size:16px}
 .logo-box,.nav,.sub-btns{display:flex;flex-direction:column}
 /* Sidebar text is only as tall as its capitals, so any gap added is exactly what shows. */
 .logo-box{width:fit-content;gap:48px;margin-bottom:96px}
-.nav{gap:36px}
+.nav{position:relative;gap:36px}
+/* A short line beside the current tab, 12px from its first letter. */
+.nav-marker{position:absolute;top:0;left:-24px;width:12px;height:2px;background:#fff;pointer-events:none}
+.nav-marker.glide{transition:transform 0.5s cubic-bezier(0.16,1,0.3,1)}
+/* While the name types itself out, a block the size of one letter follows it. */
+.name.typing::after{content:"";display:inline-block;width:.6em;height:.75em;background:#fff;vertical-align:0}
 .sub-btns{gap:24px}
 /* Ends exactly where the last letter of the name does. */
 .logo{width:142px}
@@ -186,6 +191,16 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 /* Printing and saving as a PDF give a blank page. */
 @media print{
   html{display:none}
+}
+
+/* On hover, linked logos and images grow 2% and the contact icons lift 2px. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .entry-logo{transform-origin:left center;transition:transform 0.3s cubic-bezier(0.16,1,0.3,1)}
+  .entry-link:hover .entry-logo{transform:scale(1.02)}
+  .design img,.photos img{transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1),transform 0.3s cubic-bezier(0.16,1,0.3,1)}
+  .design img:hover,.photos img:hover{transform:scale(1.02)}
+  .contact-link{transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1),transform 0.3s cubic-bezier(0.16,1,0.3,1)}
+  .contact-link:hover{transform:translateY(-2px)}
 }
 
 @media(prefers-reduced-motion:reduce){
