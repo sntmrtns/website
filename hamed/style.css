@@ -57,6 +57,9 @@ iframe.fade{opacity:.01;will-change:opacity}
 /* A linked logo fades on hover, like the menu. */
 .entry-link{display:block;width:fit-content;max-width:100%;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .entry-link:hover{opacity:0.6}
+/* Links in the text are underlined like Details. */
+.work-desc a,.duties a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.work-desc a:hover,.duties a:hover{opacity:0.6}
 .entry-logo{display:block;width:auto;height:var(--logo-h,32px);max-width:100%;margin:0}
 .work-role{margin:24px 0 0;line-height:1.5}
 .work-desc{margin:24px 0 0;line-height:1.5;text-wrap:pretty}
@@ -183,5 +186,5 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 @media(prefers-reduced-motion:reduce){
   body.fade-in{animation-duration:0.01ms;animation-delay:0ms}
   #lightbox,.mobile-nav,.mobile-bar-logo,.mobile-bar-btn,.fade,.btn,.duty-toggle,
-  #lb-prev,#lb-next,#lb-close,.entry-link{transition-duration:0.01ms}
+  #lb-prev,#lb-next,#lb-close,.entry-link,.work-desc a,.duties a{transition-duration:0.01ms}
 }
