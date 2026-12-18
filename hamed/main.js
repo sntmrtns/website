@@ -727,16 +727,6 @@
       openLightbox(t);
       return;
     }
-    // The logo goes back to the start: Experience, at the top. A modified click still
-    // opens the page in a new tab.
-    const home = t.closest('.home-link');
-    if (home) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      if (current === 'work') window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-      else showSection('work');
-      return;
-    }
     const sectionBtn = t.closest('[data-section]');
     if (sectionBtn) {
       if (navOpen) closeNav(sectionBtn.dataset.section);
