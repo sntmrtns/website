@@ -12,7 +12,7 @@ body.fade-in{animation:fadeIn 1s cubic-bezier(0.16,1,0.3,1) 0.5s both}
 body:has(#lightbox.lb-visible){overflow:hidden}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes reveal{to{opacity:1}}
-h2{font-size:20px}
+h2{font-size:16px}
 p{font-size:16px}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
@@ -26,8 +26,8 @@ p{font-size:16px}
 .sub-btns{gap:24px}
 /* Ends exactly where the last letter of the name does. */
 .logo{width:142px}
-.name{margin:0;white-space:nowrap;font-weight:600;font-size:20px;line-height:.75}
-.btn{position:relative;width:fit-content;font-size:20px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.name{margin:0;white-space:nowrap;font-weight:600;font-size:16px;line-height:.75}
+.btn{position:relative;width:fit-content;font-size:16px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .btn:not([aria-current="page"]):hover{opacity:0.6}
 .btn[aria-current="page"]{text-transform:uppercase;font-weight:600;pointer-events:none}
 /* Clickable area reaches 12px past the text, halfway into the smallest gap. */
@@ -55,7 +55,7 @@ p{font-size:16px}
 .section-warm{display:block!important;height:0;overflow:hidden;visibility:hidden}
 iframe.fade{opacity:.01;will-change:opacity}
 
-#section-work .exp-group{margin:0 0 24px;padding:0;font-size:20px;font-weight:600;letter-spacing:.015em}
+#section-work .exp-group{margin:0 0 24px;padding:0;font-size:16px;font-weight:600;letter-spacing:.015em}
 .work{--gap:72px;padding:0 0 var(--gap)}
 .work:has(+.exp-group){--gap:96px}
 .work:last-child{padding-bottom:0}
@@ -135,7 +135,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 .mobile-nav-close span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
 .mobile-nav-close span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
 .mobile-nav-links{display:flex;flex-direction:column}
-.mobile-nav-btn{padding:24px 0;border-bottom:1px solid #1c1c1c;font-size:17.5px;line-height:.75;text-align:left}
+.mobile-nav-btn{padding:24px 0;border-bottom:1px solid #1c1c1c;font-size:14px;line-height:.75;text-align:left}
 .mobile-nav-btn[aria-current="page"]{text-transform:uppercase;font-weight:600}
 /* Phones: gaps are two thirds of desktop (96 to 64, 24 to 16) and the icons seven eighths, like the text. */
 .mobile-nav-contact{display:flex;align-items:center;gap:16px;margin-top:64px}
@@ -150,12 +150,12 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .header{display:none}
   .content{margin:0;padding:calc(env(safe-area-inset-top,0px) + 80px) 24px 24px}
   .href-section{scroll-margin-top:calc(80px + env(safe-area-inset-top,0px))}
-  /* All text is seven eighths of its desktop size: 16 to 14, 20 to 17.5. */
-  h2{font-size:17.5px}
+  /* All text is seven eighths of its desktop size: 16 to 14. */
+  h2{font-size:14px}
   p{font-size:14px;margin:0}
   .content h2{margin:0 0 16px}
 
-  #section-work .exp-group{font-size:17.5px;margin:0 0 16px}
+  #section-work .exp-group{font-size:14px;margin:0 0 16px}
   .work{--gap:48px}
   .work:has(+.exp-group){--gap:64px}
   .entry-logo{height:calc(var(--logo-h,32px) * 2 / 3)}
