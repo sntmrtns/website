@@ -8,7 +8,11 @@
     history.replaceState(null, '', location.pathname.slice(0, -1) + location.search + location.hash);
   }
 
-  document.addEventListener('contextmenu', e => e.preventDefault());
+  // Right-click stays off, except on the email link, so the address can be copied
+  // by anyone whose computer has no mail app set up.
+  document.addEventListener('contextmenu', e => {
+    if (!e.target.closest('a[href^="mailto:"]')) e.preventDefault();
+  });
 
   // Full-quality HEVC originals, each with an H.264 copy for browsers that can't play
   // them. Files over 512 MB are stored without .mp4: Cloudflare tries to cache that

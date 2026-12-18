@@ -33,6 +33,9 @@ p{font-size:16px}
 /* Clickable area reaches 12px past the text, halfway into the smallest gap. */
 .btn::after{content:"";position:absolute;inset:-12px 0}
 .sub-btns{margin:-12px 0 0 24px}
+/* Contact links: their own group, 96px under the menu, as the menu is under the name. */
+.contact{display:flex;flex-direction:column;gap:36px;margin-top:96px}
+.contact .btn,a.mobile-nav-btn{color:inherit;text-decoration:none}
 
 .main{flex:1;min-width:0;align-self:flex-start}
 .content{position:relative;padding-bottom:96px;margin:96px 96px 0 120px}
@@ -128,6 +131,9 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 .mobile-nav-links{display:flex;flex-direction:column}
 .mobile-nav-btn{padding:24px 0;border-bottom:1px solid #1c1c1c;font-size:17.5px;line-height:.75;text-align:left}
 .mobile-nav-btn[aria-current="page"]{text-transform:uppercase;font-weight:600}
+a.mobile-nav-btn{display:block}
+/* 64px from the line under Music to LinkedIn: two thirds of the 96px on desktop. */
+.mobile-nav-contact{margin-top:40px}
 
 /* Phones: every gap and company logo is two thirds of its desktop size (12 to 8, 24 to 16, 48 to 32, 72 to 48,
    96 to 64). The page edges are the exception: 24px on the sides, at the bottom and around the top bar's logo. */
