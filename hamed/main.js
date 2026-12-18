@@ -159,33 +159,6 @@
     if (timeout) setTimeout(run, timeout);
   }
 
-  const moving = () => !reducedMotion.matches && !document.hidden;
-
-  // Fades each element in and lifts it 8px, one after another.
-  function rise(els, step, delay = 0) {
-    if (!moving()) return;
-    els.forEach((el, i) => el.animate(
-      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 500, delay: delay + i * step, easing: EASE, fill: 'backwards' }
-    ));
-  }
-
-  // What rises when a tab opens: only what fits on screen, since the page starts at the top.
-  const RISE_ITEMS = {
-    work: '#section-work > *',
-    design: '.photos-row',
-    photos: '.photos-row',
-    videos: '#videobox > div:not([hidden])',
-    music: 'h2, .gridbox > div:not([hidden])',
-  };
-
-  function riseSection(name, delay) {
-    const el = document.getElementById('section-' + name);
-    const items = Array.from(el.querySelectorAll(RISE_ITEMS[name])).filter(item =>
-      item.offsetParent !== null && item.getBoundingClientRect().top + window.scrollY < window.innerHeight);
-    rise(items, 50, delay);
-  }
-
   function afterTransition(el, fn) {
     const handler = e => { if (e.target === el) run(); };
     const run = once(() => {
@@ -383,7 +356,6 @@
     if (entering) el.classList.add('section-enter');
     el.classList.add('section-shown');
     if (entering) play(el, [{ opacity: 0 }, { opacity: 1 }], () => el.classList.remove('section-enter'));
-    if (entering) riseSection(current);
   }
 
   function zoomableImage(src, label) {
@@ -542,11 +514,6 @@
       btn.setAttribute('aria-expanded', String(opening));
       btn.textContent = opening ? 'Hide' : 'Details';
       entry.classList.remove('collapsed');
-      if (opening) {
-        const top = li => li.getBoundingClientRect().top;
-        const items = Array.from(duties.querySelectorAll('li'));
-        rise(items.sort((a, b) => top(a) - top(b) || a.getBoundingClientRect().left - b.getBoundingClientRect().left), 40, 100);
-      }
       const open = { height: wrap.offsetHeight + 'px', opacity: 1, overflow: 'hidden' };
       const closed = { height: '0px', opacity: 0, overflow: 'hidden' };
       play(wrap, opening ? [closed, open] : [open, closed], () => {
@@ -701,27 +668,10 @@
     current = name;
     if (enteredAt[name] == null) enteredAt[name] = performance.now();
     syncSections(true);
-    placeMarker();
     releaseSecond(name);
     pump();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-
-  // A short line beside the current tab in the sidebar, which glides to the next one.
-  const sideNav = document.querySelector('.nav');
-  const marker = document.createElement('span');
-  marker.className = 'nav-marker';
-  marker.setAttribute('aria-hidden', 'true');
-  sideNav.appendChild(marker);
-
-  function placeMarker() {
-    const btn = sideNav.querySelector('.btn[aria-current]');
-    marker.style.transform = 'translateY(' + (btn.offsetTop + btn.offsetHeight / 2 - 1) + 'px)';
-  }
-
-  placeMarker();
-  void marker.offsetHeight;
-  marker.classList.add('glide');
 
   const nav = document.getElementById('mobile-nav');
   const menuBtn = document.getElementById('mobile-bar-btn');
@@ -822,8 +772,6 @@
 
   function reveal() {
     if (parseFloat(getComputedStyle(document.body).opacity) < 1) document.body.classList.add('fade-in');
-    typeName();
-    riseSection(current, 500);
     setTimeout(unlock, 800);
   }
 
@@ -840,31 +788,6 @@
       document.removeEventListener('visibilitychange', onVisible);
       reveal();
     });
-  }
-
-  // The name types itself out, one letter at a time, as the page first appears.
-  const nameEl = document.querySelector('.name');
-  const fullName = nameEl.textContent;
-  let typeName = () => {};
-  if (moving()) {
-    const typed = document.createElement('span');
-    typed.setAttribute('aria-hidden', 'true');
-    const spoken = document.createElement('span');
-    spoken.className = 'visually-hidden';
-    spoken.textContent = fullName;
-    nameEl.replaceChildren(spoken, typed);
-    nameEl.classList.add('typing');
-    typeName = once(() => {
-      let n = 0;
-      const next = () => {
-        typed.textContent = fullName.slice(0, ++n);
-        if (n < fullName.length) setTimeout(next, 70);
-        else setTimeout(() => nameEl.classList.remove('typing'), 700);
-      };
-      setTimeout(next, 600);
-    });
-    // If the page is shown by the fallback timer instead, the name still appears.
-    setTimeout(typeName, 9000);
   }
 
   const critical = Array.from(document.querySelectorAll('.mobile-bar-logo, .logo, .entry-logo'));
