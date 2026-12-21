@@ -14,6 +14,10 @@
     if (!e.target.closest('a[href^="mailto:"]')) e.preventDefault();
   });
 
+  // Nothing on the page can be reached with the Tab key. Whatever this file creates
+  // that could be (images, videos, players, Details buttons) sets its own tabIndex to -1.
+  document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
+
   // Full-quality HEVC originals, each with an H.264 copy for browsers that can't play
   // them. Files over 512 MB are stored without .mp4: Cloudflare tries to cache that
   // extension and sends the whole file when it is too big, which breaks seeking.
@@ -239,6 +243,7 @@
     video.className = 'fade';
     video.preload = 'none';
     video.controls = true;
+    video.tabIndex = -1;
     video.setAttribute('aria-label', item.title);
     [[item.video, item.type], [item.fallback]].forEach(([src, type]) => {
       if (!src) return;
@@ -362,7 +367,7 @@
     const img = new Image();
     img.className = 'fade';
     img.alt = label;
-    img.tabIndex = 0;
+    img.tabIndex = -1;
     img.setAttribute('role', 'button');
     img.dataset.src = src;
     return img;
@@ -441,6 +446,7 @@
 
     const scFrame = track => {
       const iframe = document.createElement('iframe');
+      iframe.tabIndex = -1;
       iframe.className = 'fade';
       iframe.title = track.title;
       iframe.allow = 'autoplay';
@@ -499,6 +505,7 @@
     entry.classList.add('collapsed');
 
     const btn = document.createElement('button');
+    btn.tabIndex = -1;
     btn.type = 'button';
     btn.className = 'duty-toggle';
     btn.textContent = 'Details';
