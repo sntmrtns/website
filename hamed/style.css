@@ -178,6 +178,14 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .gridbox iframe{height:120px}
 }
 
+/* Phone-sized screens only: the design grid is two across. Wider windows keep three. */
+@media(max-width:768px){
+  .design{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .design .photos-row{display:contents}
+  .design .photos-row div{aspect-ratio:1}
+  .design .photos-row div:empty{display:none}
+}
+
 @media(max-width:1575px) and (pointer:coarse){
   #lightbox img{width:80vw;height:auto;max-height:90vh}
   #lb-prev,#lb-next{padding:12px;justify-self:auto;margin:0}
