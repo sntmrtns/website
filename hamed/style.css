@@ -37,8 +37,8 @@ p{font-size:16px}
 .contact{display:flex;align-items:center;gap:24px;margin-top:96px}
 .contact-link{position:relative;display:block;color:#fff;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .contact-link:hover{opacity:0.6}
-/* Both icons are white line drawings with the same 3px line: an envelope with Apple-style smooth corners,
-   and an "in" redrawn to match it. Both fill the same 24px box. */
+/* Both icons are white line drawings filling the same 24px box: an envelope with Apple-style smooth corners
+   in a 3px line, and an "in" redrawn in a 4px line. */
 .contact-link svg{display:block;width:24px;height:24px}
 /* Clickable area reaches 12px past the icon, halfway into the gap beside it. */
 .contact-link::after{content:"";position:absolute;inset:-12px}
