@@ -41,7 +41,7 @@ p{font-size:16px}
    LinkedIn's own "in" (copied from linkedin.com), cropped to its edges, its letters trimmed by a thin
    black edge from 4.68px to 4px wide. */
 .contact-link svg{display:block;width:24px;height:24px}
-/* Clickable area reaches 12px past the icon, halfway into the gap beside it. */
+/* Clickable area reaches 12px above and below the icon and 16px to each side, halfway into the gap. */
 .contact-link::after{content:"";position:absolute;inset:-12px -16px}
 
 .main{flex:1;min-width:0;align-self:flex-start}
