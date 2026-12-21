@@ -138,10 +138,10 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 .mobile-nav-links{display:flex;flex-direction:column}
 .mobile-nav-btn{padding:24px 0;border-bottom:1px solid #1c1c1c;font-size:17.5px;line-height:.75;text-align:left}
 .mobile-nav-btn[aria-current="page"]{text-transform:uppercase;font-weight:600}
-/* Phones: gaps are two thirds of desktop (96 to 64, 24 to 16) and the icons seven eighths, like the text. */
-.mobile-nav-contact{display:flex;align-items:center;gap:32px;margin-top:64px}
+/* Phones: gaps are two thirds of desktop (96 to 64, 32 to 21.33) and the icons seven eighths, like the text. */
+.mobile-nav-contact{display:flex;align-items:center;gap:calc(32px * 2 / 3);margin-top:64px}
 .mobile-nav-contact svg{width:21px;height:21px}
-.mobile-nav-contact .contact-link::after{inset:-12px -16px}
+.mobile-nav-contact .contact-link::after{inset:-12px calc(-32px / 3)}
 
 /* Phones: every gap and company logo is two thirds of its desktop size (12 to 8, 24 to 16, 48 to 32, 72 to 48,
    96 to 64). The page edges are the exception: 24px on the sides, at the bottom and around the top bar's logo. */
