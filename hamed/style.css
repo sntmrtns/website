@@ -34,7 +34,7 @@ p{font-size:16px}
 .btn::after{content:"";position:absolute;inset:-12px 0}
 .sub-btns{margin:-12px 0 0 24px}
 /* Contact icons: their own group, 96px under the menu, as the menu is under the name. */
-.contact{display:flex;align-items:center;gap:24px;margin-top:96px}
+.contact{display:flex;align-items:center;gap:32px;margin-top:96px}
 .contact-link{position:relative;display:block;color:#fff;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .contact-link:hover{opacity:0.6}
 /* Both icons fill the same 24px box: an envelope with Apple-style smooth corners in a 3px line, and
@@ -42,7 +42,7 @@ p{font-size:16px}
    black edge from 4.68px to 4px wide. */
 .contact-link svg{display:block;width:24px;height:24px}
 /* Clickable area reaches 12px past the icon, halfway into the gap beside it. */
-.contact-link::after{content:"";position:absolute;inset:-12px}
+.contact-link::after{content:"";position:absolute;inset:-12px -16px}
 
 .main{flex:1;min-width:0;align-self:flex-start}
 .content{position:relative;padding-bottom:96px;margin:96px 96px 0 144px}
