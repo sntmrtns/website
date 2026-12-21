@@ -38,7 +38,7 @@ p{font-size:16px}
 .contact-link{position:relative;display:block;color:#fff;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .contact-link:hover{opacity:0.6}
 /* Both icons are inverted: only the "in" of LinkedIn's logo (copied from linkedin.com) and the envelope
-   flap line (2 of its 14 units thick) show, in white, with no square behind. */
+   flap line (2 of its 14 units thick) show, in white; the envelope has an outline as thick as its flap. */
 .contact-link svg{display:block;width:24px;height:24px}
 /* Clickable area reaches 12px past the icon, halfway into the gap beside it. */
 .contact-link::after{content:"";position:absolute;inset:-12px}
