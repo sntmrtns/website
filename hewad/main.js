@@ -1160,8 +1160,14 @@
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowLeft') lbNav(-1);
       else if (e.key === 'ArrowRight') lbNav(1);
-    } else if (navOpen && e.key === 'Escape') {
-      closeNav();
+    } else if (navOpen) {
+      if (e.key === 'Escape') closeNav();
+    } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !lbBusy && !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)) {
+      // Steps through the set under the mouse.
+      const btns = document.querySelectorAll('.design-grid > :hover .set-btn');
+      if (!btns.length) return;
+      e.preventDefault();
+      btns[e.key === 'ArrowLeft' ? 0 : 1].click();
     }
   });
 
