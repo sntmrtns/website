@@ -18,7 +18,7 @@
   // that could be (images, Details buttons) sets its own tabIndex to -1.
   document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
 
-  // Artists in the order they show, then their eras, newest first. Each id matches a menu link in index.html.
+  // Artists in the order they show, then their eras, newest first with tours last. Each id matches a menu link in index.html.
   const design = [
     ['design-playboi-carti', 'Playboi Carti', [
       ['Antagonist 2.0 Tour', [
@@ -31,12 +31,9 @@
         'ken-carson/roblox-xperiment-merch.webp',
         'ken-carson/merch-xperiment-album.webp',
         'ken-carson/merch-xperiment-wwe.webp',
-        'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt.webp',
         'ken-carson/merch-xperiment-cartunez.webp',
         'ken-carson/giveaways-xperiment-5-days-of-xmas-promo.webp',
-      ]],
-      ['Antagonist 2.0 Tour', [
-        'opium/merch-antagonist-2-0-tour-ken-carson.webp',
+        'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt.webp',
       ]],
       ['More Chaos', [
         'ken-carson/merch-more-chaos-pre-order.webp',
@@ -46,10 +43,10 @@
         'ken-carson/merch-more-chaos-complexcon-complex.webp',
       ]],
       ['A Great Chaos', [
-        'ken-carson/merch-a-great-chaos-tour-leg-1.webp',
         'ken-carson/merch-a-great-chaos-ed-hardy-black-friday.webp',
         'ken-carson/merch-a-great-chaos-album.webp',
         'ken-carson/playlists-rapcaviar.webp',
+        'ken-carson/merch-a-great-chaos-tour-leg-1.webp',
       ]],
       ['X', [
         'ken-carson/merch-x-album.webp',
@@ -57,21 +54,21 @@
       ['Project X', [
         'ken-carson/merch-project-x-5-year-anniversary.webp',
       ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-ken-carson.webp',
+      ]],
     ]],
     ['design-destroy-lonely', 'Destroy Lonely', [
       ['Drop Dead Gorgeous', [
         'destroy-lonely/merch-drop-dead-gorgeous-grey-day-tour.webp',
-      ]],
-      ['Antagonist 2.0 Tour', [
-        'opium/merch-antagonist-2-0-tour-destroy-lonely.webp',
       ]],
       ['</3³', [
         'destroy-lonely/merch-3.webp',
       ]],
       ['LOVE LASTS FOREVER', [
         'destroy-lonely/love-lasts-forever-release-party.webp',
-        'destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package.webp',
         'destroy-lonely/merch-love-lasts-forever-album.webp',
+        'destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package.webp',
       ]],
       ['If Looks Could Kill', [
         'destroy-lonely/merch-if-looks-could-kill-look-killa-box-set.webp',
@@ -82,13 +79,13 @@
       ['NO STYLIST', [
         'destroy-lonely/merch-no-stylist-4-year-anniversary-white.webp',
       ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-destroy-lonely.webp',
+      ]],
     ]],
     ['design-hxg', 'HXG', [
       ['MADNESS', [
         'hxg/madness-rage-room-listening-event.webp',
-      ]],
-      ['Antagonist 2.0 Tour', [
-        'opium/merch-antagonist-2-0-tour-hxg.webp',
       ]],
       ['Homixide Lifestyle 2', [
         'hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-zippo.webp',
@@ -96,11 +93,14 @@
         'hxg/merch-homixide-lifestyle-2-scratch-to-reveal-accessories.webp',
       ]],
       ['i5u5we5', [
-        'hxg/giveaways-i5u5we5-tour-tickets-promo.webp',
         'hxg/merch-i5u5we5-album.webp',
+        'hxg/giveaways-i5u5we5-tour-tickets-promo.webp',
       ]],
       ['Homixide Lifestyle', [
         'hxg/merch-homixide-lifestyle-anniversary-vinyls.webp',
+      ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-hxg.webp',
       ]],
     ]],
     ['design-pierre-bourne', "Pi'erre Bourne", [
@@ -129,11 +129,11 @@
       ]],
     ]],
     ['design-apollored1', 'ApolloRed1', [
-      ['Antagonist 2.0 Tour', [
-        'opium/merch-antagonist-2-0-tour-apollored1.webp',
-      ]],
       ['PLEASURES', [
         'apollored1/pleasures.webp',
+      ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-apollored1.webp',
       ]],
     ]],
   ];
@@ -262,9 +262,7 @@
     const heading = document.createElement('h3');
     heading.className = 'exp-group';
     heading.textContent = artist;
-    const erasEl = document.createElement('div');
-    erasEl.className = 'design-eras';
-    group.append(heading, erasEl);
+    group.appendChild(heading);
     designBox.appendChild(group);
 
     // Artists and eras take no room until they start loading, so the
@@ -274,16 +272,13 @@
       const era = document.createElement('div');
       era.className = 'design-era';
       era.style.display = 'none';
-      // An era is as wide as its images, up to a full row: three across, or two on phones.
-      era.style.setProperty('--wide', Math.min(files.length, 3));
-      era.style.setProperty('--narrow', Math.min(files.length, 2));
       const title = document.createElement('h4');
       title.className = 'era-name';
       title.textContent = name;
       const grid = document.createElement('div');
       grid.className = 'design-grid';
       era.append(title, grid);
-      erasEl.appendChild(era);
+      group.appendChild(era);
       files.forEach((file, i) => {
         const img = zoomableImage('design/' + file, artist + ', ' + name + ', ' + (i + 1) + ' of ' + files.length);
         grid.appendChild(img);
