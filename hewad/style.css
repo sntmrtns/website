@@ -4,7 +4,7 @@
 *::-webkit-scrollbar{display:none}
 img{-webkit-user-drag:none}
 :focus-visible{outline:1px solid #000;outline-offset:4px}
-.design img:focus-visible,.photos img:focus-visible{outline-offset:-4px}
+.design img:focus-visible{outline-offset:-4px}
 button{appearance:none;-webkit-appearance:none;background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer}
 html{font-family:"Roboto Mono",monospace;font-weight:300;color:#000;scrollbar-width:none}
 body{background:#fff;margin:0;opacity:0;overflow-anchor:none;animation:reveal 0s linear 9s forwards}
@@ -51,10 +51,8 @@ p{font-size:16px}
 
 .fade{opacity:0;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
 .fade:not(.loaded){pointer-events:none}
-.section-shown .fade.loaded,.section-shown .fade.loaded+.video-caption{opacity:1}
+.section-shown .fade.loaded{opacity:1}
 .section-enter .fade{transition:none}
-.section-warm{display:block!important;height:0;overflow:hidden;visibility:hidden}
-iframe.fade{opacity:.01;will-change:opacity}
 
 #section-work .exp-group{margin:0 0 24px;padding:0;font-size:20px;font-weight:600;letter-spacing:.015em}
 .work{--gap:72px;padding:0 0 var(--gap)}
@@ -93,20 +91,6 @@ iframe.fade{opacity:.01;will-change:opacity}
 .photos-row:last-child{margin-bottom:0}
 .photos-row div{min-width:0;overflow:hidden}
 .photos-row img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-
-.videobox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
-.videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
-/* Each line is only as tall as its capitals, so any gap added here is exactly what shows. */
-.video-caption{margin:24px 0 0;line-height:.75}
-.video-caption span{display:block}
-.video-caption span:first-child{margin-bottom:12px;font-weight:600;text-transform:uppercase}
-
-/* Headings here are only as tall as their capitals, so any gap added is exactly what shows. */
-.music h2{margin:0 0 24px;line-height:.75}
-.personal,.production{margin-bottom:96px}
-.gridbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.gridbox iframe{display:block;width:100%;height:178.5px;border:0;overflow:hidden}
-.gridbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 
 #site-lock{position:fixed;inset:0;z-index:9999}
 #lightbox{position:fixed;inset:0;z-index:10000;background:rgba(255,255,255,.92);display:none;opacity:0;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;cursor:zoom-out;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
@@ -170,12 +154,6 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .duties li:not(:last-child){margin-bottom:16px}
 
   .photos-row{gap:16px;margin-bottom:16px}
-  .videobox{grid-template-columns:1fr;gap:32px}
-  .video-caption{margin-top:16px}
-  .video-caption span:first-child{margin-bottom:8px}
-  .personal,.production{margin-bottom:64px}
-  .gridbox{grid-template-columns:1fr;gap:16px}
-  .gridbox iframe{height:120px}
 }
 
 /* Phone-sized screens only: the design grid is two across. Wider windows keep three. */
