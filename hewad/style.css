@@ -147,6 +147,8 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .work:has(+.exp-group){--gap:64px}
   .entry-logo{height:calc(var(--logo-h,32px) * 2 / 3)}
   .entry-text{font-size:calc(36px * 2 / 3)}
+  /* The widest logo: two thirds is wider than a phone, so it stops at the page edges. */
+  #fanengagement .entry-logo{height:min(calc(var(--logo-h,32px) * 2 / 3),calc((100vw - 48px) * 30 / 419))}
   .work-role,.work-desc{margin-top:16px}
   .duty-toggle{font-size:14px;margin-top:16px}
   .duty-toggle::after{inset:-14px -14px -12px}
