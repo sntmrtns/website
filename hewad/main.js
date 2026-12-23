@@ -860,34 +860,38 @@
         });
         if (items.length === 1) return;
 
-        // A set shows one design at a time, with its place in the set and a Next button underneath.
+        // A set shows one design at a time, with Back, its place in the set and Next underneath.
         const caption = document.createElement('div');
         caption.className = 'set-caption';
         const count = document.createElement('span');
-        const next = document.createElement('button');
-        next.type = 'button';
-        next.tabIndex = -1;
-        next.className = 'set-next';
-        next.textContent = 'Next';
-        next.setAttribute('aria-label', 'Next design in this set');
-        caption.append(count, next);
-        set.appendChild(caption);
         let at = 0;
+        const step = by => (at + by + items.length) % items.length;
         const show = () => {
           count.textContent = (at + 1) + ' / ' + items.length;
           img.alt = label + ', design ' + (at + 1) + ' of ' + items.length;
         };
         show();
-        const warmUp = () => { new Image().src = fileFor(img, items[(at + 1) % items.length][0]); };
-        next.addEventListener('pointerenter', warmUp);
-        next.addEventListener('click', () => {
-          at = (at + 1) % items.length;
-          img.dataset.index = starts[at];
-          img.dataset.src = 'design/' + items[at][0] + '.webp';
-          show();
-          swapIn(img, items[at][0]);
-          warmUp();
+        const [back, next] = [['Back', 'Previous', -1], ['Next', 'Next', 1]].map(([text, spoken, by]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.tabIndex = -1;
+          btn.className = 'set-btn';
+          btn.textContent = text;
+          btn.setAttribute('aria-label', spoken + ' design in this set');
+          const warmUp = () => { new Image().src = fileFor(img, items[step(by)][0]); };
+          btn.addEventListener('pointerenter', warmUp);
+          btn.addEventListener('click', () => {
+            at = step(by);
+            img.dataset.index = starts[at];
+            img.dataset.src = 'design/' + items[at][0] + '.webp';
+            show();
+            swapIn(img, items[at][0]);
+            warmUp();
+          });
+          return btn;
         });
+        caption.append(back, count, next);
+        set.appendChild(caption);
       });
     });
   });
