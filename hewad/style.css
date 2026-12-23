@@ -25,7 +25,7 @@ p{font-size:16px}
 .nav{gap:36px}
 .sub-btns{gap:24px}
 /* Ends exactly where the last letter of the name does. */
-.logo{width:112px}
+.logo{width:142px}
 .name{margin:0;white-space:nowrap;font-weight:600;font-size:20px;line-height:.75}
 .btn{position:relative;width:fit-content;font-size:20px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .btn:not([aria-current="page"]):hover{opacity:0.6}
