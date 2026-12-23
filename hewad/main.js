@@ -18,61 +18,129 @@
   // that could be (images, Details buttons) sets its own tabIndex to -1.
   document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
 
+  // Artists in the order they show, then their eras, newest first. Each id matches a menu link in index.html.
   const design = [
-    ['destroy-lonely/merch-if-looks-could-kill-look-killa-box-set.webp', 1],
-    ['hxg/madness-rage-room-listening-event.webp', 1],
-    ['ken-carson/merch-more-chaos-pre-order.webp', 1],
-    ['destroy-lonely/love-lasts-forever-release-party.webp', 1],
-    ['ken-carson/merch-xperiment-funko-pop-3-pack.webp', 1],
-    ['pierre-bourne/merch-made-in-paris-vinyls.webp', 1],
-    ['ken-carson/merch-a-great-chaos-tour-leg-1.webp', 1],
-    ['destroy-lonely/giveaways-if-looks-could-kill-gift-box-promo.webp', 1],
-    ['ken-carson/roblox-xperiment-merch.webp', 1],
-    ['ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel.webp', 1],
-    ['destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package.webp', 1],
-    ['hxg/giveaways-i5u5we5-tour-tickets-promo.webp', 1],
-    ['opium/merch-antagonist-2-0-tour-destroy-lonely.webp', 1],
-    ['ken-carson/merch-xperiment-album.webp', 1],
-    ['rema/merch-singles-day.webp', 1],
-    ['ken-carson/merch-a-great-chaos-ed-hardy-black-friday.webp', 1],
-    ['destroy-lonely/merch-no-stylist-4-year-anniversary-white.webp', 1],
-    ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-zippo.webp', 1],
-    ['ken-carson/giveaways-more-chaos-wtf-scavenger-hunt.webp', 1],
-    ['rema/merch-tea.webp', 1],
-    ['destroy-lonely/roblox-if-looks-could-kill-virtual-concert.webp', 1],
-    ['ken-carson/merch-project-x-5-year-anniversary.webp', 1],
-    ['hxg/merch-homixide-lifestyle-anniversary-vinyls.webp', 1],
-    ['destroy-lonely/merch-love-lasts-forever-album.webp', 1],
-    ['opium/merch-antagonist-2-0-tour-playboi-carti.webp', 1],
-    ['ken-carson/merch-xperiment-wwe.webp', 1],
-    ['destroy-lonely/merch-if-looks-could-kill-pop-up-look-killa-juice.webp', 1],
-    ['ken-carson/giveaways-more-chaos-5-days-of-xmas-promo.webp', 1],
-    ['pierre-bourne/giveaways-grails-show-tickets-promo.webp', 1],
-    ['destroy-lonely/merch-3.webp', 1],
-    ['ken-carson/merch-x-album.webp', 1],
-    ['hxg/giveaways-homixide-lifestyle-2-signed-cd.webp', 1],
-    ['ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt.webp', 1],
-    ['opium/merch-antagonist-2-0-tour-hxg.webp', 1],
-    ['ken-carson/merch-xperiment-cartunez.webp', 1],
-    ['pierre-bourne/merch-yo-88-tracklist-t-shirts.webp', 1],
-    ['ken-carson/merch-a-great-chaos-album.webp', 1],
-    ['destroy-lonely/merch-drop-dead-gorgeous-grey-day-tour.webp', 1],
-    ['hxg/merch-i5u5we5-album.webp', 1],
-    ['ken-carson/giveaways-xperiment-5-days-of-xmas-promo.webp', 1],
-    ['apollored1/pleasures.webp', 1],
-    ['hxg/merch-homixide-lifestyle-2-scratch-to-reveal-accessories.webp', 1],
-    ['ken-carson/merch-more-chaos-complexcon-complex.webp', 1],
-    ['opium/merch-antagonist-2-0-tour-ken-carson.webp', 1],
-    ['pierre-bourne/merch-good-movie-i-love-pb-t-shirts.webp', 1],
-    ['opium/merch-antagonist-2-0-tour-apollored1.webp', 1],
-    ['ken-carson/playlists-rapcaviar.webp', 1],
-    ['pierre-bourne/merch-the-life-of-pierre-4-vinyl.webp', 1],
+    ['design-playboi-carti', 'Playboi Carti', [
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-playboi-carti.webp',
+      ]],
+    ]],
+    ['design-ken-carson', 'Ken Carson', [
+      ['xperiment', [
+        'ken-carson/merch-xperiment-funko-pop-3-pack.webp',
+        'ken-carson/roblox-xperiment-merch.webp',
+        'ken-carson/merch-xperiment-album.webp',
+        'ken-carson/merch-xperiment-wwe.webp',
+        'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt.webp',
+        'ken-carson/merch-xperiment-cartunez.webp',
+        'ken-carson/giveaways-xperiment-5-days-of-xmas-promo.webp',
+      ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-ken-carson.webp',
+      ]],
+      ['More Chaos', [
+        'ken-carson/merch-more-chaos-pre-order.webp',
+        'ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel.webp',
+        'ken-carson/giveaways-more-chaos-wtf-scavenger-hunt.webp',
+        'ken-carson/giveaways-more-chaos-5-days-of-xmas-promo.webp',
+        'ken-carson/merch-more-chaos-complexcon-complex.webp',
+      ]],
+      ['A Great Chaos', [
+        'ken-carson/merch-a-great-chaos-tour-leg-1.webp',
+        'ken-carson/merch-a-great-chaos-ed-hardy-black-friday.webp',
+        'ken-carson/merch-a-great-chaos-album.webp',
+        'ken-carson/playlists-rapcaviar.webp',
+      ]],
+      ['X', [
+        'ken-carson/merch-x-album.webp',
+      ]],
+      ['Project X', [
+        'ken-carson/merch-project-x-5-year-anniversary.webp',
+      ]],
+    ]],
+    ['design-destroy-lonely', 'Destroy Lonely', [
+      ['Drop Dead Gorgeous', [
+        'destroy-lonely/merch-drop-dead-gorgeous-grey-day-tour.webp',
+      ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-destroy-lonely.webp',
+      ]],
+      ['</3³', [
+        'destroy-lonely/merch-3.webp',
+      ]],
+      ['LOVE LASTS FOREVER', [
+        'destroy-lonely/love-lasts-forever-release-party.webp',
+        'destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package.webp',
+        'destroy-lonely/merch-love-lasts-forever-album.webp',
+      ]],
+      ['If Looks Could Kill', [
+        'destroy-lonely/merch-if-looks-could-kill-look-killa-box-set.webp',
+        'destroy-lonely/giveaways-if-looks-could-kill-gift-box-promo.webp',
+        'destroy-lonely/roblox-if-looks-could-kill-virtual-concert.webp',
+        'destroy-lonely/merch-if-looks-could-kill-pop-up-look-killa-juice.webp',
+      ]],
+      ['NO STYLIST', [
+        'destroy-lonely/merch-no-stylist-4-year-anniversary-white.webp',
+      ]],
+    ]],
+    ['design-hxg', 'HXG', [
+      ['MADNESS', [
+        'hxg/madness-rage-room-listening-event.webp',
+      ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-hxg.webp',
+      ]],
+      ['Homixide Lifestyle 2', [
+        'hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-zippo.webp',
+        'hxg/giveaways-homixide-lifestyle-2-signed-cd.webp',
+        'hxg/merch-homixide-lifestyle-2-scratch-to-reveal-accessories.webp',
+      ]],
+      ['i5u5we5', [
+        'hxg/giveaways-i5u5we5-tour-tickets-promo.webp',
+        'hxg/merch-i5u5we5-album.webp',
+      ]],
+      ['Homixide Lifestyle', [
+        'hxg/merch-homixide-lifestyle-anniversary-vinyls.webp',
+      ]],
+    ]],
+    ['design-pierre-bourne', "Pi'erre Bourne", [
+      ['Made In Paris', [
+        'pierre-bourne/merch-made-in-paris-vinyls.webp',
+      ]],
+      ['Grails', [
+        'pierre-bourne/giveaways-grails-show-tickets-promo.webp',
+      ]],
+      ['Good Movie', [
+        'pierre-bourne/merch-good-movie-i-love-pb-t-shirts.webp',
+      ]],
+      ['Yo!88', [
+        'pierre-bourne/merch-yo-88-tracklist-t-shirts.webp',
+      ]],
+      ["The Life Of Pi'erre 4", [
+        'pierre-bourne/merch-the-life-of-pierre-4-vinyl.webp',
+      ]],
+    ]],
+    ['design-rema', 'Rema', [
+      ['TEA', [
+        'rema/merch-tea.webp',
+      ]],
+      ['Rave & Roses', [
+        'rema/merch-singles-day.webp',
+      ]],
+    ]],
+    ['design-apollored1', 'ApolloRed1', [
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-apollored1.webp',
+      ]],
+      ['PLEASURES', [
+        'apollored1/pleasures.webp',
+      ]],
+    ]],
   ];
 
   const SECTIONS = ['work', 'design'];
   const FADE_MS = 250;
   const EASE = 'cubic-bezier(0.16,1,0.3,1)';
-  const ROW_SIZE = 3;
   const SCROLL_KEYS = [' ', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'];
 
   const touch = matchMedia('(pointer: coarse)').matches;
@@ -186,40 +254,46 @@
     img.src = img.dataset.src;
   }
 
-  function buildRows(box, items, section, dir, label) {
-    const rows = [];
-    for (let i = 0; i < items.length; i += ROW_SIZE) rows.push(items.slice(i, i + ROW_SIZE));
-    let n = 0;
-    rows.forEach(row => {
-      const rowEl = document.createElement('div');
-      rowEl.className = 'photos-row';
-      // Rows take no room until they start loading, so the
-      // page can't be scrolled into empty space below what has come in.
-      rowEl.style.display = 'none';
-      const ratios = row.map(([, ratio]) => ratio);
-      const missing = (ROW_SIZE - row.length) * ratios.reduce((sum, r) => sum + r, 0) / row.length;
-      rowEl.style.aspectRatio = ratios.reduce((sum, r) => sum + r, 0) + missing;
-      row.forEach(([name, ratio]) => {
-        const cell = document.createElement('div');
-        cell.style.flex = ratio;
-        const img = zoomableImage(dir + name, label + ' ' + ++n + ' of ' + items.length);
-        cell.appendChild(img);
-        rowEl.appendChild(cell);
-        queueLoad(section, 'image', done => {
-          rowEl.style.display = '';
+  const designBox = document.getElementById('designbox');
+  design.forEach(([id, artist, eras]) => {
+    const group = document.createElement('div');
+    group.id = id;
+    group.className = 'design-group href-section';
+    const heading = document.createElement('h3');
+    heading.className = 'exp-group';
+    heading.textContent = artist;
+    const erasEl = document.createElement('div');
+    erasEl.className = 'design-eras';
+    group.append(heading, erasEl);
+    designBox.appendChild(group);
+
+    // Artists and eras take no room until they start loading, so the
+    // page can't be scrolled into empty space below what has come in.
+    group.style.display = 'none';
+    eras.forEach(([name, files]) => {
+      const era = document.createElement('div');
+      era.className = 'design-era';
+      era.style.display = 'none';
+      // An era is as wide as its images, up to a full row: three across, or two on phones.
+      era.style.setProperty('--wide', Math.min(files.length, 3));
+      era.style.setProperty('--narrow', Math.min(files.length, 2));
+      const title = document.createElement('h4');
+      title.className = 'era-name';
+      title.textContent = name;
+      const grid = document.createElement('div');
+      grid.className = 'design-grid';
+      era.append(title, grid);
+      erasEl.appendChild(era);
+      files.forEach((file, i) => {
+        const img = zoomableImage('design/' + file, artist + ', ' + name + ', ' + (i + 1) + ' of ' + files.length);
+        grid.appendChild(img);
+        queueLoad('design', 'image', done => {
+          group.style.display = era.style.display = '';
           loadImage(img, done);
         });
       });
-      if (missing) {
-        const spacer = document.createElement('div');
-        spacer.style.flex = missing;
-        rowEl.appendChild(spacer);
-      }
-      box.appendChild(rowEl);
     });
-  }
-
-  buildRows(document.getElementById('designbox'), design, 'design', 'design/', 'Image');
+  });
 
   document.querySelectorAll('.work').forEach(entry => {
     const duties = entry.querySelector('.duties');
@@ -377,6 +451,8 @@
 
   function scrollToId(id) {
     const el = document.getElementById(id);
+    // Anything still waiting to load takes no room, which would put the target in the wrong place.
+    document.querySelectorAll('.design-group,.design-era').forEach(box => { box.style.display = ''; });
     const anchor = el.closest('[id^="section-"]').querySelector('.href-section');
     const top = el.getBoundingClientRect().top - anchor.getBoundingClientRect().top;
     const reach = document.documentElement.scrollHeight - padHeight - window.innerHeight;

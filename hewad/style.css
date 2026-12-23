@@ -27,7 +27,7 @@ p{font-size:16px}
 /* Ends exactly where the last letter of the name does. */
 .logo{width:142px}
 .name{margin:0;white-space:nowrap;font-weight:600;font-size:20px;line-height:.75}
-.btn{position:relative;width:fit-content;font-size:20px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.btn{position:relative;width:fit-content;white-space:nowrap;font-size:20px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .btn:not([aria-current="page"]):hover{opacity:0.6}
 .btn[aria-current="page"]{text-transform:uppercase;font-weight:600;pointer-events:none}
 /* Clickable area reaches 12px past the text, halfway into the smallest gap. */
@@ -44,6 +44,13 @@ p{font-size:16px}
 /* Clickable area reaches 12px above and below the icon and 16px to each side, halfway into the gap. */
 .contact-link::after{content:"";position:absolute;inset:-12px -16px}
 
+/* Short windows: the list of artists is long, so the menu tightens to keep the contact icons on screen. */
+@media(max-height:920px){
+  #sub-design{gap:16px}
+  #sub-design .btn::after{inset:-8px 0}
+  .contact{margin-top:48px}
+}
+
 .main{flex:1;min-width:0;align-self:flex-start}
 .content{position:relative;padding-bottom:96px;margin:96px 96px 0 144px}
 .content h2{margin:0 0 20px;text-transform:uppercase}
@@ -54,7 +61,7 @@ p{font-size:16px}
 .section-shown .fade.loaded{opacity:1}
 .section-enter .fade{transition:none}
 
-#section-work .exp-group{margin:0 0 24px;padding:0;font-size:20px;font-weight:600;letter-spacing:.015em}
+.content .exp-group{margin:0 0 24px;text-transform:uppercase;padding:0;font-size:20px;font-weight:600;letter-spacing:.015em}
 .work{--gap:72px;padding:0 0 var(--gap)}
 .work:has(+.exp-group){--gap:96px}
 .work:last-child{padding-bottom:0}
@@ -82,15 +89,17 @@ p{font-size:16px}
 .duties li::before{content:"\2014";position:absolute;left:0;top:0}
 /* Every line of text in Experience is trimmed to its capitals, so any gap added above is
    exactly what shows. */
-#section-work .exp-group,.work-role,.work-desc,.duties li,.duties li::before{text-box:trim-both cap alphabetic}
+.content .exp-group,.work-role,.work-desc,.duties li,.duties li::before{text-box:trim-both cap alphabetic}
 .duties li:not(:last-child){margin-bottom:24px}
 .duty-toggle{display:block;position:relative;line-height:.75}
 .duty-toggle::after{content:"";position:absolute;inset:-8px -8px -4px}
 
-.photos-row{display:flex;gap:24px;margin-bottom:24px}
-.photos-row:last-child{margin-bottom:0}
-.photos-row div{min-width:0;overflow:hidden}
-.photos-row img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.design-group:not(:last-child){margin-bottom:96px}
+.design-eras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px 24px;align-items:end}
+.design-era{grid-column:span var(--wide)}
+.era-name{margin:0 0 24px;font-size:16px;font-weight:300;line-height:1.5;text-box:trim-both cap alphabetic}
+.design-grid{display:grid;grid-template-columns:repeat(var(--wide),minmax(0,1fr));gap:24px}
+.design img{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
 
 #site-lock{position:fixed;inset:0;z-index:9999}
 #lightbox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.92);display:none;opacity:0;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;cursor:zoom-out;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
@@ -140,7 +149,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   p{font-size:14px;margin:0}
   .content h2{margin:0 0 16px}
 
-  #section-work .exp-group{font-size:17.5px;margin:0 0 16px}
+  .content .exp-group{font-size:17.5px;margin:0 0 16px}
   .work{--gap:48px}
   .work:has(+.exp-group){--gap:64px}
   .entry-logo{height:calc(var(--logo-h,32px) * 2 / 3)}
@@ -153,15 +162,18 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .duties li{font-size:14px;padding-left:16px}
   .duties li:not(:last-child){margin-bottom:16px}
 
-  .photos-row{gap:16px;margin-bottom:16px}
+  .design-group:not(:last-child){margin-bottom:64px}
+  .design-eras{gap:48px 16px}
+  /* A long name may run into the gap before it wraps. */
+  .era-name{font-size:14px;margin:0 -12px 16px 0}
+  .design-grid{gap:16px}
 }
 
 /* Phone-sized screens only: the design grid is two across. Wider windows keep three. */
 @media(max-width:768px){
-  .design{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .design .photos-row{display:contents}
-  .design .photos-row div{aspect-ratio:1}
-  .design .photos-row div:empty{display:none}
+  .design-eras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .design-era{grid-column:span var(--narrow)}
+  .design-grid{grid-template-columns:repeat(var(--narrow),minmax(0,1fr))}
 }
 
 @media(max-width:1575px) and (pointer:coarse){
