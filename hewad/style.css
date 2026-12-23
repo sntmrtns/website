@@ -25,7 +25,7 @@ p{font-size:16px}
 .nav{gap:36px}
 .sub-btns{gap:24px}
 /* Ends exactly where the last letter of the name does. */
-.logo{width:142px}
+.logo{width:112px}
 .name{margin:0;white-space:nowrap;font-weight:600;font-size:20px;line-height:.75}
 .btn{position:relative;width:fit-content;font-size:20px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .btn:not([aria-current="page"]):hover{opacity:0.6}
@@ -124,7 +124,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 
 /* The black stops 2px short, so it can't shave the top off a heading sitting right under it. */
 .mobile-bar{display:none;position:fixed;top:0;left:0;right:0;height:calc(80px + env(safe-area-inset-top,0px));background:linear-gradient(#000,#000) 0 0/100% calc(100% - 2px) no-repeat;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top,0px) 24px 0;z-index:200;box-sizing:border-box}
-.mobile-bar-logo{height:32px;width:auto;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
+.mobile-bar-logo{height:40px;width:auto;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
 .mobile-bar-btn{padding:8px 0 8px 8px;display:flex;flex-direction:column;gap:9px;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
 .mobile-bar-btn span{display:block;width:24px;height:2px;background:#fff}
 body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile-bar-btn{opacity:0;pointer-events:none}
