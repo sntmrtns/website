@@ -1,0 +1,204 @@
+@font-face{font-family:"Roboto Mono";font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/roboto-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+*{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
+*::-webkit-scrollbar{display:none}
+img{-webkit-user-drag:none}
+:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.design img:focus-visible,.photos img:focus-visible{outline-offset:-4px}
+button{appearance:none;-webkit-appearance:none;background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+html{font-family:"Roboto Mono",monospace;font-weight:300;color:#fff;scrollbar-width:none}
+body{background:#000;margin:0;opacity:0;overflow-anchor:none;animation:reveal 0s linear 9s forwards}
+body.fade-in{animation:fadeIn 1s cubic-bezier(0.16,1,0.3,1) 0.5s both}
+body:has(#lightbox.lb-visible){overflow:hidden}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes reveal{to{opacity:1}}
+h2{font-size:20px}
+p{font-size:16px}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.site-root{display:flex;max-width:2560px;margin:0 auto}
+/* As wide as the logo and the name, so the gap to the content is exactly what shows. */
+.header{width:142px;margin-left:96px;padding-top:96px;position:sticky;top:0;height:100%}
+.logo-box,.nav,.sub-btns{display:flex;flex-direction:column}
+/* Sidebar text is only as tall as its capitals, so any gap added is exactly what shows. */
+.logo-box{width:fit-content;gap:48px;margin-bottom:96px}
+.nav{gap:36px}
+.sub-btns{gap:24px}
+/* Ends exactly where the last letter of the name does. */
+.logo{width:142px}
+.name{margin:0;white-space:nowrap;font-weight:600;font-size:20px;line-height:.75}
+.btn{position:relative;width:fit-content;font-size:20px;line-height:.75;text-align:left;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.btn:not([aria-current="page"]):hover{opacity:0.6}
+.btn[aria-current="page"]{text-transform:uppercase;font-weight:600;pointer-events:none}
+/* Clickable area reaches 12px past the text, halfway into the smallest gap. */
+.btn::after{content:"";position:absolute;inset:-12px 0}
+.sub-btns{margin:-12px 0 0 24px}
+/* Contact icons: their own group, 96px under the menu, as the menu is under the name. */
+.contact{display:flex;align-items:center;gap:32px;margin-top:96px}
+.contact-link{position:relative;display:block;color:#fff;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.contact-link:hover{opacity:0.6}
+/* Both icons fill the same 24px box: an envelope with Apple-style smooth corners in a 3px line, and
+   LinkedIn's own "in" (copied from linkedin.com), cropped to its edges, at
+   its own letter thickness. */
+.contact-link svg{display:block;width:24px;height:24px}
+/* Clickable area reaches 12px above and below the icon and 16px to each side, halfway into the gap. */
+.contact-link::after{content:"";position:absolute;inset:-12px -16px}
+
+.main{flex:1;min-width:0;align-self:flex-start}
+.content{position:relative;padding-bottom:96px;margin:96px 96px 0 144px}
+.content h2{margin:0 0 20px;text-transform:uppercase}
+.href-section{scroll-margin-top:94px}
+
+.fade{opacity:0;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
+.fade:not(.loaded){pointer-events:none}
+.section-shown .fade.loaded,.section-shown .fade.loaded+.video-caption{opacity:1}
+.section-enter .fade{transition:none}
+.section-warm{display:block!important;height:0;overflow:hidden;visibility:hidden}
+iframe.fade{opacity:.01;will-change:opacity}
+
+#section-work .exp-group{margin:0 0 24px;padding:0;font-size:20px;font-weight:600;letter-spacing:.015em}
+.work{--gap:72px;padding:0 0 var(--gap)}
+.work:has(+.exp-group){--gap:96px}
+.work:last-child{padding-bottom:0}
+/* Gaps under a closed entry count from the Details underline, which hangs 3px under the letters. */
+.work.collapsed{padding-bottom:calc(var(--gap) + 3px)}
+.work.collapsed:last-child{padding-bottom:3px}
+.entry-name{margin:0}
+/* A linked logo fades on hover, like the menu. */
+.entry-link{display:block;width:fit-content;max-width:100%;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.entry-link:hover{opacity:0.6}
+/* Links in the text are underlined like Details. */
+.work-desc a,.duties a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.work-desc a:hover,.duties a:hover{opacity:0.6}
+.entry-logo{display:block;width:auto;height:var(--logo-h,32px);max-width:100%;margin:0}
+.work-role{margin:24px 0 0;line-height:1.5}
+.work-desc{margin:24px 0 0;line-height:1.5;text-wrap:pretty}
+.duty-toggle{margin:24px 0 0;font-size:16px;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+.duty-toggle:hover{opacity:0.6}
+.duties-wrap{display:flow-root}
+.collapsed .duties-wrap{display:none}
+/* 24px below the Details underline, which hangs 3px under the letters. */
+.duties{display:flex;align-items:flex-start;gap:24px;margin:calc(24px + 3px) 0 0}
+.duty-col{flex:1 1 0;min-width:0;margin:0;padding:0;list-style:none}
+.duties li{position:relative;margin:0;padding-left:24px;font-size:16px;line-height:1.5;text-wrap:pretty}
+.duties li::before{content:"\2014";position:absolute;left:0;top:0}
+/* Every line of text in Experience is trimmed to its capitals, so any gap added above is
+   exactly what shows. */
+#section-work .exp-group,.work-role,.work-desc,.duties li,.duties li::before{text-box:trim-both cap alphabetic}
+.duties li:not(:last-child){margin-bottom:24px}
+.duty-toggle{display:block;position:relative;line-height:.75}
+.duty-toggle::after{content:"";position:absolute;inset:-8px -8px -4px}
+
+.photos-row{display:flex;gap:24px;margin-bottom:24px}
+.photos-row:last-child{margin-bottom:0}
+.photos-row div{min-width:0;overflow:hidden}
+.photos-row img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+
+.videobox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
+.videobox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+/* Each line is only as tall as its capitals, so any gap added here is exactly what shows. */
+.video-caption{margin:24px 0 0;line-height:.75}
+.video-caption span{display:block}
+.video-caption span:first-child{margin-bottom:12px;font-weight:600;text-transform:uppercase}
+
+/* Headings here are only as tall as their capitals, so any gap added is exactly what shows. */
+.music h2{margin:0 0 24px;line-height:.75}
+.personal,.production{margin-bottom:96px}
+.gridbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gridbox iframe{display:block;width:100%;height:178.5px;border:0;overflow:hidden}
+.gridbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+
+#site-lock{position:fixed;inset:0;z-index:9999}
+#lightbox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.92);display:none;opacity:0;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;cursor:zoom-out;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
+#lightbox.lb-visible{display:grid}
+#lightbox.lb-open{opacity:1}
+#lightbox img{height:90vh;max-width:80vw;width:auto;object-fit:contain;pointer-events:none}
+#lb-prev,#lb-next{display:flex;line-height:0;padding:clamp(10px,1.2vh,14px);opacity:0.4;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+#lb-prev{justify-self:end;margin-right:2.8vh}
+#lb-next{justify-self:start;margin-left:2.8vh}
+#lb-close{position:absolute;top:env(safe-area-inset-top,0px);right:clamp(14px,1.6vh,20px);height:clamp(56px,5.8vh,72px);width:clamp(30px,3.4vh,40px);display:flex;align-items:center;justify-content:center;opacity:0.4;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
+#lb-prev:hover,#lb-next:hover,#lb-close:hover{opacity:1}
+#lb-close span{position:absolute;width:20px;height:1.5px;background:#fff;left:50%;top:50%}
+#lb-close span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
+#lb-close span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* The black stops 2px short, so it can't shave the top off a heading sitting right under it. */
+.mobile-bar{display:none;position:fixed;top:0;left:0;right:0;height:calc(80px + env(safe-area-inset-top,0px));background:linear-gradient(#000,#000) 0 0/100% calc(100% - 2px) no-repeat;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top,0px) 24px 0;z-index:200;box-sizing:border-box}
+.mobile-bar-logo{height:32px;width:auto;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
+.mobile-bar-btn{padding:8px 0 8px 8px;display:flex;flex-direction:column;gap:9px;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
+.mobile-bar-btn span{display:block;width:24px;height:2px;background:#fff}
+body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile-bar-btn{opacity:0;pointer-events:none}
+.mobile-nav{display:none;position:fixed;inset:0;background:#000;z-index:300;flex-direction:column;justify-content:center;padding:0 24px;pointer-events:none;box-sizing:border-box;opacity:0;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
+.mobile-nav.visible{display:flex}
+.mobile-nav.open{opacity:1;pointer-events:auto}
+.mobile-nav-close{position:absolute;top:env(safe-area-inset-top,0px);right:19px;height:80px;width:34px;display:flex;align-items:center;justify-content:center}
+.mobile-nav-close span{position:absolute;width:34px;height:2px;background:#fff;left:50%;top:50%}
+.mobile-nav-close span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
+.mobile-nav-close span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
+.mobile-nav-links{display:flex;flex-direction:column}
+.mobile-nav-btn{padding:24px 0;border-bottom:1px solid #1c1c1c;font-size:17.5px;line-height:.75;text-align:left}
+.mobile-nav-btn[aria-current="page"]{text-transform:uppercase;font-weight:600}
+/* Phones: gaps are two thirds of desktop (96 to 64, 32 to 21.33) and the icons seven eighths, like the text. */
+.mobile-nav-contact{display:flex;align-items:center;gap:calc(32px * 2 / 3);margin-top:64px}
+.mobile-nav-contact svg{width:21px;height:21px}
+.mobile-nav-contact .contact-link::after{inset:-12px calc(-32px / 3)}
+
+/* Phones: every gap and company logo is two thirds of its desktop size (12 to 8, 24 to 16, 48 to 32, 72 to 48,
+   96 to 64). The page edges are the exception: 24px on the sides, at the bottom and around the top bar's logo. */
+@media(max-width:1575px){
+  .site-root{max-width:none;margin:0}
+  .mobile-bar{display:flex}
+  .header{display:none}
+  .content{margin:0;padding:calc(env(safe-area-inset-top,0px) + 80px) 24px 24px}
+  .href-section{scroll-margin-top:calc(80px + env(safe-area-inset-top,0px))}
+  /* All text is seven eighths of its desktop size: 16 to 14, 20 to 17.5. */
+  h2{font-size:17.5px}
+  p{font-size:14px;margin:0}
+  .content h2{margin:0 0 16px}
+
+  #section-work .exp-group{font-size:17.5px;margin:0 0 16px}
+  .work{--gap:48px}
+  .work:has(+.exp-group){--gap:64px}
+  .entry-logo{height:calc(var(--logo-h,32px) * 2 / 3)}
+  /* The widest logo: two thirds is wider than a phone, so it stops at the page edges. */
+  #fanengagement .entry-logo{height:min(calc(var(--logo-h,32px) * 2 / 3),calc((100vw - 48px) * 30 / 419))}
+  .work-role,.work-desc{margin-top:16px}
+  .duty-toggle{font-size:14px;margin-top:16px}
+  .duty-toggle::after{inset:-14px -14px -12px}
+  .duties{flex-direction:column;align-items:stretch;gap:16px;margin-top:calc(16px + 3px)}
+  .duties li{font-size:14px;padding-left:16px}
+  .duties li:not(:last-child){margin-bottom:16px}
+
+  .photos-row{gap:16px;margin-bottom:16px}
+  .videobox{grid-template-columns:1fr;gap:32px}
+  .video-caption{margin-top:16px}
+  .video-caption span:first-child{margin-bottom:8px}
+  .personal,.production{margin-bottom:64px}
+  .gridbox{grid-template-columns:1fr;gap:16px}
+  .gridbox iframe{height:120px}
+}
+
+/* Phone-sized screens only: the design grid is two across. Wider windows keep three. */
+@media(max-width:768px){
+  .design{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .design .photos-row{display:contents}
+  .design .photos-row div{aspect-ratio:1}
+  .design .photos-row div:empty{display:none}
+}
+
+@media(max-width:1575px) and (pointer:coarse){
+  #lightbox img{width:80vw;height:auto;max-height:90vh}
+  #lb-prev,#lb-next{padding:12px;justify-self:auto;margin:0}
+  #lb-close{right:19px;height:80px;width:34px}
+}
+
+/* Printing and saving as a PDF give a blank page. */
+@media print{
+  html{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  body.fade-in{animation-duration:0.01ms;animation-delay:0ms}
+  #lightbox,.mobile-nav,.mobile-bar-logo,.mobile-bar-btn,.fade,.btn,.duty-toggle,
+  #lb-prev,#lb-next,#lb-close,.entry-link,.contact-link,.work-desc a,.duties a{transition-duration:0.01ms}
+}
