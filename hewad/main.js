@@ -19,7 +19,7 @@
   document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
 
   // Artists in alphabetical order, then their eras, newest first with tours last. Each id matches a menu link in index.html.
-  // Every block inside an era is one square, and every line inside a block is one item in it.
+  // Every block inside an era is one square. Every line inside a block is one design in it, shown one at a time.
   // A line's first file is the one on show. The rest (other sizes, colours or wording) come up in full screen.
   const design = [
     ['design-apollored1', 'ApolloRed1', [
@@ -76,15 +76,13 @@
         ],
         [
           ['destroy-lonely/merch-love-lasts-forever-album', 'destroy-lonely/merch-love-lasts-forever-album-1-9x16'],
+          ['destroy-lonely/merch-love-lasts-forever-album-2-1x1', 'destroy-lonely/merch-love-lasts-forever-album-2-9x16'],
         ],
         [
           ['destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package', 'destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package-9x16'],
         ],
         [
           ['destroy-lonely/giveaways-love-lasts-forever-ba-flag-scavenger-hunt-1x1', 'destroy-lonely/giveaways-love-lasts-forever-ba-flag-scavenger-hunt-9x16'],
-        ],
-        [
-          ['destroy-lonely/merch-love-lasts-forever-album-2-1x1', 'destroy-lonely/merch-love-lasts-forever-album-2-9x16'],
         ],
         [
           ['destroy-lonely/merch-love-lasts-forever-fan-packs-1x1', 'destroy-lonely/merch-love-lasts-forever-fan-packs-9x16'],
@@ -133,8 +131,6 @@
         ],
         [
           ['destroy-lonely/giveaways-if-looks-could-kill-insidious-discord-9x16', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-website-9x16', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-banner', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-discord-16x9', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-website-16x9', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-instructions'],
-        ],
-        [
           ['destroy-lonely/giveaways-if-looks-could-kill-insidious-invitation'],
         ],
         [
@@ -180,8 +176,6 @@
         ],
         [
           ['destroy-lonely/giveaways-no-stylist-signed-vinyl-promo-1x1', 'destroy-lonely/giveaways-no-stylist-signed-vinyl-promo-9x16'],
-        ],
-        [
           ['destroy-lonely/giveaways-no-stylist-signed-vinyl-invite'],
         ],
         [
@@ -204,8 +198,6 @@
         ],
         [
           ['destroy-lonely/roblox-no-stylist-virtual-concert-icon-1', 'destroy-lonely/roblox-no-stylist-virtual-concert-thumbnail'],
-        ],
-        [
           ['destroy-lonely/roblox-no-stylist-virtual-concert-icon-2'],
         ],
       ]],
@@ -304,12 +296,10 @@
       ['i5u5we5', [
         [
           ['hxg/merch-i5u5we5-album', 'hxg/merch-i5u5we5-album-1-9x16'],
+          ['hxg/merch-i5u5we5-album-2'],
         ],
         [
           ['hxg/giveaways-i5u5we5-tour-tickets-promo', 'hxg/giveaways-i5u5we5-tour-tickets-instructions', 'hxg/giveaways-i5u5we5-tour-tickets-promo-9x16'],
-        ],
-        [
-          ['hxg/merch-i5u5we5-album-2'],
         ],
       ]],
       ['5TH AMNDMNT', [
@@ -348,7 +338,8 @@
           ['ken-carson/merch-xperiment-funko-pop-3-pack', 'ken-carson/merch-xperiment-funko-pop-3-pack-4x5', 'ken-carson/merch-xperiment-funko-pop-3-pack-9x16'],
         ],
         [
-          ['ken-carson/roblox-xperiment-merch', 'ken-carson/roblox-xperiment-merch-all-4x5', 'ken-carson/roblox-xperiment-merch-all-9x16', 'ken-carson/roblox-xperiment-merch-hat-chains-1x1', 'ken-carson/roblox-xperiment-merch-hat-chains-4x5', 'ken-carson/roblox-xperiment-merch-hat-chains-9x16'],
+          ['ken-carson/roblox-xperiment-merch', 'ken-carson/roblox-xperiment-merch-all-4x5', 'ken-carson/roblox-xperiment-merch-all-9x16'],
+          ['ken-carson/roblox-xperiment-merch-hat-chains-1x1', 'ken-carson/roblox-xperiment-merch-hat-chains-4x5', 'ken-carson/roblox-xperiment-merch-hat-chains-9x16'],
         ],
         [
           ['ken-carson/merch-xperiment-album', 'ken-carson/merch-xperiment-album-all-2-1x1', 'ken-carson/merch-xperiment-album-all-1-4x5', 'ken-carson/merch-xperiment-album-all-2-4x5', 'ken-carson/merch-xperiment-album-all-1-9x16', 'ken-carson/merch-xperiment-album-all-2-9x16'],
@@ -470,9 +461,11 @@
         ],
         [
           ['ken-carson/playlists-rapcaviar', 'ken-carson/playlists-rapcaviar-9x16'],
+          ['ken-carson/playlists-rap-life-1x1', 'ken-carson/playlists-rap-life-9x16'],
         ],
         [
           ['ken-carson/merch-a-great-chaos-tour-leg-1', 'ken-carson/merch-a-great-chaos-tour-leg-1-9x16'],
+          ['ken-carson/merch-a-great-chaos-tour-leg-3-1x1', 'ken-carson/merch-a-great-chaos-tour-leg-3-9x16'],
         ],
         [
           ['ken-carson/giveaways-a-great-chaos-5-days-of-xmas-promo'],
@@ -497,13 +490,7 @@
           ['ken-carson/merch-a-great-chaos-signed-cd-1x1', 'ken-carson/merch-a-great-chaos-signed-cd-9x16'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-tour-leg-3-1x1', 'ken-carson/merch-a-great-chaos-tour-leg-3-9x16'],
-        ],
-        [
           ['ken-carson/merch-a-great-chaos-i-need-u-t-shirt-1x1-1', 'ken-carson/merch-a-great-chaos-i-need-u-t-shirt-1x1-2', 'ken-carson/merch-a-great-chaos-i-need-u-t-shirt-9x16'],
-        ],
-        [
-          ['ken-carson/playlists-rap-life-1x1', 'ken-carson/playlists-rap-life-9x16'],
         ],
         [
           ['ken-carson/tiktok-shop-banner-graffiti'],
@@ -795,36 +782,6 @@
     img.src = src;
   }
 
-  // Where each item of a set sits in its square, as [left, top, width, height] from 0 to 1.
-  // One item fills it, and three or four share it evenly. From five up, the first item is
-  // the large one and the rest line its right and bottom edges, always filling the square.
-  function layout(n) {
-    if (n === 1) return [[0, 0, 1, 1]];
-    if (n === 3) return [[0, 0, 1, 0.5], [0, 0.5, 0.5, 0.5], [0.5, 0.5, 0.5, 0.5]];
-    if (n === 4) return [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 0.5, 0.5], [0.5, 0.5, 0.5, 0.5]];
-    const small = n - 1;
-    let best = null;
-    for (let depth = 1; depth <= 3; depth++) {
-      for (let g = depth + 2; g <= 8; g++) {
-        const missing = g * g - (g - depth) ** 2 - small;
-        if (missing < 0 || missing > g - 2) continue;
-        const score = missing + g * 0.6;
-        if (!best || score < best.score) best = { score, g, depth, missing };
-      }
-    }
-    const { g, depth, missing } = best;
-    const lead = g - depth;
-    const cells = [[0, 0, lead / g, lead / g]];
-    for (let y = 0; y < lead; y++) {
-      for (let x = lead; x < g; x++) cells.push([x / g, y / g, 1 / g, 1 / g]);
-    }
-    for (let y = lead; y < g; y++) {
-      const across = y === g - 1 ? g - missing : g;
-      for (let x = 0; x < across; x++) cells.push([x / across, y / g, 1 / across, 1 / g]);
-    }
-    return cells;
-  }
-
   // Fills whatever room is left beside a design with the design's own edge colour.
   // Photos and textures have no single edge colour, so those stay on black.
   function matchBackground(img) {
@@ -841,12 +798,18 @@
     if (matching >= edge.length * 0.8) img.style.backgroundColor = 'rgb(' + colour.join() + ')';
   }
 
-  // Swaps in the full-size file when a design is shown bigger than its small one.
-  function sharpen(img) {
-    if (img.offsetWidth * devicePixelRatio <= 500) return;
+  // The small file is plenty until a design is shown bigger than about 500 pixels.
+  const fileFor = (img, file) => (img.offsetWidth * devicePixelRatio > 500 ? 'design/' : 'design/small/') + file + '.webp';
+
+  // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
+  function swapIn(img, file) {
     const pre = new Image();
-    pre.onload = () => { img.src = pre.src; };
-    pre.src = img.dataset.src;
+    pre.onload = () => {
+      if (img.dataset.src !== 'design/' + file + '.webp') return;
+      img.src = pre.src;
+      matchBackground(img);
+    };
+    pre.src = fileFor(img, file);
   }
 
   const gallery = [];
@@ -877,24 +840,53 @@
       group.appendChild(era);
       sets.forEach((items, s) => {
         const set = document.createElement('div');
-        set.className = items.length > 1 ? 'design-set several' : 'design-set';
         grid.appendChild(set);
-        const cells = layout(items.length);
-        items.forEach((files, i) => {
-          const label = artist + ', ' + name + ', ' + (s + 1) + ' of ' + sets.length + (items.length > 1 ? ', item ' + (i + 1) : '');
-          const img = zoomableImage('design/' + files[0] + '.webp', label);
-          img.dataset.index = gallery.length;
+        const label = artist + ', ' + name + ', ' + (s + 1) + ' of ' + sets.length;
+        const img = zoomableImage('design/' + items[0][0] + '.webp', label);
+        const starts = items.map(files => {
+          const at = gallery.length;
           files.forEach(file => gallery.push('design/' + file + '.webp'));
-          ['left', 'top', 'width', 'height'].forEach((side, c) => { img.style[side] = cells[i][c] * 100 + '%'; });
-          set.appendChild(img);
-          queueLoad('design', 'image', done => {
-            group.style.display = era.style.display = '';
-            img.addEventListener('load', () => {
-              matchBackground(img);
-              sharpen(img);
-            }, { once: true });
-            loadImage(img, done, 'design/small/' + files[0] + '.webp');
-          });
+          return at;
+        });
+        img.dataset.index = starts[0];
+        set.appendChild(img);
+        queueLoad('design', 'image', done => {
+          group.style.display = era.style.display = '';
+          img.addEventListener('load', () => {
+            matchBackground(img);
+            if (img.offsetWidth * devicePixelRatio > 500 && img.dataset.index === String(starts[0])) swapIn(img, items[0][0]);
+          }, { once: true });
+          loadImage(img, done, 'design/small/' + items[0][0] + '.webp');
+        });
+        if (items.length === 1) return;
+
+        // A set shows one design at a time, with its place in the set and a Next button underneath.
+        const caption = document.createElement('div');
+        caption.className = 'set-caption';
+        const count = document.createElement('span');
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.tabIndex = -1;
+        next.className = 'set-next';
+        next.textContent = 'Next';
+        next.setAttribute('aria-label', 'Next design in this set');
+        caption.append(count, next);
+        set.appendChild(caption);
+        let at = 0;
+        const show = () => {
+          count.textContent = (at + 1) + ' / ' + items.length;
+          img.alt = label + ', design ' + (at + 1) + ' of ' + items.length;
+        };
+        show();
+        const warmUp = () => { new Image().src = fileFor(img, items[(at + 1) % items.length][0]); };
+        next.addEventListener('pointerenter', warmUp);
+        next.addEventListener('click', () => {
+          at = (at + 1) % items.length;
+          img.dataset.index = starts[at];
+          img.dataset.src = 'design/' + items[at][0] + '.webp';
+          show();
+          swapIn(img, items[at][0]);
+          warmUp();
         });
       });
     });
