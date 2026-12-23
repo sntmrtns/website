@@ -18,44 +18,14 @@
   // that could be (images, Details buttons) sets its own tabIndex to -1.
   document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
 
-  // Artists in the order they show, then their eras, newest first with tours last. Each id matches a menu link in index.html.
+  // Artists in alphabetical order, then their eras, newest first with tours last. Each id matches a menu link in index.html.
   const design = [
-    ['design-playboi-carti', 'Playboi Carti', [
-      ['Antagonist 2.0 Tour', [
-        'opium/merch-antagonist-2-0-tour-playboi-carti.webp',
-      ]],
-    ]],
-    ['design-ken-carson', 'Ken Carson', [
-      ['xperiment', [
-        'ken-carson/merch-xperiment-funko-pop-3-pack.webp',
-        'ken-carson/roblox-xperiment-merch.webp',
-        'ken-carson/merch-xperiment-album.webp',
-        'ken-carson/merch-xperiment-wwe.webp',
-        'ken-carson/merch-xperiment-cartunez.webp',
-        'ken-carson/giveaways-xperiment-5-days-of-xmas-promo.webp',
-        'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt.webp',
-      ]],
-      ['More Chaos', [
-        'ken-carson/merch-more-chaos-pre-order.webp',
-        'ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel.webp',
-        'ken-carson/giveaways-more-chaos-wtf-scavenger-hunt.webp',
-        'ken-carson/giveaways-more-chaos-5-days-of-xmas-promo.webp',
-        'ken-carson/merch-more-chaos-complexcon-complex.webp',
-      ]],
-      ['A Great Chaos', [
-        'ken-carson/merch-a-great-chaos-ed-hardy-black-friday.webp',
-        'ken-carson/merch-a-great-chaos-album.webp',
-        'ken-carson/playlists-rapcaviar.webp',
-        'ken-carson/merch-a-great-chaos-tour-leg-1.webp',
-      ]],
-      ['X', [
-        'ken-carson/merch-x-album.webp',
-      ]],
-      ['Project X', [
-        'ken-carson/merch-project-x-5-year-anniversary.webp',
+    ['design-apollored1', 'ApolloRed1', [
+      ['PLEASURES', [
+        'apollored1/pleasures.webp',
       ]],
       ['Antagonist 2.0 Tour', [
-        'opium/merch-antagonist-2-0-tour-ken-carson.webp',
+        'opium/merch-antagonist-2-0-tour-apollored1.webp',
       ]],
     ]],
     ['design-destroy-lonely', 'Destroy Lonely', [
@@ -103,6 +73,39 @@
         'opium/merch-antagonist-2-0-tour-hxg.webp',
       ]],
     ]],
+    ['design-ken-carson', 'Ken Carson', [
+      ['xperiment', [
+        'ken-carson/merch-xperiment-funko-pop-3-pack.webp',
+        'ken-carson/roblox-xperiment-merch.webp',
+        'ken-carson/merch-xperiment-album.webp',
+        'ken-carson/merch-xperiment-wwe.webp',
+        'ken-carson/merch-xperiment-cartunez.webp',
+        'ken-carson/giveaways-xperiment-5-days-of-xmas-promo.webp',
+        'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt.webp',
+      ]],
+      ['More Chaos', [
+        'ken-carson/merch-more-chaos-pre-order.webp',
+        'ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel.webp',
+        'ken-carson/giveaways-more-chaos-wtf-scavenger-hunt.webp',
+        'ken-carson/giveaways-more-chaos-5-days-of-xmas-promo.webp',
+        'ken-carson/merch-more-chaos-complexcon-complex.webp',
+      ]],
+      ['A Great Chaos', [
+        'ken-carson/merch-a-great-chaos-ed-hardy-black-friday.webp',
+        'ken-carson/merch-a-great-chaos-album.webp',
+        'ken-carson/playlists-rapcaviar.webp',
+        'ken-carson/merch-a-great-chaos-tour-leg-1.webp',
+      ]],
+      ['X', [
+        'ken-carson/merch-x-album.webp',
+      ]],
+      ['Project X', [
+        'ken-carson/merch-project-x-5-year-anniversary.webp',
+      ]],
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-ken-carson.webp',
+      ]],
+    ]],
     ['design-pierre-bourne', "Pi'erre Bourne", [
       ['Made In Paris', [
         'pierre-bourne/merch-made-in-paris-vinyls.webp',
@@ -120,20 +123,17 @@
         'pierre-bourne/merch-the-life-of-pierre-4-vinyl.webp',
       ]],
     ]],
+    ['design-playboi-carti', 'Playboi Carti', [
+      ['Antagonist 2.0 Tour', [
+        'opium/merch-antagonist-2-0-tour-playboi-carti.webp',
+      ]],
+    ]],
     ['design-rema', 'Rema', [
       ['TEA', [
         'rema/merch-tea.webp',
       ]],
       ['Rave & Roses', [
         'rema/merch-singles-day.webp',
-      ]],
-    ]],
-    ['design-apollored1', 'ApolloRed1', [
-      ['PLEASURES', [
-        'apollored1/pleasures.webp',
-      ]],
-      ['Antagonist 2.0 Tour', [
-        'opium/merch-antagonist-2-0-tour-apollored1.webp',
       ]],
     ]],
   ];
