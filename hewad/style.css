@@ -103,8 +103,10 @@ p{font-size:16px}
 .era-name{margin:0 0 24px;font-size:16px;font-weight:300;line-height:1.5;text-box:trim-both cap alphabetic}
 .design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .design img{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:zoom-in}
-.set-caption{display:flex;justify-content:space-between;margin-top:24px;font-size:16px}
-.set-caption>*{line-height:1.5;text-box:trim-both cap alphabetic}
+.set-caption{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:16px}
+.set-caption span{line-height:1.5;text-box:trim-both cap alphabetic}
+/* The arrows are as tall as the numbers between them. */
+.set-btn svg{display:block;width:auto;height:.73em}
 .set-btn{position:relative;transition:opacity 0.25s cubic-bezier(0.16,1,0.3,1)}
 .set-btn::after{content:"";position:absolute;inset:-16px -32px -16px 0}
 .set-btn:last-child::after{inset:-16px 0 -16px -32px}

@@ -860,7 +860,8 @@
         });
         if (items.length === 1) return;
 
-        // A set shows one design at a time, with Back, its place in the set and Next underneath.
+        // A set shows one design at a time, with its place in the set underneath,
+        // between the same arrows the full-screen view uses.
         const caption = document.createElement('div');
         caption.className = 'set-caption';
         const count = document.createElement('span');
@@ -871,12 +872,12 @@
           img.alt = label + ', design ' + (at + 1) + ' of ' + items.length;
         };
         show();
-        const [back, next] = [['Back', 'Previous', -1], ['Next', 'Next', 1]].map(([text, spoken, by]) => {
+        const [back, next] = [['lb-prev', 'Previous', -1], ['lb-next', 'Next', 1]].map(([arrow, spoken, by]) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.tabIndex = -1;
           btn.className = 'set-btn';
-          btn.textContent = text;
+          btn.innerHTML = document.getElementById(arrow).innerHTML;
           btn.setAttribute('aria-label', spoken + ' design in this set');
           const warmUp = () => { new Image().src = fileFor(img, items[step(by)][0]); };
           btn.addEventListener('pointerenter', warmUp);
