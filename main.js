@@ -24,7 +24,7 @@
   const choices = [1, 2, 3].filter(n => n !== last);
   const pick = choices[Math.floor(Math.random() * choices.length)];
   try { localStorage.setItem('lastLogo', pick); } catch {}
-  const logoSrc = n => 'logos/logo-' + n + '.svg?v=2';
+  const logoSrc = n => 'logos/logo-' + n + '.svg?v=3';
 
   let revealed = false;
 
