@@ -69,8 +69,8 @@ p{font-size:16px}
 .work-desc a,.duties a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .work-desc a:hover,.duties a:hover{opacity:0.6}
 .entry-logo{display:block;width:auto;height:var(--logo-h,32px);max-width:100%;margin:0}
-/* Names without a logo file are set in type at the height of one. */
-.entry-text{display:block;font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.1;text-box:trim-both cap alphabetic}
+/* A logo with a badge beside it. */
+.entry-pair{display:flex;align-items:center;gap:16px}
 .work-role{margin:24px 0 0;line-height:1.5}
 .work-desc{margin:24px 0 0;line-height:1.5;text-wrap:pretty}
 .duty-toggle{margin:24px 0 0;font-size:16px;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
@@ -146,7 +146,7 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
   .work{--gap:48px}
   .work:has(+.exp-group){--gap:64px}
   .entry-logo{height:calc(var(--logo-h,32px) * 2 / 3)}
-  .entry-text{font-size:calc(36px * 2 / 3)}
+  .entry-pair{gap:calc(16px * 2 / 3)}
   /* The widest logo: two thirds is wider than a phone, so it stops at the page edges. */
   #fanengagement .entry-logo{height:min(calc(var(--logo-h,32px) * 2 / 3),calc((100vw - 48px) * 30 / 419))}
   .work-role,.work-desc{margin-top:16px}
