@@ -45,10 +45,14 @@ p{font-size:16px}
 .contact-link::after{content:"";position:absolute;inset:-12px -16px}
 
 /* Short windows: the list of artists is long, so the menu tightens to keep the contact icons on screen. */
-@media(max-height:920px){
+@media(max-height:1000px){
   #sub-design{gap:16px}
   #sub-design .btn::after{inset:-8px 0}
   .contact{margin-top:48px}
+}
+@media(max-height:880px){
+  #sub-design{gap:8px}
+  #sub-design .btn::after{inset:-4px 0}
 }
 
 .main{flex:1;min-width:0;align-self:flex-start}
@@ -103,6 +107,8 @@ p{font-size:16px}
    4px gap on every side; the negative margin lines the outer edge up with the text. */
 .design-square{--half:2px;position:relative;width:calc(min(100%,max(100svh - 192px,320px)) + 2*var(--half));aspect-ratio:1;margin:calc(-1*var(--half))}
 .design img{position:absolute;padding:var(--half);object-fit:contain;cursor:zoom-in;transition:opacity .25s cubic-bezier(0.16,1,0.3,1),left .6s cubic-bezier(0.16,1,0.3,1),top .6s cubic-bezier(0.16,1,0.3,1),width .6s cubic-bezier(0.16,1,0.3,1),height .6s cubic-bezier(0.16,1,0.3,1)}
+/* In a busy square, tall designs fill their tile. Full screen always shows them whole. */
+.design-square.dense img.tall{object-fit:cover}
 .section-shown .design img.out{opacity:0;pointer-events:none}
 
 #site-lock{position:fixed;inset:0;z-index:9999}
