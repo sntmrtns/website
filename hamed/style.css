@@ -33,6 +33,9 @@ p{font-size:16px}
 /* Clickable area reaches 12px past the text, halfway into the smallest gap. */
 .btn::after{content:"";position:absolute;inset:-12px 0}
 .sub-btns{margin:-12px 0 0 24px}
+/* Ten letters is where the name above ends, so longer entries wrap. Wrapped lines sit 8px apart. */
+.sub-btns .btn{width:max-content;max-width:calc(10ch + 1px);white-space:normal;line-height:23px;margin:-4px 0}
+.sub-btns .btn::after{inset:-8px 0}
 /* Contact icons: their own group, 96px under the menu, as the menu is under the name. */
 .contact{display:flex;align-items:center;gap:32px;margin-top:96px}
 .contact-link{position:relative;display:block;color:#fff;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
