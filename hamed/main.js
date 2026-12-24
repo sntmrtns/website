@@ -695,6 +695,15 @@
   window.addEventListener('resize', fadeSidebar);
   fadeSidebar();
 
+  // Scrolling over the sidebar never moves the page, even when the list is at its end or fits whole.
+  document.querySelector('.header').addEventListener('wheel', e => {
+    if (e.ctrlKey) return; // pinch to zoom
+    const canMove = [...scrollers].some(el => el.contains(e.target)
+      && getComputedStyle(el).overflowY === 'auto'
+      && (e.deltaY < 0 ? el.scrollTop > 0 : el.scrollHeight - el.clientHeight - el.scrollTop > 1));
+    if (!canMove && e.cancelable) e.preventDefault();
+  }, { passive: false });
+
   const nav = document.getElementById('mobile-nav');
   const menuBtn = document.getElementById('mobile-bar-btn');
   let navOpen = false, navBusy = false, navToken = 0;
