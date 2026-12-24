@@ -110,8 +110,6 @@ p{font-size:16px}
 .era-name{margin:0 0 24px;font-size:16px;font-weight:300;line-height:1.5;text-box:trim-both cap alphabetic}
 .design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .design img{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:zoom-in}
-/* A deck fills one of three columns at every size, phones included. */
-#decksbox .design-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #decksbox img{aspect-ratio:16/9}
 .set-caption{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:16px}
 .set-caption span{line-height:1.5;text-box:trim-both cap alphabetic}
@@ -190,9 +188,10 @@ body:has(#lightbox.lb-open) .mobile-bar-logo,body:has(#lightbox.lb-open) .mobile
 }
 
 
-/* Phone-sized screens only: the design grid is two across. Wider windows keep three. */
+/* Phone-sized screens only: designs are two across and decks one. Wider windows keep three. */
 @media(max-width:768px){
   .design-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #decksbox .design-grid{grid-template-columns:minmax(0,1fr)}
 }
 
 @media(max-width:1575px) and (pointer:coarse){
