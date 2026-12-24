@@ -1000,6 +1000,8 @@
     if (!target.src.endsWith('/' + fileFor(target, file))) swapIn(target, file);
   }), { rootMargin: '200% 0px' });
 
+  let lastSet = null;
+
   // Full screen moves through one tab's images, never from the designs into the decks.
   const galleries = { design: [], decks: [] };
   [['design', design], ['decks', decks]].forEach(([section, groups]) => groups.forEach(([id, artist, eras]) => {
@@ -1069,6 +1071,7 @@
           btn.addEventListener('pointerenter', warmUp);
           btn.addEventListener('click', () => {
             at = step(by);
+            lastSet = set;
             img.dataset.index = start + at;
             img.dataset.src = 'design/' + files[at] + '.webp';
             show();
@@ -1338,6 +1341,19 @@
 
   document.addEventListener('mousedown', e => e.preventDefault());
 
+  // The set the arrow keys step through: the one under the mouse, or else the last one
+  // used if it's still on screen, or else the first one on screen.
+  function setForKeys() {
+    const hovered = document.querySelector('.design-grid > :hover');
+    if (hovered) return hovered.querySelector('.set-btn') && hovered;
+    const onScreen = set => {
+      const { top, height } = set.firstChild.getBoundingClientRect();
+      return height > 0 && top + height / 2 > 0 && top + height / 2 < innerHeight;
+    };
+    if (lastSet && onScreen(lastSet)) return lastSet;
+    return [...document.querySelectorAll('.design-grid > :has(.set-btn)')].find(onScreen);
+  }
+
   document.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.design img')) {
       e.preventDefault();
@@ -1349,11 +1365,10 @@
     } else if (navOpen) {
       if (e.key === 'Escape') closeNav();
     } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !lbBusy && !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)) {
-      // Steps through the set under the mouse.
-      const btns = document.querySelectorAll('.design-grid > :hover .set-btn');
-      if (!btns.length) return;
+      const set = setForKeys();
+      if (!set) return;
       e.preventDefault();
-      btns[e.key === 'ArrowLeft' ? 0 : 1].click();
+      set.querySelectorAll('.set-btn')[e.key === 'ArrowLeft' ? 0 : 1].click();
     }
   });
 
