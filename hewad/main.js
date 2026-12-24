@@ -28,7 +28,7 @@
           ['apollored1/pleasures'],
         ],
       ]],
-      ['Other', [
+      ['Miscellaneous', [
         [
           ['apollored1/discord'],
         ],
@@ -201,7 +201,7 @@
           ['destroy-lonely/roblox-no-stylist-virtual-concert-icon-2'],
         ],
       ]],
-      ['Other', [
+      ['Miscellaneous', [
         [
           ['destroy-lonely/discord'],
         ],
@@ -317,7 +317,7 @@
           ['hxg/merch-homixide-lifestyle-bundles-hardy-1x1', 'hxg/merch-homixide-lifestyle-bundles-hardy-4x5', 'hxg/merch-homixide-lifestyle-bundles-hardy-9x16'],
         ],
       ]],
-      ['Other', [
+      ['Miscellaneous', [
         [
           ['hxg/discord'],
         ],
@@ -548,7 +548,7 @@
           ['ken-carson/merch-project-x-5-year-anniversary-clothes-1x1', 'ken-carson/merch-project-x-5-year-anniversary-clothes-4x5', 'ken-carson/merch-project-x-5-year-anniversary-clothes-9x16'],
         ],
       ]],
-      ['Other', [
+      ['Miscellaneous', [
         [
           ['ken-carson/discord'],
         ],
@@ -619,7 +619,7 @@
           ['pierre-bourne/merch-the-life-of-pierre-4-vinyl', 'pierre-bourne/merch-the-life-of-pierre-4-vinyl-4x5', 'pierre-bourne/merch-the-life-of-pierre-4-vinyl-9x16'],
         ],
       ]],
-      ['Other', [
+      ['Miscellaneous', [
         [
           ['pierre-bourne/discord'],
         ],
@@ -646,7 +646,7 @@
           ['rema/merch-singles-day', 'rema/merch-singles-day-9x16'],
         ],
       ]],
-      ['Other', [
+      ['Miscellaneous', [
         [
           ['rema/discord'],
         ],
@@ -658,7 +658,7 @@
           ['untiljapan/merch-untiljapan-live'],
         ],
       ]],
-      ['Other', [
+      ['Miscellaneous', [
         [
           ['untiljapan/discord'],
         ],
