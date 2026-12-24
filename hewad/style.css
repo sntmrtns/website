@@ -19,8 +19,9 @@ p{font-size:16px}
 .site-root{display:flex;max-width:2560px;margin:0 auto}
 /* As wide as the logo and the name, so the gap to the content is exactly what shows. */
 /* When the menu is taller than the window it scrolls on its own, so its spacing never changes.
-   The extra 24px on the right keeps the last letters from being cut off, and takes no room. */
-.header{box-sizing:border-box;flex:none;width:166px;margin:0 -24px 0 96px;padding:96px 24px 96px 0;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow-y:auto;scrollbar-width:none}
+   The extra 32px on the right keeps the last letters from being cut off, and takes no room.
+   It must never move sideways, or the arrow keys would shift it. */
+.header{box-sizing:border-box;flex:none;width:174px;margin:0 -32px 0 96px;padding:96px 28px 96px 0;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:hidden auto;scrollbar-width:none}
 .logo-box,.nav,.sub-btns{display:flex;flex-direction:column}
 /* Sidebar text is only as tall as its capitals, so any gap added is exactly what shows. */
 .logo-box{width:fit-content;gap:48px;margin-bottom:96px}
