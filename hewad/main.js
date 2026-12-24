@@ -19,637 +19,849 @@
   document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
 
   // Artists in alphabetical order, then their eras, in the order of the numbered portfolio folders. Work with no era has no era name. Each id matches a menu link in index.html.
-  // Every block inside an era is one square. Every line inside a block is one design in it, shown one at a time.
-  // A line's first file is the one on show. The rest (other sizes, colours or wording) come up in full screen.
+  // Every block inside an era is one square. Every line inside a block is one image in it, shown one at a time:
+  // each design, and each other size, colour or wording of it.
   const design = [
     ['design-apollored1', 'ApolloRed1', [
       ['Antagonist 2.0 Tour', [
         [
-          ['apollored1/antagonist-2-0-tour/1-1', 'apollored1/antagonist-2-0-tour/1-2'],
-          ['apollored1/antagonist-2-0-tour/1-3'],
-          ['apollored1/antagonist-2-0-tour/1-4'],
-          ['apollored1/antagonist-2-0-tour/1-5'],
+          'apollored1/antagonist-2-0-tour/1-1',
+          'apollored1/antagonist-2-0-tour/1-2',
+          'apollored1/antagonist-2-0-tour/1-3',
+          'apollored1/antagonist-2-0-tour/1-4',
+          'apollored1/antagonist-2-0-tour/1-5',
         ],
         [
-          ['apollored1/antagonist-2-0-tour/2-1', 'apollored1/antagonist-2-0-tour/2-2'],
-          ['apollored1/antagonist-2-0-tour/2-3'],
-          ['apollored1/antagonist-2-0-tour/2-4'],
-          ['apollored1/antagonist-2-0-tour/2-5'],
+          'apollored1/antagonist-2-0-tour/2-1',
+          'apollored1/antagonist-2-0-tour/2-2',
+          'apollored1/antagonist-2-0-tour/2-3',
+          'apollored1/antagonist-2-0-tour/2-4',
+          'apollored1/antagonist-2-0-tour/2-5',
         ],
       ]],
       ['Other', [
         [
-          ['apollored1/other/1'],
+          'apollored1/other/1',
         ],
       ]],
     ]],
     ['design-bas', 'Bas', [
       ['', [
         [
-          ['bas/1', 'bas/2'],
+          'bas/1',
+          'bas/2',
         ],
       ]],
     ]],
     ['design-destroy-lonely', 'Destroy Lonely', [
       ['Drop Dead Gorgeous', [
         [
-          ['destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-1', 'destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-2', 'destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-3'],
+          'destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-1',
+          'destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-2',
+          'destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-3',
         ],
         [
-          ['destroy-lonely/drop-dead-gorgeous/grey-day-tour-1', 'destroy-lonely/drop-dead-gorgeous/grey-day-tour-2', 'destroy-lonely/drop-dead-gorgeous/grey-day-tour-3'],
+          'destroy-lonely/drop-dead-gorgeous/grey-day-tour-1',
+          'destroy-lonely/drop-dead-gorgeous/grey-day-tour-2',
+          'destroy-lonely/drop-dead-gorgeous/grey-day-tour-3',
         ],
       ]],
       ['Broken Hearts 3', [
         [
-          ['destroy-lonely/broken-hearts-3/1'],
+          'destroy-lonely/broken-hearts-3/1',
         ],
         [
-          ['destroy-lonely/broken-hearts-3/merch-1-1', 'destroy-lonely/broken-hearts-3/merch-1-2'],
-          ['destroy-lonely/broken-hearts-3/merch-1-3', 'destroy-lonely/broken-hearts-3/merch-1-4', 'destroy-lonely/broken-hearts-3/merch-1-5'],
-          ['destroy-lonely/broken-hearts-3/merch-1-6', 'destroy-lonely/broken-hearts-3/merch-1-7', 'destroy-lonely/broken-hearts-3/merch-1-8'],
-          ['destroy-lonely/broken-hearts-3/merch-1-9', 'destroy-lonely/broken-hearts-3/merch-1-10', 'destroy-lonely/broken-hearts-3/merch-1-11'],
-          ['destroy-lonely/broken-hearts-3/merch-1-12', 'destroy-lonely/broken-hearts-3/merch-1-13', 'destroy-lonely/broken-hearts-3/merch-1-14'],
-          ['destroy-lonely/broken-hearts-3/merch-1-15', 'destroy-lonely/broken-hearts-3/merch-1-16'],
-          ['destroy-lonely/broken-hearts-3/merch-1-17', 'destroy-lonely/broken-hearts-3/merch-1-18', 'destroy-lonely/broken-hearts-3/merch-1-19'],
-          ['destroy-lonely/broken-hearts-3/merch-1-20', 'destroy-lonely/broken-hearts-3/merch-1-21', 'destroy-lonely/broken-hearts-3/merch-1-22'],
-          ['destroy-lonely/broken-hearts-3/merch-1-23', 'destroy-lonely/broken-hearts-3/merch-1-24'],
+          'destroy-lonely/broken-hearts-3/merch-1-1',
+          'destroy-lonely/broken-hearts-3/merch-1-2',
+          'destroy-lonely/broken-hearts-3/merch-1-3',
+          'destroy-lonely/broken-hearts-3/merch-1-4',
+          'destroy-lonely/broken-hearts-3/merch-1-5',
+          'destroy-lonely/broken-hearts-3/merch-1-6',
+          'destroy-lonely/broken-hearts-3/merch-1-7',
+          'destroy-lonely/broken-hearts-3/merch-1-8',
+          'destroy-lonely/broken-hearts-3/merch-1-9',
+          'destroy-lonely/broken-hearts-3/merch-1-10',
+          'destroy-lonely/broken-hearts-3/merch-1-11',
+          'destroy-lonely/broken-hearts-3/merch-1-12',
+          'destroy-lonely/broken-hearts-3/merch-1-13',
+          'destroy-lonely/broken-hearts-3/merch-1-14',
+          'destroy-lonely/broken-hearts-3/merch-1-15',
+          'destroy-lonely/broken-hearts-3/merch-1-16',
+          'destroy-lonely/broken-hearts-3/merch-1-17',
+          'destroy-lonely/broken-hearts-3/merch-1-18',
+          'destroy-lonely/broken-hearts-3/merch-1-19',
+          'destroy-lonely/broken-hearts-3/merch-1-20',
+          'destroy-lonely/broken-hearts-3/merch-1-21',
+          'destroy-lonely/broken-hearts-3/merch-1-22',
+          'destroy-lonely/broken-hearts-3/merch-1-23',
+          'destroy-lonely/broken-hearts-3/merch-1-24',
         ],
         [
-          ['destroy-lonely/broken-hearts-3/merch-2-1', 'destroy-lonely/broken-hearts-3/merch-2-2'],
-          ['destroy-lonely/broken-hearts-3/merch-2-3', 'destroy-lonely/broken-hearts-3/merch-2-4'],
+          'destroy-lonely/broken-hearts-3/merch-2-1',
+          'destroy-lonely/broken-hearts-3/merch-2-2',
+          'destroy-lonely/broken-hearts-3/merch-2-3',
+          'destroy-lonely/broken-hearts-3/merch-2-4',
         ],
       ]],
       ['LOVE LASTS FOREVER', [
         [
-          ['destroy-lonely/love-lasts-forever/release-party-1', 'destroy-lonely/love-lasts-forever/release-party-2'],
+          'destroy-lonely/love-lasts-forever/release-party-1',
+          'destroy-lonely/love-lasts-forever/release-party-2',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/merch-1-1', 'destroy-lonely/love-lasts-forever/merch-1-2'],
+          'destroy-lonely/love-lasts-forever/merch-1-1',
+          'destroy-lonely/love-lasts-forever/merch-1-2',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/merch-2-1', 'destroy-lonely/love-lasts-forever/merch-2-2'],
+          'destroy-lonely/love-lasts-forever/merch-2-1',
+          'destroy-lonely/love-lasts-forever/merch-2-2',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/merch-3-1', 'destroy-lonely/love-lasts-forever/merch-3-2'],
+          'destroy-lonely/love-lasts-forever/merch-3-1',
+          'destroy-lonely/love-lasts-forever/merch-3-2',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/merch-4-1', 'destroy-lonely/love-lasts-forever/merch-4-2'],
+          'destroy-lonely/love-lasts-forever/merch-4-1',
+          'destroy-lonely/love-lasts-forever/merch-4-2',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/merch-5-1', 'destroy-lonely/love-lasts-forever/merch-5-2'],
-          ['destroy-lonely/love-lasts-forever/merch-5-3'],
-          ['destroy-lonely/love-lasts-forever/merch-5-4'],
-          ['destroy-lonely/love-lasts-forever/merch-5-5'],
-          ['destroy-lonely/love-lasts-forever/merch-5-6'],
-          ['destroy-lonely/love-lasts-forever/merch-5-7'],
-          ['destroy-lonely/love-lasts-forever/merch-5-8'],
+          'destroy-lonely/love-lasts-forever/merch-5-1',
+          'destroy-lonely/love-lasts-forever/merch-5-2',
+          'destroy-lonely/love-lasts-forever/merch-5-3',
+          'destroy-lonely/love-lasts-forever/merch-5-4',
+          'destroy-lonely/love-lasts-forever/merch-5-5',
+          'destroy-lonely/love-lasts-forever/merch-5-6',
+          'destroy-lonely/love-lasts-forever/merch-5-7',
+          'destroy-lonely/love-lasts-forever/merch-5-8',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/giveaways-1-1', 'destroy-lonely/love-lasts-forever/giveaways-1-2'],
+          'destroy-lonely/love-lasts-forever/giveaways-1-1',
+          'destroy-lonely/love-lasts-forever/giveaways-1-2',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/giveaways-2-1', 'destroy-lonely/love-lasts-forever/giveaways-2-2'],
+          'destroy-lonely/love-lasts-forever/giveaways-2-1',
+          'destroy-lonely/love-lasts-forever/giveaways-2-2',
         ],
         [
-          ['destroy-lonely/love-lasts-forever/roblox-1', 'destroy-lonely/love-lasts-forever/roblox-2'],
+          'destroy-lonely/love-lasts-forever/roblox-1',
+          'destroy-lonely/love-lasts-forever/roblox-2',
         ],
       ]],
       ['If Looks Could Kill', [
         [
-          ['destroy-lonely/if-looks-could-kill/merch-1-1', 'destroy-lonely/if-looks-could-kill/merch-1-2'],
-          ['destroy-lonely/if-looks-could-kill/merch-1-3'],
-          ['destroy-lonely/if-looks-could-kill/merch-1-4'],
-          ['destroy-lonely/if-looks-could-kill/merch-1-5'],
+          'destroy-lonely/if-looks-could-kill/merch-1-1',
+          'destroy-lonely/if-looks-could-kill/merch-1-2',
+          'destroy-lonely/if-looks-could-kill/merch-1-3',
+          'destroy-lonely/if-looks-could-kill/merch-1-4',
+          'destroy-lonely/if-looks-could-kill/merch-1-5',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/merch-2'],
+          'destroy-lonely/if-looks-could-kill/merch-2',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/merch-3-1', 'destroy-lonely/if-looks-could-kill/merch-3-2'],
-          ['destroy-lonely/if-looks-could-kill/merch-3-3'],
-          ['destroy-lonely/if-looks-could-kill/merch-3-4'],
-          ['destroy-lonely/if-looks-could-kill/merch-3-5'],
-          ['destroy-lonely/if-looks-could-kill/merch-3-6'],
-          ['destroy-lonely/if-looks-could-kill/merch-3-7'],
+          'destroy-lonely/if-looks-could-kill/merch-3-1',
+          'destroy-lonely/if-looks-could-kill/merch-3-2',
+          'destroy-lonely/if-looks-could-kill/merch-3-3',
+          'destroy-lonely/if-looks-could-kill/merch-3-4',
+          'destroy-lonely/if-looks-could-kill/merch-3-5',
+          'destroy-lonely/if-looks-could-kill/merch-3-6',
+          'destroy-lonely/if-looks-could-kill/merch-3-7',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/merch-4-1', 'destroy-lonely/if-looks-could-kill/merch-4-2'],
-          ['destroy-lonely/if-looks-could-kill/merch-4-3'],
-          ['destroy-lonely/if-looks-could-kill/merch-4-4'],
-          ['destroy-lonely/if-looks-could-kill/merch-4-5'],
+          'destroy-lonely/if-looks-could-kill/merch-4-1',
+          'destroy-lonely/if-looks-could-kill/merch-4-2',
+          'destroy-lonely/if-looks-could-kill/merch-4-3',
+          'destroy-lonely/if-looks-could-kill/merch-4-4',
+          'destroy-lonely/if-looks-could-kill/merch-4-5',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/merch-5-1', 'destroy-lonely/if-looks-could-kill/merch-5-2'],
-          ['destroy-lonely/if-looks-could-kill/merch-5-3'],
-          ['destroy-lonely/if-looks-could-kill/merch-5-4'],
-          ['destroy-lonely/if-looks-could-kill/merch-5-5'],
-          ['destroy-lonely/if-looks-could-kill/merch-5-6'],
+          'destroy-lonely/if-looks-could-kill/merch-5-1',
+          'destroy-lonely/if-looks-could-kill/merch-5-2',
+          'destroy-lonely/if-looks-could-kill/merch-5-3',
+          'destroy-lonely/if-looks-could-kill/merch-5-4',
+          'destroy-lonely/if-looks-could-kill/merch-5-5',
+          'destroy-lonely/if-looks-could-kill/merch-5-6',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/giveaway-1-1', 'destroy-lonely/if-looks-could-kill/giveaway-1-2'],
+          'destroy-lonely/if-looks-could-kill/giveaway-1-1',
+          'destroy-lonely/if-looks-could-kill/giveaway-1-2',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/giveaway-2-1', 'destroy-lonely/if-looks-could-kill/giveaway-2-2'],
-          ['destroy-lonely/if-looks-could-kill/giveaway-2-3'],
+          'destroy-lonely/if-looks-could-kill/giveaway-2-1',
+          'destroy-lonely/if-looks-could-kill/giveaway-2-2',
+          'destroy-lonely/if-looks-could-kill/giveaway-2-3',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/roblox-1-1', 'destroy-lonely/if-looks-could-kill/roblox-1-2'],
+          'destroy-lonely/if-looks-could-kill/roblox-1-1',
+          'destroy-lonely/if-looks-could-kill/roblox-1-2',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/roblox-2-1', 'destroy-lonely/if-looks-could-kill/roblox-2-2'],
+          'destroy-lonely/if-looks-could-kill/roblox-2-1',
+          'destroy-lonely/if-looks-could-kill/roblox-2-2',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/roblox-3-1', 'destroy-lonely/if-looks-could-kill/roblox-3-2'],
+          'destroy-lonely/if-looks-could-kill/roblox-3-1',
+          'destroy-lonely/if-looks-could-kill/roblox-3-2',
         ],
         [
-          ['destroy-lonely/if-looks-could-kill/roblox-4-1', 'destroy-lonely/if-looks-could-kill/roblox-4-2'],
+          'destroy-lonely/if-looks-could-kill/roblox-4-1',
+          'destroy-lonely/if-looks-could-kill/roblox-4-2',
         ],
       ]],
       ['NO STYLIST', [
         [
-          ['destroy-lonely/no-stylist/1'],
+          'destroy-lonely/no-stylist/1',
         ],
         [
-          ['destroy-lonely/no-stylist/merch-1-1', 'destroy-lonely/no-stylist/merch-1-2'],
+          'destroy-lonely/no-stylist/merch-1-1',
+          'destroy-lonely/no-stylist/merch-1-2',
         ],
         [
-          ['destroy-lonely/no-stylist/merch-2-1', 'destroy-lonely/no-stylist/merch-2-2'],
+          'destroy-lonely/no-stylist/merch-2-1',
+          'destroy-lonely/no-stylist/merch-2-2',
         ],
         [
-          ['destroy-lonely/no-stylist/merch-3-1', 'destroy-lonely/no-stylist/merch-3-2', 'destroy-lonely/no-stylist/merch-3-3'],
-          ['destroy-lonely/no-stylist/merch-3-4', 'destroy-lonely/no-stylist/merch-3-5', 'destroy-lonely/no-stylist/merch-3-6'],
-          ['destroy-lonely/no-stylist/merch-3-7', 'destroy-lonely/no-stylist/merch-3-8', 'destroy-lonely/no-stylist/merch-3-9'],
-          ['destroy-lonely/no-stylist/merch-3-10', 'destroy-lonely/no-stylist/merch-3-11', 'destroy-lonely/no-stylist/merch-3-12'],
-          ['destroy-lonely/no-stylist/merch-3-13', 'destroy-lonely/no-stylist/merch-3-14', 'destroy-lonely/no-stylist/merch-3-15'],
-          ['destroy-lonely/no-stylist/merch-3-16', 'destroy-lonely/no-stylist/merch-3-17', 'destroy-lonely/no-stylist/merch-3-18'],
-          ['destroy-lonely/no-stylist/merch-3-19', 'destroy-lonely/no-stylist/merch-3-20', 'destroy-lonely/no-stylist/merch-3-21'],
+          'destroy-lonely/no-stylist/merch-3-1',
+          'destroy-lonely/no-stylist/merch-3-2',
+          'destroy-lonely/no-stylist/merch-3-3',
+          'destroy-lonely/no-stylist/merch-3-4',
+          'destroy-lonely/no-stylist/merch-3-5',
+          'destroy-lonely/no-stylist/merch-3-6',
+          'destroy-lonely/no-stylist/merch-3-7',
+          'destroy-lonely/no-stylist/merch-3-8',
+          'destroy-lonely/no-stylist/merch-3-9',
+          'destroy-lonely/no-stylist/merch-3-10',
+          'destroy-lonely/no-stylist/merch-3-11',
+          'destroy-lonely/no-stylist/merch-3-12',
+          'destroy-lonely/no-stylist/merch-3-13',
+          'destroy-lonely/no-stylist/merch-3-14',
+          'destroy-lonely/no-stylist/merch-3-15',
+          'destroy-lonely/no-stylist/merch-3-16',
+          'destroy-lonely/no-stylist/merch-3-17',
+          'destroy-lonely/no-stylist/merch-3-18',
+          'destroy-lonely/no-stylist/merch-3-19',
+          'destroy-lonely/no-stylist/merch-3-20',
+          'destroy-lonely/no-stylist/merch-3-21',
         ],
         [
-          ['destroy-lonely/no-stylist/giveaway-1-1', 'destroy-lonely/no-stylist/giveaway-1-2'],
-          ['destroy-lonely/no-stylist/giveaway-1-3'],
+          'destroy-lonely/no-stylist/giveaway-1-1',
+          'destroy-lonely/no-stylist/giveaway-1-2',
+          'destroy-lonely/no-stylist/giveaway-1-3',
         ],
         [
-          ['destroy-lonely/no-stylist/giveaway-2-1', 'destroy-lonely/no-stylist/giveaway-2-2'],
-          ['destroy-lonely/no-stylist/giveaway-2-3', 'destroy-lonely/no-stylist/giveaway-2-4'],
-          ['destroy-lonely/no-stylist/giveaway-2-5', 'destroy-lonely/no-stylist/giveaway-2-6'],
-          ['destroy-lonely/no-stylist/giveaway-2-7', 'destroy-lonely/no-stylist/giveaway-2-8'],
-          ['destroy-lonely/no-stylist/giveaway-2-9', 'destroy-lonely/no-stylist/giveaway-2-10'],
-          ['destroy-lonely/no-stylist/giveaway-2-11', 'destroy-lonely/no-stylist/giveaway-2-12'],
-          ['destroy-lonely/no-stylist/giveaway-2-13', 'destroy-lonely/no-stylist/giveaway-2-14'],
+          'destroy-lonely/no-stylist/giveaway-2-1',
+          'destroy-lonely/no-stylist/giveaway-2-2',
+          'destroy-lonely/no-stylist/giveaway-2-3',
+          'destroy-lonely/no-stylist/giveaway-2-4',
+          'destroy-lonely/no-stylist/giveaway-2-5',
+          'destroy-lonely/no-stylist/giveaway-2-6',
+          'destroy-lonely/no-stylist/giveaway-2-7',
+          'destroy-lonely/no-stylist/giveaway-2-8',
+          'destroy-lonely/no-stylist/giveaway-2-9',
+          'destroy-lonely/no-stylist/giveaway-2-10',
+          'destroy-lonely/no-stylist/giveaway-2-11',
+          'destroy-lonely/no-stylist/giveaway-2-12',
+          'destroy-lonely/no-stylist/giveaway-2-13',
+          'destroy-lonely/no-stylist/giveaway-2-14',
         ],
         [
-          ['destroy-lonely/no-stylist/giveaway-3-1', 'destroy-lonely/no-stylist/giveaway-3-2'],
-          ['destroy-lonely/no-stylist/giveaway-3-3', 'destroy-lonely/no-stylist/giveaway-3-4'],
-          ['destroy-lonely/no-stylist/giveaway-3-5', 'destroy-lonely/no-stylist/giveaway-3-6'],
+          'destroy-lonely/no-stylist/giveaway-3-1',
+          'destroy-lonely/no-stylist/giveaway-3-2',
+          'destroy-lonely/no-stylist/giveaway-3-3',
+          'destroy-lonely/no-stylist/giveaway-3-4',
+          'destroy-lonely/no-stylist/giveaway-3-5',
+          'destroy-lonely/no-stylist/giveaway-3-6',
         ],
         [
-          ['destroy-lonely/no-stylist/4'],
+          'destroy-lonely/no-stylist/4',
         ],
       ]],
       ['Antagonist 2.0 Tour', [
         [
-          ['destroy-lonely/antagonist-2-0-tour/1-1', 'destroy-lonely/antagonist-2-0-tour/1-2'],
-          ['destroy-lonely/antagonist-2-0-tour/1-3'],
-          ['destroy-lonely/antagonist-2-0-tour/1-4'],
-          ['destroy-lonely/antagonist-2-0-tour/1-5'],
-          ['destroy-lonely/antagonist-2-0-tour/1-6'],
+          'destroy-lonely/antagonist-2-0-tour/1-1',
+          'destroy-lonely/antagonist-2-0-tour/1-2',
+          'destroy-lonely/antagonist-2-0-tour/1-3',
+          'destroy-lonely/antagonist-2-0-tour/1-4',
+          'destroy-lonely/antagonist-2-0-tour/1-5',
+          'destroy-lonely/antagonist-2-0-tour/1-6',
         ],
         [
-          ['destroy-lonely/antagonist-2-0-tour/2-1', 'destroy-lonely/antagonist-2-0-tour/2-2'],
-          ['destroy-lonely/antagonist-2-0-tour/2-3'],
-          ['destroy-lonely/antagonist-2-0-tour/2-4'],
-          ['destroy-lonely/antagonist-2-0-tour/2-5'],
-          ['destroy-lonely/antagonist-2-0-tour/2-6'],
+          'destroy-lonely/antagonist-2-0-tour/2-1',
+          'destroy-lonely/antagonist-2-0-tour/2-2',
+          'destroy-lonely/antagonist-2-0-tour/2-3',
+          'destroy-lonely/antagonist-2-0-tour/2-4',
+          'destroy-lonely/antagonist-2-0-tour/2-5',
+          'destroy-lonely/antagonist-2-0-tour/2-6',
         ],
       ]],
       ['Other', [
         [
-          ['destroy-lonely/other/1-1', 'destroy-lonely/other/1-2'],
+          'destroy-lonely/other/1-1',
+          'destroy-lonely/other/1-2',
         ],
         [
-          ['destroy-lonely/other/2'],
+          'destroy-lonely/other/2',
         ],
       ]],
     ]],
     ['design-dreamville', 'Dreamville', [
       ['', [
         [
-          ['dreamville/1', 'dreamville/2'],
-          ['dreamville/3', 'dreamville/4'],
+          'dreamville/1',
+          'dreamville/2',
+          'dreamville/3',
+          'dreamville/4',
         ],
       ]],
     ]],
     ['design-hxg', 'HXG', [
       ['MADNESS', [
         [
-          ['hxg/madness/1-1', 'hxg/madness/1-2', 'hxg/madness/1-3'],
+          'hxg/madness/1-1',
+          'hxg/madness/1-2',
+          'hxg/madness/1-3',
         ],
         [
-          ['hxg/madness/2-1', 'hxg/madness/2-2', 'hxg/madness/2-3'],
+          'hxg/madness/2-1',
+          'hxg/madness/2-2',
+          'hxg/madness/2-3',
         ],
       ]],
       ['Homixide Lifestyle 2', [
         [
-          ['hxg/homixide-lifestyle-2/merch-1-1', 'hxg/homixide-lifestyle-2/merch-1-2'],
-          ['hxg/homixide-lifestyle-2/merch-1-3', 'hxg/homixide-lifestyle-2/merch-1-4'],
-          ['hxg/homixide-lifestyle-2/merch-1-5', 'hxg/homixide-lifestyle-2/merch-1-6'],
+          'hxg/homixide-lifestyle-2/merch-1-1',
+          'hxg/homixide-lifestyle-2/merch-1-2',
+          'hxg/homixide-lifestyle-2/merch-1-3',
+          'hxg/homixide-lifestyle-2/merch-1-4',
+          'hxg/homixide-lifestyle-2/merch-1-5',
+          'hxg/homixide-lifestyle-2/merch-1-6',
         ],
         [
-          ['hxg/homixide-lifestyle-2/merch-2-1', 'hxg/homixide-lifestyle-2/merch-2-2'],
-          ['hxg/homixide-lifestyle-2/merch-2-3', 'hxg/homixide-lifestyle-2/merch-2-4'],
-          ['hxg/homixide-lifestyle-2/merch-2-5', 'hxg/homixide-lifestyle-2/merch-2-6'],
+          'hxg/homixide-lifestyle-2/merch-2-1',
+          'hxg/homixide-lifestyle-2/merch-2-2',
+          'hxg/homixide-lifestyle-2/merch-2-3',
+          'hxg/homixide-lifestyle-2/merch-2-4',
+          'hxg/homixide-lifestyle-2/merch-2-5',
+          'hxg/homixide-lifestyle-2/merch-2-6',
         ],
         [
-          ['hxg/homixide-lifestyle-2/merch-3-1', 'hxg/homixide-lifestyle-2/merch-3-2'],
+          'hxg/homixide-lifestyle-2/merch-3-1',
+          'hxg/homixide-lifestyle-2/merch-3-2',
         ],
         [
-          ['hxg/homixide-lifestyle-2/merch-4'],
+          'hxg/homixide-lifestyle-2/merch-4',
         ],
         [
-          ['hxg/homixide-lifestyle-2/giveaways-1'],
+          'hxg/homixide-lifestyle-2/giveaways-1',
         ],
         [
-          ['hxg/homixide-lifestyle-2/giveaways-2-1', 'hxg/homixide-lifestyle-2/giveaways-2-2', 'hxg/homixide-lifestyle-2/giveaways-2-3'],
+          'hxg/homixide-lifestyle-2/giveaways-2-1',
+          'hxg/homixide-lifestyle-2/giveaways-2-2',
+          'hxg/homixide-lifestyle-2/giveaways-2-3',
         ],
         [
-          ['hxg/homixide-lifestyle-2/giveaways-3'],
+          'hxg/homixide-lifestyle-2/giveaways-3',
         ],
         [
-          ['hxg/homixide-lifestyle-2/3'],
+          'hxg/homixide-lifestyle-2/3',
         ],
       ]],
       ['i5u5we5', [
         [
-          ['hxg/i5u5we5/merch-1-1', 'hxg/i5u5we5/merch-1-2'],
+          'hxg/i5u5we5/merch-1-1',
+          'hxg/i5u5we5/merch-1-2',
         ],
         [
-          ['hxg/i5u5we5/merch-2'],
+          'hxg/i5u5we5/merch-2',
         ],
         [
-          ['hxg/i5u5we5/giveaway-1', 'hxg/i5u5we5/giveaway-2'],
+          'hxg/i5u5we5/giveaway-1',
+          'hxg/i5u5we5/giveaway-2',
         ],
       ]],
       ['5TH AMNDMNT', [
         [
-          ['hxg/5th-amndmnt/1', 'hxg/5th-amndmnt/2'],
+          'hxg/5th-amndmnt/1',
+          'hxg/5th-amndmnt/2',
         ],
       ]],
       ['Homixide Lifestyle', [
         [
-          ['hxg/homixide-lifestyle/1-1', 'hxg/homixide-lifestyle/1-2'],
+          'hxg/homixide-lifestyle/1-1',
+          'hxg/homixide-lifestyle/1-2',
         ],
         [
-          ['hxg/homixide-lifestyle/2-1', 'hxg/homixide-lifestyle/2-2', 'hxg/homixide-lifestyle/2-3'],
-          ['hxg/homixide-lifestyle/2-4', 'hxg/homixide-lifestyle/2-5', 'hxg/homixide-lifestyle/2-6'],
-          ['hxg/homixide-lifestyle/2-7', 'hxg/homixide-lifestyle/2-8', 'hxg/homixide-lifestyle/2-9'],
+          'hxg/homixide-lifestyle/2-1',
+          'hxg/homixide-lifestyle/2-2',
+          'hxg/homixide-lifestyle/2-3',
+          'hxg/homixide-lifestyle/2-4',
+          'hxg/homixide-lifestyle/2-5',
+          'hxg/homixide-lifestyle/2-6',
+          'hxg/homixide-lifestyle/2-7',
+          'hxg/homixide-lifestyle/2-8',
+          'hxg/homixide-lifestyle/2-9',
         ],
       ]],
       ['Antagonist 2.0 Tour', [
         [
-          ['hxg/antagonist-2-0-tour/1-1', 'hxg/antagonist-2-0-tour/1-2'],
-          ['hxg/antagonist-2-0-tour/1-3'],
-          ['hxg/antagonist-2-0-tour/1-4'],
-          ['hxg/antagonist-2-0-tour/1-5'],
-          ['hxg/antagonist-2-0-tour/1-6'],
+          'hxg/antagonist-2-0-tour/1-1',
+          'hxg/antagonist-2-0-tour/1-2',
+          'hxg/antagonist-2-0-tour/1-3',
+          'hxg/antagonist-2-0-tour/1-4',
+          'hxg/antagonist-2-0-tour/1-5',
+          'hxg/antagonist-2-0-tour/1-6',
         ],
         [
-          ['hxg/antagonist-2-0-tour/2-1', 'hxg/antagonist-2-0-tour/2-2'],
-          ['hxg/antagonist-2-0-tour/2-3'],
-          ['hxg/antagonist-2-0-tour/2-4'],
-          ['hxg/antagonist-2-0-tour/2-5'],
-          ['hxg/antagonist-2-0-tour/2-6'],
+          'hxg/antagonist-2-0-tour/2-1',
+          'hxg/antagonist-2-0-tour/2-2',
+          'hxg/antagonist-2-0-tour/2-3',
+          'hxg/antagonist-2-0-tour/2-4',
+          'hxg/antagonist-2-0-tour/2-5',
+          'hxg/antagonist-2-0-tour/2-6',
         ],
       ]],
       ['Other', [
         [
-          ['hxg/other/1-1', 'hxg/other/1-2'],
+          'hxg/other/1-1',
+          'hxg/other/1-2',
         ],
         [
-          ['hxg/other/2'],
+          'hxg/other/2',
         ],
       ]],
     ]],
     ['design-ken-carson', 'Ken Carson', [
       ['xperiment', [
         [
-          ['ken-carson/xperiment/merch-1-1', 'ken-carson/xperiment/merch-1-2', 'ken-carson/xperiment/merch-1-3'],
-          ['ken-carson/xperiment/merch-1-4', 'ken-carson/xperiment/merch-1-5', 'ken-carson/xperiment/merch-1-6'],
-          ['ken-carson/xperiment/merch-1-7', 'ken-carson/xperiment/merch-1-8', 'ken-carson/xperiment/merch-1-9'],
-          ['ken-carson/xperiment/merch-1-10', 'ken-carson/xperiment/merch-1-11', 'ken-carson/xperiment/merch-1-12'],
-          ['ken-carson/xperiment/merch-1-13', 'ken-carson/xperiment/merch-1-14', 'ken-carson/xperiment/merch-1-15'],
-          ['ken-carson/xperiment/merch-1-16', 'ken-carson/xperiment/merch-1-17', 'ken-carson/xperiment/merch-1-18'],
+          'ken-carson/xperiment/merch-1-1',
+          'ken-carson/xperiment/merch-1-2',
+          'ken-carson/xperiment/merch-1-3',
+          'ken-carson/xperiment/merch-1-4',
+          'ken-carson/xperiment/merch-1-5',
+          'ken-carson/xperiment/merch-1-6',
+          'ken-carson/xperiment/merch-1-7',
+          'ken-carson/xperiment/merch-1-8',
+          'ken-carson/xperiment/merch-1-9',
+          'ken-carson/xperiment/merch-1-10',
+          'ken-carson/xperiment/merch-1-11',
+          'ken-carson/xperiment/merch-1-12',
+          'ken-carson/xperiment/merch-1-13',
+          'ken-carson/xperiment/merch-1-14',
+          'ken-carson/xperiment/merch-1-15',
+          'ken-carson/xperiment/merch-1-16',
+          'ken-carson/xperiment/merch-1-17',
+          'ken-carson/xperiment/merch-1-18',
         ],
         [
-          ['ken-carson/xperiment/merch-2-1', 'ken-carson/xperiment/merch-2-2', 'ken-carson/xperiment/merch-2-3'],
-          ['ken-carson/xperiment/merch-2-4', 'ken-carson/xperiment/merch-2-5', 'ken-carson/xperiment/merch-2-6'],
-          ['ken-carson/xperiment/merch-2-7', 'ken-carson/xperiment/merch-2-8', 'ken-carson/xperiment/merch-2-9'],
-          ['ken-carson/xperiment/merch-2-10', 'ken-carson/xperiment/merch-2-11', 'ken-carson/xperiment/merch-2-12'],
-          ['ken-carson/xperiment/merch-2-13', 'ken-carson/xperiment/merch-2-14', 'ken-carson/xperiment/merch-2-15'],
-          ['ken-carson/xperiment/merch-2-16', 'ken-carson/xperiment/merch-2-17', 'ken-carson/xperiment/merch-2-18'],
-          ['ken-carson/xperiment/merch-2-19', 'ken-carson/xperiment/merch-2-20', 'ken-carson/xperiment/merch-2-21'],
-          ['ken-carson/xperiment/merch-2-22', 'ken-carson/xperiment/merch-2-23', 'ken-carson/xperiment/merch-2-24'],
+          'ken-carson/xperiment/merch-2-1',
+          'ken-carson/xperiment/merch-2-2',
+          'ken-carson/xperiment/merch-2-3',
+          'ken-carson/xperiment/merch-2-4',
+          'ken-carson/xperiment/merch-2-5',
+          'ken-carson/xperiment/merch-2-6',
+          'ken-carson/xperiment/merch-2-7',
+          'ken-carson/xperiment/merch-2-8',
+          'ken-carson/xperiment/merch-2-9',
+          'ken-carson/xperiment/merch-2-10',
+          'ken-carson/xperiment/merch-2-11',
+          'ken-carson/xperiment/merch-2-12',
+          'ken-carson/xperiment/merch-2-13',
+          'ken-carson/xperiment/merch-2-14',
+          'ken-carson/xperiment/merch-2-15',
+          'ken-carson/xperiment/merch-2-16',
+          'ken-carson/xperiment/merch-2-17',
+          'ken-carson/xperiment/merch-2-18',
+          'ken-carson/xperiment/merch-2-19',
+          'ken-carson/xperiment/merch-2-20',
+          'ken-carson/xperiment/merch-2-21',
+          'ken-carson/xperiment/merch-2-22',
+          'ken-carson/xperiment/merch-2-23',
+          'ken-carson/xperiment/merch-2-24',
         ],
         [
-          ['ken-carson/xperiment/merch-3-1', 'ken-carson/xperiment/merch-3-2', 'ken-carson/xperiment/merch-3-3'],
+          'ken-carson/xperiment/merch-3-1',
+          'ken-carson/xperiment/merch-3-2',
+          'ken-carson/xperiment/merch-3-3',
         ],
         [
-          ['ken-carson/xperiment/merch-4-1', 'ken-carson/xperiment/merch-4-2'],
+          'ken-carson/xperiment/merch-4-1',
+          'ken-carson/xperiment/merch-4-2',
         ],
         [
-          ['ken-carson/xperiment/merch-5'],
+          'ken-carson/xperiment/merch-5',
         ],
         [
-          ['ken-carson/xperiment/merch-6'],
+          'ken-carson/xperiment/merch-6',
         ],
         [
-          ['ken-carson/xperiment/merch-7-1', 'ken-carson/xperiment/merch-7-2', 'ken-carson/xperiment/merch-7-3'],
+          'ken-carson/xperiment/merch-7-1',
+          'ken-carson/xperiment/merch-7-2',
+          'ken-carson/xperiment/merch-7-3',
         ],
         [
-          ['ken-carson/xperiment/giveaways-1-1', 'ken-carson/xperiment/giveaways-1-2', 'ken-carson/xperiment/giveaways-1-3'],
+          'ken-carson/xperiment/giveaways-1-1',
+          'ken-carson/xperiment/giveaways-1-2',
+          'ken-carson/xperiment/giveaways-1-3',
         ],
         [
-          ['ken-carson/xperiment/giveaways-2-1', 'ken-carson/xperiment/giveaways-2-2', 'ken-carson/xperiment/giveaways-2-3'],
+          'ken-carson/xperiment/giveaways-2-1',
+          'ken-carson/xperiment/giveaways-2-2',
+          'ken-carson/xperiment/giveaways-2-3',
         ],
         [
-          ['ken-carson/xperiment/giveaways-3-1'],
-          ['ken-carson/xperiment/giveaways-3-2'],
-          ['ken-carson/xperiment/giveaways-3-3'],
-          ['ken-carson/xperiment/giveaways-3-4'],
-          ['ken-carson/xperiment/giveaways-3-5'],
-          ['ken-carson/xperiment/giveaways-3-6'],
+          'ken-carson/xperiment/giveaways-3-1',
+          'ken-carson/xperiment/giveaways-3-2',
+          'ken-carson/xperiment/giveaways-3-3',
+          'ken-carson/xperiment/giveaways-3-4',
+          'ken-carson/xperiment/giveaways-3-5',
+          'ken-carson/xperiment/giveaways-3-6',
         ],
         [
-          ['ken-carson/xperiment/roblox-1-1', 'ken-carson/xperiment/roblox-1-2', 'ken-carson/xperiment/roblox-1-3'],
-          ['ken-carson/xperiment/roblox-1-4', 'ken-carson/xperiment/roblox-1-5', 'ken-carson/xperiment/roblox-1-6'],
+          'ken-carson/xperiment/roblox-1-1',
+          'ken-carson/xperiment/roblox-1-2',
+          'ken-carson/xperiment/roblox-1-3',
+          'ken-carson/xperiment/roblox-1-4',
+          'ken-carson/xperiment/roblox-1-5',
+          'ken-carson/xperiment/roblox-1-6',
         ],
       ]],
       ['More Chaos', [
         [
-          ['ken-carson/more-chaos/merch-1-1', 'ken-carson/more-chaos/merch-1-2'],
-          ['ken-carson/more-chaos/merch-1-3', 'ken-carson/more-chaos/merch-1-4'],
-          ['ken-carson/more-chaos/merch-1-5', 'ken-carson/more-chaos/merch-1-6'],
-          ['ken-carson/more-chaos/merch-1-7', 'ken-carson/more-chaos/merch-1-8'],
+          'ken-carson/more-chaos/merch-1-1',
+          'ken-carson/more-chaos/merch-1-2',
+          'ken-carson/more-chaos/merch-1-3',
+          'ken-carson/more-chaos/merch-1-4',
+          'ken-carson/more-chaos/merch-1-5',
+          'ken-carson/more-chaos/merch-1-6',
+          'ken-carson/more-chaos/merch-1-7',
+          'ken-carson/more-chaos/merch-1-8',
         ],
         [
-          ['ken-carson/more-chaos/merch-2-1', 'ken-carson/more-chaos/merch-2-2'],
-          ['ken-carson/more-chaos/merch-2-3', 'ken-carson/more-chaos/merch-2-4'],
-          ['ken-carson/more-chaos/merch-2-5', 'ken-carson/more-chaos/merch-2-6'],
+          'ken-carson/more-chaos/merch-2-1',
+          'ken-carson/more-chaos/merch-2-2',
+          'ken-carson/more-chaos/merch-2-3',
+          'ken-carson/more-chaos/merch-2-4',
+          'ken-carson/more-chaos/merch-2-5',
+          'ken-carson/more-chaos/merch-2-6',
         ],
         [
-          ['ken-carson/more-chaos/merch-3-1', 'ken-carson/more-chaos/merch-3-2'],
-          ['ken-carson/more-chaos/merch-3-3', 'ken-carson/more-chaos/merch-3-4'],
-          ['ken-carson/more-chaos/merch-3-5', 'ken-carson/more-chaos/merch-3-6'],
-          ['ken-carson/more-chaos/merch-3-7', 'ken-carson/more-chaos/merch-3-8'],
-          ['ken-carson/more-chaos/merch-3-9', 'ken-carson/more-chaos/merch-3-10'],
-          ['ken-carson/more-chaos/merch-3-11', 'ken-carson/more-chaos/merch-3-12'],
-          ['ken-carson/more-chaos/merch-3-13', 'ken-carson/more-chaos/merch-3-14'],
-          ['ken-carson/more-chaos/merch-3-15', 'ken-carson/more-chaos/merch-3-16'],
-          ['ken-carson/more-chaos/merch-3-17', 'ken-carson/more-chaos/merch-3-18'],
-          ['ken-carson/more-chaos/merch-3-19', 'ken-carson/more-chaos/merch-3-20'],
+          'ken-carson/more-chaos/merch-3-1',
+          'ken-carson/more-chaos/merch-3-2',
+          'ken-carson/more-chaos/merch-3-3',
+          'ken-carson/more-chaos/merch-3-4',
+          'ken-carson/more-chaos/merch-3-5',
+          'ken-carson/more-chaos/merch-3-6',
+          'ken-carson/more-chaos/merch-3-7',
+          'ken-carson/more-chaos/merch-3-8',
+          'ken-carson/more-chaos/merch-3-9',
+          'ken-carson/more-chaos/merch-3-10',
+          'ken-carson/more-chaos/merch-3-11',
+          'ken-carson/more-chaos/merch-3-12',
+          'ken-carson/more-chaos/merch-3-13',
+          'ken-carson/more-chaos/merch-3-14',
+          'ken-carson/more-chaos/merch-3-15',
+          'ken-carson/more-chaos/merch-3-16',
+          'ken-carson/more-chaos/merch-3-17',
+          'ken-carson/more-chaos/merch-3-18',
+          'ken-carson/more-chaos/merch-3-19',
+          'ken-carson/more-chaos/merch-3-20',
         ],
         [
-          ['ken-carson/more-chaos/merch-4-1', 'ken-carson/more-chaos/merch-4-2', 'ken-carson/more-chaos/merch-4-3'],
+          'ken-carson/more-chaos/merch-4-1',
+          'ken-carson/more-chaos/merch-4-2',
+          'ken-carson/more-chaos/merch-4-3',
         ],
         [
-          ['ken-carson/more-chaos/giveaways-1-1', 'ken-carson/more-chaos/giveaways-1-2', 'ken-carson/more-chaos/giveaways-1-3'],
+          'ken-carson/more-chaos/giveaways-1-1',
+          'ken-carson/more-chaos/giveaways-1-2',
+          'ken-carson/more-chaos/giveaways-1-3',
         ],
         [
-          ['ken-carson/more-chaos/giveaways-2'],
+          'ken-carson/more-chaos/giveaways-2',
         ],
         [
-          ['ken-carson/more-chaos/giveaways-3-1'],
-          ['ken-carson/more-chaos/giveaways-3-2'],
-          ['ken-carson/more-chaos/giveaways-3-3'],
-          ['ken-carson/more-chaos/giveaways-3-4'],
-          ['ken-carson/more-chaos/giveaways-3-5'],
-          ['ken-carson/more-chaos/giveaways-3-6'],
+          'ken-carson/more-chaos/giveaways-3-1',
+          'ken-carson/more-chaos/giveaways-3-2',
+          'ken-carson/more-chaos/giveaways-3-3',
+          'ken-carson/more-chaos/giveaways-3-4',
+          'ken-carson/more-chaos/giveaways-3-5',
+          'ken-carson/more-chaos/giveaways-3-6',
         ],
         [
-          ['ken-carson/more-chaos/giveaways-4-1'],
-          ['ken-carson/more-chaos/giveaways-4-2'],
-          ['ken-carson/more-chaos/giveaways-4-3'],
-          ['ken-carson/more-chaos/giveaways-4-4'],
+          'ken-carson/more-chaos/giveaways-4-1',
+          'ken-carson/more-chaos/giveaways-4-2',
+          'ken-carson/more-chaos/giveaways-4-3',
+          'ken-carson/more-chaos/giveaways-4-4',
         ],
         [
-          ['ken-carson/more-chaos/giveaways-5-1'],
-          ['ken-carson/more-chaos/giveaways-5-2'],
-          ['ken-carson/more-chaos/giveaways-5-3'],
-          ['ken-carson/more-chaos/giveaways-5-4'],
+          'ken-carson/more-chaos/giveaways-5-1',
+          'ken-carson/more-chaos/giveaways-5-2',
+          'ken-carson/more-chaos/giveaways-5-3',
+          'ken-carson/more-chaos/giveaways-5-4',
         ],
         [
-          ['ken-carson/more-chaos/3-1', 'ken-carson/more-chaos/3-2', 'ken-carson/more-chaos/3-3'],
+          'ken-carson/more-chaos/3-1',
+          'ken-carson/more-chaos/3-2',
+          'ken-carson/more-chaos/3-3',
         ],
         [
-          ['ken-carson/more-chaos/4'],
+          'ken-carson/more-chaos/4',
         ],
       ]],
       ['A Great Chaos', [
         [
-          ['ken-carson/a-great-chaos/merch-1-1', 'ken-carson/a-great-chaos/merch-1-2'],
+          'ken-carson/a-great-chaos/merch-1-1',
+          'ken-carson/a-great-chaos/merch-1-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-2-1', 'ken-carson/a-great-chaos/merch-2-2'],
+          'ken-carson/a-great-chaos/merch-2-1',
+          'ken-carson/a-great-chaos/merch-2-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-3-1', 'ken-carson/a-great-chaos/merch-3-2'],
+          'ken-carson/a-great-chaos/merch-3-1',
+          'ken-carson/a-great-chaos/merch-3-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-4-1', 'ken-carson/a-great-chaos/merch-4-2'],
+          'ken-carson/a-great-chaos/merch-4-1',
+          'ken-carson/a-great-chaos/merch-4-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-5-1', 'ken-carson/a-great-chaos/merch-5-2'],
+          'ken-carson/a-great-chaos/merch-5-1',
+          'ken-carson/a-great-chaos/merch-5-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-6-1', 'ken-carson/a-great-chaos/merch-6-2'],
+          'ken-carson/a-great-chaos/merch-6-1',
+          'ken-carson/a-great-chaos/merch-6-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-7-1', 'ken-carson/a-great-chaos/merch-7-2'],
+          'ken-carson/a-great-chaos/merch-7-1',
+          'ken-carson/a-great-chaos/merch-7-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-8-1', 'ken-carson/a-great-chaos/merch-8-2'],
+          'ken-carson/a-great-chaos/merch-8-1',
+          'ken-carson/a-great-chaos/merch-8-2',
         ],
         [
-          ['ken-carson/a-great-chaos/merch-9-1', 'ken-carson/a-great-chaos/merch-9-2'],
-          ['ken-carson/a-great-chaos/merch-9-3', 'ken-carson/a-great-chaos/merch-9-4'],
-          ['ken-carson/a-great-chaos/merch-9-5', 'ken-carson/a-great-chaos/merch-9-6'],
+          'ken-carson/a-great-chaos/merch-9-1',
+          'ken-carson/a-great-chaos/merch-9-2',
+          'ken-carson/a-great-chaos/merch-9-3',
+          'ken-carson/a-great-chaos/merch-9-4',
+          'ken-carson/a-great-chaos/merch-9-5',
+          'ken-carson/a-great-chaos/merch-9-6',
         ],
         [
-          ['ken-carson/a-great-chaos/giveaway-1'],
-          ['ken-carson/a-great-chaos/giveaway-2'],
-          ['ken-carson/a-great-chaos/giveaway-3'],
-          ['ken-carson/a-great-chaos/giveaway-4'],
-          ['ken-carson/a-great-chaos/giveaway-5'],
-          ['ken-carson/a-great-chaos/giveaway-6'],
+          'ken-carson/a-great-chaos/giveaway-1',
+          'ken-carson/a-great-chaos/giveaway-2',
+          'ken-carson/a-great-chaos/giveaway-3',
+          'ken-carson/a-great-chaos/giveaway-4',
+          'ken-carson/a-great-chaos/giveaway-5',
+          'ken-carson/a-great-chaos/giveaway-6',
         ],
         [
-          ['ken-carson/a-great-chaos/3-1', 'ken-carson/a-great-chaos/3-2'],
-          ['ken-carson/a-great-chaos/3-3', 'ken-carson/a-great-chaos/3-4'],
+          'ken-carson/a-great-chaos/3-1',
+          'ken-carson/a-great-chaos/3-2',
+          'ken-carson/a-great-chaos/3-3',
+          'ken-carson/a-great-chaos/3-4',
         ],
       ]],
       ['X', [
         [
-          ['ken-carson/x/merch-1-1', 'ken-carson/x/merch-1-2'],
+          'ken-carson/x/merch-1-1',
+          'ken-carson/x/merch-1-2',
         ],
         [
-          ['ken-carson/x/merch-2-1', 'ken-carson/x/merch-2-2'],
+          'ken-carson/x/merch-2-1',
+          'ken-carson/x/merch-2-2',
         ],
         [
-          ['ken-carson/x/merch-3-1', 'ken-carson/x/merch-3-2'],
+          'ken-carson/x/merch-3-1',
+          'ken-carson/x/merch-3-2',
         ],
         [
-          ['ken-carson/x/merch-4-1', 'ken-carson/x/merch-4-2'],
+          'ken-carson/x/merch-4-1',
+          'ken-carson/x/merch-4-2',
         ],
         [
-          ['ken-carson/x/giveaways-1-1', 'ken-carson/x/giveaways-1-2'],
+          'ken-carson/x/giveaways-1-1',
+          'ken-carson/x/giveaways-1-2',
         ],
         [
-          ['ken-carson/x/giveaways-2-1', 'ken-carson/x/giveaways-2-2'],
+          'ken-carson/x/giveaways-2-1',
+          'ken-carson/x/giveaways-2-2',
         ],
         [
-          ['ken-carson/x/giveaways-3-1'],
-          ['ken-carson/x/giveaways-3-2'],
-          ['ken-carson/x/giveaways-3-3'],
-          ['ken-carson/x/giveaways-3-4'],
-          ['ken-carson/x/giveaways-3-5'],
-          ['ken-carson/x/giveaways-3-6'],
+          'ken-carson/x/giveaways-3-1',
+          'ken-carson/x/giveaways-3-2',
+          'ken-carson/x/giveaways-3-3',
+          'ken-carson/x/giveaways-3-4',
+          'ken-carson/x/giveaways-3-5',
+          'ken-carson/x/giveaways-3-6',
         ],
         [
-          ['ken-carson/x/giveaways-4-1', 'ken-carson/x/giveaways-4-2'],
-          ['ken-carson/x/giveaways-4-3', 'ken-carson/x/giveaways-4-4'],
-          ['ken-carson/x/giveaways-4-5', 'ken-carson/x/giveaways-4-6'],
+          'ken-carson/x/giveaways-4-1',
+          'ken-carson/x/giveaways-4-2',
+          'ken-carson/x/giveaways-4-3',
+          'ken-carson/x/giveaways-4-4',
+          'ken-carson/x/giveaways-4-5',
+          'ken-carson/x/giveaways-4-6',
         ],
         [
-          ['ken-carson/x/3-1', 'ken-carson/x/3-2'],
+          'ken-carson/x/3-1',
+          'ken-carson/x/3-2',
         ],
       ]],
       ['Project X', [
         [
-          ['ken-carson/project-x/1', 'ken-carson/project-x/2', 'ken-carson/project-x/3'],
-          ['ken-carson/project-x/4', 'ken-carson/project-x/5', 'ken-carson/project-x/6'],
-          ['ken-carson/project-x/7', 'ken-carson/project-x/8', 'ken-carson/project-x/9'],
+          'ken-carson/project-x/1',
+          'ken-carson/project-x/2',
+          'ken-carson/project-x/3',
+          'ken-carson/project-x/4',
+          'ken-carson/project-x/5',
+          'ken-carson/project-x/6',
+          'ken-carson/project-x/7',
+          'ken-carson/project-x/8',
+          'ken-carson/project-x/9',
         ],
       ]],
       ['Antagonist 2.0 Tour', [
         [
-          ['ken-carson/antagonist-2-0-tour/1-1', 'ken-carson/antagonist-2-0-tour/1-2'],
-          ['ken-carson/antagonist-2-0-tour/1-3'],
-          ['ken-carson/antagonist-2-0-tour/1-4'],
-          ['ken-carson/antagonist-2-0-tour/1-5'],
-          ['ken-carson/antagonist-2-0-tour/1-6'],
-          ['ken-carson/antagonist-2-0-tour/1-7'],
-          ['ken-carson/antagonist-2-0-tour/1-8'],
+          'ken-carson/antagonist-2-0-tour/1-1',
+          'ken-carson/antagonist-2-0-tour/1-2',
+          'ken-carson/antagonist-2-0-tour/1-3',
+          'ken-carson/antagonist-2-0-tour/1-4',
+          'ken-carson/antagonist-2-0-tour/1-5',
+          'ken-carson/antagonist-2-0-tour/1-6',
+          'ken-carson/antagonist-2-0-tour/1-7',
+          'ken-carson/antagonist-2-0-tour/1-8',
         ],
         [
-          ['ken-carson/antagonist-2-0-tour/2-1', 'ken-carson/antagonist-2-0-tour/2-2'],
-          ['ken-carson/antagonist-2-0-tour/2-3'],
-          ['ken-carson/antagonist-2-0-tour/2-4'],
-          ['ken-carson/antagonist-2-0-tour/2-5'],
-          ['ken-carson/antagonist-2-0-tour/2-6'],
-          ['ken-carson/antagonist-2-0-tour/2-7'],
-          ['ken-carson/antagonist-2-0-tour/2-8'],
+          'ken-carson/antagonist-2-0-tour/2-1',
+          'ken-carson/antagonist-2-0-tour/2-2',
+          'ken-carson/antagonist-2-0-tour/2-3',
+          'ken-carson/antagonist-2-0-tour/2-4',
+          'ken-carson/antagonist-2-0-tour/2-5',
+          'ken-carson/antagonist-2-0-tour/2-6',
+          'ken-carson/antagonist-2-0-tour/2-7',
+          'ken-carson/antagonist-2-0-tour/2-8',
         ],
       ]],
       ['Other', [
         [
-          ['ken-carson/other/1-1', 'ken-carson/other/1-2'],
+          'ken-carson/other/1-1',
+          'ken-carson/other/1-2',
         ],
         [
-          ['ken-carson/other/2'],
+          'ken-carson/other/2',
         ],
       ]],
     ]],
     ['design-opium', 'Opium', [
       ['', [
         [
-          ['opium/1'],
+          'opium/1',
         ],
         [
-          ['opium/2'],
+          'opium/2',
         ],
       ]],
     ]],
     ['design-pierre-bourne', 'Pi\'erre Bourne', [
       ['Made In Paris', [
         [
-          ['pierre-bourne/made-in-paris/1', 'pierre-bourne/made-in-paris/2'],
-          ['pierre-bourne/made-in-paris/3'],
-          ['pierre-bourne/made-in-paris/4'],
+          'pierre-bourne/made-in-paris/1',
+          'pierre-bourne/made-in-paris/2',
+          'pierre-bourne/made-in-paris/3',
+          'pierre-bourne/made-in-paris/4',
         ],
       ]],
       ['Grails', [
         [
-          ['pierre-bourne/grails/merch-1-1', 'pierre-bourne/grails/merch-1-2'],
+          'pierre-bourne/grails/merch-1-1',
+          'pierre-bourne/grails/merch-1-2',
         ],
         [
-          ['pierre-bourne/grails/merch-2-1', 'pierre-bourne/grails/merch-2-2'],
+          'pierre-bourne/grails/merch-2-1',
+          'pierre-bourne/grails/merch-2-2',
         ],
         [
-          ['pierre-bourne/grails/giveaway-1', 'pierre-bourne/grails/giveaway-2'],
-          ['pierre-bourne/grails/giveaway-3', 'pierre-bourne/grails/giveaway-4'],
-          ['pierre-bourne/grails/giveaway-5', 'pierre-bourne/grails/giveaway-6'],
-          ['pierre-bourne/grails/giveaway-7', 'pierre-bourne/grails/giveaway-8'],
-          ['pierre-bourne/grails/giveaway-9', 'pierre-bourne/grails/giveaway-10'],
+          'pierre-bourne/grails/giveaway-1',
+          'pierre-bourne/grails/giveaway-2',
+          'pierre-bourne/grails/giveaway-3',
+          'pierre-bourne/grails/giveaway-4',
+          'pierre-bourne/grails/giveaway-5',
+          'pierre-bourne/grails/giveaway-6',
+          'pierre-bourne/grails/giveaway-7',
+          'pierre-bourne/grails/giveaway-8',
+          'pierre-bourne/grails/giveaway-9',
+          'pierre-bourne/grails/giveaway-10',
         ],
       ]],
       ['Good Movie', [
         [
-          ['pierre-bourne/good-movie/1', 'pierre-bourne/good-movie/2'],
+          'pierre-bourne/good-movie/1',
+          'pierre-bourne/good-movie/2',
         ],
       ]],
       ['Yo!88', [
         [
-          ['pierre-bourne/yo-88/1', 'pierre-bourne/yo-88/2'],
+          'pierre-bourne/yo-88/1',
+          'pierre-bourne/yo-88/2',
         ],
       ]],
       ['The Life Of Pi\'erre 4', [
         [
-          ['pierre-bourne/the-life-of-pierre-4/1', 'pierre-bourne/the-life-of-pierre-4/2', 'pierre-bourne/the-life-of-pierre-4/3'],
+          'pierre-bourne/the-life-of-pierre-4/1',
+          'pierre-bourne/the-life-of-pierre-4/2',
+          'pierre-bourne/the-life-of-pierre-4/3',
         ],
       ]],
       ['Other', [
         [
-          ['pierre-bourne/other/1'],
+          'pierre-bourne/other/1',
         ],
       ]],
     ]],
     ['design-rema', 'Rema', [
       ['E-Mortal Boy', [
         [
-          ['rema/e-mortal-boy/1', 'rema/e-mortal-boy/2', 'rema/e-mortal-boy/3'],
+          'rema/e-mortal-boy/1',
+          'rema/e-mortal-boy/2',
+          'rema/e-mortal-boy/3',
         ],
       ]],
       ['Rave & Roses (Ultra)', [
         [
-          ['rema/rave-roses-ultra/1', 'rema/rave-roses-ultra/2'],
+          'rema/rave-roses-ultra/1',
+          'rema/rave-roses-ultra/2',
         ],
       ]],
       ['Other', [
         [
-          ['rema/other/1'],
+          'rema/other/1',
         ],
       ]],
     ]],
     ['design-untiljapan', 'untiljapan', [
       ['Other', [
         [
-          ['untiljapan/other/1'],
+          'untiljapan/other/1',
         ],
       ]],
     ]],
     ['design-winners-circle-music', 'Winners Circle Music', [
       ['', [
         [
-          ['winners-circle-music/1'],
+          'winners-circle-music/1',
         ],
       ]],
     ]],
   ];
 
-  // Each deck is built the same way as an artist, with every slide in its own box.
-  const slides = (deck, count) => Array.from({ length: count }, (_, i) => [['decks/' + deck + '/' + (i + 1)]]);
+  // Each deck is built the same way as an artist, with all its slides in one box, shown one at a time.
+  const slides = (deck, count) => Array.from({ length: count }, (_, i) => 'decks/' + deck + '/' + (i + 1));
   const decks = [
-    ['deck-fan-community', 'Fan Community Building & Growth Recap', [['', slides('fan-community', 19)]]],
-    ['deck-kidd-punx', 'Kidd Punx', [['', slides('kidd-punx', 15)]]],
+    ['deck-fan-community', 'Fan Community Building & Growth Recap', [['', [slides('fan-community', 19)]]]],
+    ['deck-kidd-punx', 'Kidd Punx', [['', [slides('kidd-punx', 15)]]]],
   ];
 
   const SECTIONS = ['work', 'design', 'decks'];
@@ -781,7 +993,7 @@
     for (let i = 0; i < size; i++) edge.push(i * size, i * size + size - 1);
     const colour = [0, 1, 2].map(c => edge.map(p => px[p * 4 + c]).sort((a, b) => a - b)[size]);
     const matching = edge.filter(p => colour.every((v, c) => Math.abs(px[p * 4 + c] - v) < 16)).length;
-    if (matching >= edge.length * 0.8) img.style.backgroundColor = 'rgb(' + colour.join() + ')';
+    img.style.backgroundColor = matching >= edge.length * 0.8 ? 'rgb(' + colour.join() + ')' : '';
   }
 
   // The small file is 480 pixels, so anything shown bigger than that needs the full one.
@@ -836,17 +1048,14 @@
       }
       era.appendChild(grid);
       group.appendChild(era);
-      sets.forEach((items, s) => {
+      sets.forEach((files, s) => {
         const set = document.createElement('div');
         grid.appendChild(set);
         const label = [artist, name, sets.length > 1 && (s + 1) + ' of ' + sets.length].filter(Boolean).join(', ');
-        const img = zoomableImage('design/' + items[0][0] + '.webp', label);
-        const starts = items.map(files => {
-          const at = gallery.length;
-          files.forEach(file => gallery.push('design/' + file + '.webp'));
-          return at;
-        });
-        img.dataset.index = starts[0];
+        const img = zoomableImage('design/' + files[0] + '.webp', label);
+        const start = gallery.length;
+        files.forEach(file => gallery.push('design/' + file + '.webp'));
+        img.dataset.index = start;
         set.appendChild(img);
         queueLoad(section, 'image', done => {
           group.style.display = era.style.display = '';
@@ -854,9 +1063,9 @@
             matchBackground(img);
             sharpener.observe(img);
           }, { once: true });
-          loadImage(img, done, 'design/small/' + items[0][0] + '.webp');
+          loadImage(img, done, 'design/small/' + files[0] + '.webp');
         });
-        if (items.length === 1) return;
+        if (files.length === 1) return;
 
         // A set shows one design at a time, with its place in the set underneath,
         // between the same arrows the full-screen view uses.
@@ -864,10 +1073,10 @@
         caption.className = 'set-caption';
         const count = document.createElement('span');
         let at = 0;
-        const step = by => (at + by + items.length) % items.length;
+        const step = by => (at + by + files.length) % files.length;
         const show = () => {
-          count.textContent = (at + 1) + ' / ' + items.length;
-          img.alt = label + ', design ' + (at + 1) + ' of ' + items.length;
+          count.textContent = (at + 1) + ' / ' + files.length;
+          img.alt = label + ', design ' + (at + 1) + ' of ' + files.length;
         };
         show();
         const [back, next] = [['lb-prev', 'Previous', -1], ['lb-next', 'Next', 1]].map(([arrow, spoken, by]) => {
@@ -877,14 +1086,14 @@
           btn.className = 'set-btn';
           btn.innerHTML = document.getElementById(arrow).innerHTML;
           btn.setAttribute('aria-label', spoken + ' design in this set');
-          const warmUp = () => { new Image().src = fileFor(img, items[step(by)][0]); };
+          const warmUp = () => { new Image().src = fileFor(img, files[step(by)]); };
           btn.addEventListener('pointerenter', warmUp);
           btn.addEventListener('click', () => {
             at = step(by);
-            img.dataset.index = starts[at];
-            img.dataset.src = 'design/' + items[at][0] + '.webp';
+            img.dataset.index = start + at;
+            img.dataset.src = 'design/' + files[at] + '.webp';
             show();
-            swapIn(img, items[at][0]);
+            swapIn(img, files[at]);
             warmUp();
           });
           return btn;
