@@ -980,22 +980,6 @@
     img.src = src;
   }
 
-  // Fills whatever room is left beside a design with the design's own edge colour.
-  // Photos and textures have no single edge colour, so those stay on black.
-  function matchBackground(img) {
-    const size = 16;
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = size;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0, size, size);
-    const px = ctx.getImageData(0, 0, size, size).data;
-    const edge = [];
-    for (let i = 0; i < size; i++) edge.push(i * size, i * size + size - 1);
-    const colour = [0, 1, 2].map(c => edge.map(p => px[p * 4 + c]).sort((a, b) => a - b)[size]);
-    const matching = edge.filter(p => colour.every((v, c) => Math.abs(px[p * 4 + c] - v) < 16)).length;
-    img.style.backgroundColor = matching >= edge.length * 0.8 ? 'rgb(' + colour.join() + ')' : '';
-  }
-
   // The small file is 480 pixels, so anything shown bigger than that needs the full one.
   const fileFor = (img, file) => (img.offsetWidth * devicePixelRatio > 480 ? 'design/' : 'design/small/') + file + '.webp';
 
@@ -1005,7 +989,6 @@
     pre.onload = () => {
       if (img.dataset.src !== 'design/' + file + '.webp') return;
       img.src = pre.src;
-      matchBackground(img);
     };
     pre.src = fileFor(img, file);
   }
@@ -1059,10 +1042,7 @@
         set.appendChild(img);
         queueLoad(section, 'image', done => {
           group.style.display = era.style.display = '';
-          img.addEventListener('load', () => {
-            matchBackground(img);
-            sharpener.observe(img);
-          }, { once: true });
+          img.addEventListener('load', () => sharpener.observe(img), { once: true });
           loadImage(img, done, 'design/small/' + files[0] + '.webp');
         });
         if (files.length === 1) return;
