@@ -1084,6 +1084,22 @@
         });
         caption.append(back, count, next);
         set.appendChild(caption);
+
+        // Swiping sideways steps the set, as in the full-screen view. Up and down still scrolls the page.
+        set.classList.add('swipes');
+        let from = null;
+        set.addEventListener('touchstart', e => {
+          const zoomed = window.visualViewport && visualViewport.scale > 1.01;
+          from = e.touches.length === 1 && !zoomed ? e.touches[0] : null;
+        }, { passive: true });
+        set.addEventListener('touchcancel', () => { from = null; }, { passive: true });
+        set.addEventListener('touchend', e => {
+          if (!from) return;
+          const dx = e.changedTouches[0].clientX - from.clientX;
+          const dy = e.changedTouches[0].clientY - from.clientY;
+          from = null;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : back).click();
+        }, { passive: true });
       });
     });
   }));

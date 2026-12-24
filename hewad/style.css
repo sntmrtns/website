@@ -111,6 +111,8 @@ p{font-size:16px}
 .design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .design img{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:zoom-in}
 #decksbox img{aspect-ratio:16/9}
+/* Leaves sideways swipes to the set, and scrolling and zooming to the browser. */
+.swipes,.swipes *{touch-action:pan-y pinch-zoom}
 .set-caption{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:16px}
 .set-caption span{line-height:1.5;text-box:trim-both cap alphabetic}
 /* The arrows are as tall as the numbers between them. */
