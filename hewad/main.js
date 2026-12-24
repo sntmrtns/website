@@ -18,655 +18,641 @@
   // that could be (images, Details buttons) sets its own tabIndex to -1.
   document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
 
-  // Artists in alphabetical order, then their eras, newest first with tours last. Each id matches a menu link in index.html.
+  // Artists in alphabetical order, then their eras, in the order of the numbered portfolio folders. Work with no era has no era name. Each id matches a menu link in index.html.
   // Every block inside an era is one square. Every line inside a block is one design in it, shown one at a time.
   // A line's first file is the one on show. The rest (other sizes, colours or wording) come up in full screen.
   const design = [
     ['design-apollored1', 'ApolloRed1', [
-      ['PLEASURES', [
+      ['Antagonist 2.0 Tour', [
         [
-          ['apollored1/pleasures'],
+          ['apollored1/antagonist-2-0-tour/1-1', 'apollored1/antagonist-2-0-tour/1-2'],
+          ['apollored1/antagonist-2-0-tour/1-3'],
+          ['apollored1/antagonist-2-0-tour/1-4'],
+          ['apollored1/antagonist-2-0-tour/1-5'],
+        ],
+        [
+          ['apollored1/antagonist-2-0-tour/2-1', 'apollored1/antagonist-2-0-tour/2-2'],
+          ['apollored1/antagonist-2-0-tour/2-3'],
+          ['apollored1/antagonist-2-0-tour/2-4'],
+          ['apollored1/antagonist-2-0-tour/2-5'],
         ],
       ]],
       ['Other', [
         [
-          ['apollored1/discord'],
+          ['apollored1/other/1'],
         ],
       ]],
-      ['Antagonist 2.0 Tour', [
+    ]],
+    ['design-bas', 'Bas', [
+      ['', [
         [
-          ['opium/merch-antagonist-2-0-tour-apollored1', 'opium/merch-antagonist-2-0-tour-apollored1-all-2-1x1', 'opium/merch-antagonist-2-0-tour-apollored1-all-1-9x16', 'opium/merch-antagonist-2-0-tour-apollored1-all-2-9x16'],
-          ['opium/merch-antagonist-2-0-tour-apollored1-individual-1-beanie', 'opium/merch-antagonist-2-0-tour-apollored1-individual-2-beanie'],
-          ['opium/merch-antagonist-2-0-tour-apollored1-individual-1-eyes-hoodie', 'opium/merch-antagonist-2-0-tour-apollored1-individual-2-eyes-hoodie'],
-          ['opium/merch-antagonist-2-0-tour-apollored1-individual-1-lip-tat-girl-long-sleeve-t-shirt', 'opium/merch-antagonist-2-0-tour-apollored1-individual-2-lip-tat-girl-long-sleeve-t-shirt'],
+          ['bas/1', 'bas/2'],
         ],
       ]],
     ]],
     ['design-destroy-lonely', 'Destroy Lonely', [
       ['Drop Dead Gorgeous', [
         [
-          ['destroy-lonely/merch-drop-dead-gorgeous-grey-day-tour', 'destroy-lonely/merch-drop-dead-gorgeous-grey-day-tour-4x5', 'destroy-lonely/merch-drop-dead-gorgeous-grey-day-tour-9x16'],
+          ['destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-1', 'destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-2', 'destroy-lonely/drop-dead-gorgeous/von-dutch-hollywod-3'],
         ],
         [
-          ['destroy-lonely/merch-drop-dead-gorgeous-von-dutch-hollywood-1x1', 'destroy-lonely/merch-drop-dead-gorgeous-von-dutch-hollywood-4x5', 'destroy-lonely/merch-drop-dead-gorgeous-von-dutch-hollywood-9x16'],
+          ['destroy-lonely/drop-dead-gorgeous/grey-day-tour-1', 'destroy-lonely/drop-dead-gorgeous/grey-day-tour-2', 'destroy-lonely/drop-dead-gorgeous/grey-day-tour-3'],
         ],
       ]],
-      ['</3³', [
+      ['Broken Hearts 3', [
         [
-          ['destroy-lonely/merch-3', 'destroy-lonely/merch-3-all-1-1x1', 'destroy-lonely/merch-3-all-1-9x16', 'destroy-lonely/merch-3-all-2-9x16'],
-          ['destroy-lonely/merch-3-individual-cd-1x1', 'destroy-lonely/merch-3-individual-cd-3x4', 'destroy-lonely/merch-3-individual-cd-9x16'],
-          ['destroy-lonely/merch-3-individual-casette-1x1', 'destroy-lonely/merch-3-individual-casette-3x4', 'destroy-lonely/merch-3-individual-casette-9x16'],
-          ['destroy-lonely/merch-3-individual-coffee-table-zine-1-1x1', 'destroy-lonely/merch-3-individual-coffee-table-zine-2-1x1', 'destroy-lonely/merch-3-individual-coffee-table-zine-1-9x16', 'destroy-lonely/merch-3-individual-coffee-table-zine-2-9x16'],
-          ['destroy-lonely/merch-3-individual-digital-mixtape-1x1', 'destroy-lonely/merch-3-individual-digital-mixtape-9x16'],
-          ['destroy-lonely/merch-3-individual-logo-mania-hoodie-1x1', 'destroy-lonely/merch-3-individual-logo-mania-hoodie-3x4', 'destroy-lonely/merch-3-individual-logo-mania-hoodie-9x16'],
-          ['destroy-lonely/merch-3-individual-piercing-girl-t-shirt-1x1', 'destroy-lonely/merch-3-individual-piercing-girl-t-shirt-3x4', 'destroy-lonely/merch-3-individual-piercing-girl-t-shirt-9x16'],
-          ['destroy-lonely/merch-3-individual-top-floor-boss-poem-t-shirt-1x1', 'destroy-lonely/merch-3-individual-top-floor-boss-poem-t-shirt-3x4', 'destroy-lonely/merch-3-individual-top-floor-boss-poem-t-shirt-9x16'],
-          ['destroy-lonely/merch-3-individual-witch-long-sleeve-t-shirt-1x1', 'destroy-lonely/merch-3-individual-witch-long-sleeve-t-shirt-3x4', 'destroy-lonely/merch-3-individual-witch-long-sleeve-t-shirt-9x16'],
+          ['destroy-lonely/broken-hearts-3/1'],
         ],
         [
-          ['destroy-lonely/3-producers'],
+          ['destroy-lonely/broken-hearts-3/merch-1-1', 'destroy-lonely/broken-hearts-3/merch-1-2'],
+          ['destroy-lonely/broken-hearts-3/merch-1-3', 'destroy-lonely/broken-hearts-3/merch-1-4', 'destroy-lonely/broken-hearts-3/merch-1-5'],
+          ['destroy-lonely/broken-hearts-3/merch-1-6', 'destroy-lonely/broken-hearts-3/merch-1-7', 'destroy-lonely/broken-hearts-3/merch-1-8'],
+          ['destroy-lonely/broken-hearts-3/merch-1-9', 'destroy-lonely/broken-hearts-3/merch-1-10', 'destroy-lonely/broken-hearts-3/merch-1-11'],
+          ['destroy-lonely/broken-hearts-3/merch-1-12', 'destroy-lonely/broken-hearts-3/merch-1-13', 'destroy-lonely/broken-hearts-3/merch-1-14'],
+          ['destroy-lonely/broken-hearts-3/merch-1-15', 'destroy-lonely/broken-hearts-3/merch-1-16'],
+          ['destroy-lonely/broken-hearts-3/merch-1-17', 'destroy-lonely/broken-hearts-3/merch-1-18', 'destroy-lonely/broken-hearts-3/merch-1-19'],
+          ['destroy-lonely/broken-hearts-3/merch-1-20', 'destroy-lonely/broken-hearts-3/merch-1-21', 'destroy-lonely/broken-hearts-3/merch-1-22'],
+          ['destroy-lonely/broken-hearts-3/merch-1-23', 'destroy-lonely/broken-hearts-3/merch-1-24'],
         ],
         [
-          ['destroy-lonely/youtube-banner'],
+          ['destroy-lonely/broken-hearts-3/merch-2-1', 'destroy-lonely/broken-hearts-3/merch-2-2'],
+          ['destroy-lonely/broken-hearts-3/merch-2-3', 'destroy-lonely/broken-hearts-3/merch-2-4'],
         ],
       ]],
       ['LOVE LASTS FOREVER', [
         [
-          ['destroy-lonely/love-lasts-forever-release-party', 'destroy-lonely/love-lasts-forever-release-party-9x16'],
+          ['destroy-lonely/love-lasts-forever/release-party-1', 'destroy-lonely/love-lasts-forever/release-party-2'],
         ],
         [
-          ['destroy-lonely/merch-love-lasts-forever-album', 'destroy-lonely/merch-love-lasts-forever-album-1-9x16'],
-          ['destroy-lonely/merch-love-lasts-forever-album-2-1x1', 'destroy-lonely/merch-love-lasts-forever-album-2-9x16'],
+          ['destroy-lonely/love-lasts-forever/merch-1-1', 'destroy-lonely/love-lasts-forever/merch-1-2'],
         ],
         [
-          ['destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package', 'destroy-lonely/giveaways-love-lasts-forever-tour-tickets-care-package-9x16'],
+          ['destroy-lonely/love-lasts-forever/merch-2-1', 'destroy-lonely/love-lasts-forever/merch-2-2'],
         ],
         [
-          ['destroy-lonely/giveaways-love-lasts-forever-ba-flag-scavenger-hunt-1x1', 'destroy-lonely/giveaways-love-lasts-forever-ba-flag-scavenger-hunt-9x16'],
+          ['destroy-lonely/love-lasts-forever/merch-3-1', 'destroy-lonely/love-lasts-forever/merch-3-2'],
         ],
         [
-          ['destroy-lonely/merch-love-lasts-forever-fan-packs-1x1', 'destroy-lonely/merch-love-lasts-forever-fan-packs-9x16'],
+          ['destroy-lonely/love-lasts-forever/merch-4-1', 'destroy-lonely/love-lasts-forever/merch-4-2'],
         ],
         [
-          ['destroy-lonely/merch-love-lasts-forever-tour-1-1x1', 'destroy-lonely/merch-love-lasts-forever-tour-2-1x1', 'destroy-lonely/merch-love-lasts-forever-tour-1-9x16', 'destroy-lonely/merch-love-lasts-forever-tour-2-9x16'],
-          ['destroy-lonely/merch-love-lasts-forever-tour-1-bby-long-sleeve-t-shirt', 'destroy-lonely/merch-love-lasts-forever-tour-2-bby-long-sleeve-t-shirt'],
-          ['destroy-lonely/merch-love-lasts-forever-tour-1-bby-red-bandana', 'destroy-lonely/merch-love-lasts-forever-tour-2-bby-red-bandana'],
-          ['destroy-lonely/merch-love-lasts-forever-tour-1-bby-worldwide-ga-hoodie', 'destroy-lonely/merch-love-lasts-forever-tour-2-bby-worldwide-ga-hoodie'],
-          ['destroy-lonely/merch-love-lasts-forever-tour-1-does-love-last-t-shirt', 'destroy-lonely/merch-love-lasts-forever-tour-2-does-love-last-t-shirt'],
-          ['destroy-lonely/merch-love-lasts-forever-tour-1-forever-tour-jersey', 'destroy-lonely/merch-love-lasts-forever-tour-2-forever-tour-jersey'],
-          ['destroy-lonely/merch-love-lasts-forever-tour-1-love-hurts-true-story-t-shirt', 'destroy-lonely/merch-love-lasts-forever-tour-2-love-hurts-true-story-t-shirt'],
+          ['destroy-lonely/love-lasts-forever/merch-5-1', 'destroy-lonely/love-lasts-forever/merch-5-2'],
+          ['destroy-lonely/love-lasts-forever/merch-5-3'],
+          ['destroy-lonely/love-lasts-forever/merch-5-4'],
+          ['destroy-lonely/love-lasts-forever/merch-5-5'],
+          ['destroy-lonely/love-lasts-forever/merch-5-6'],
+          ['destroy-lonely/love-lasts-forever/merch-5-7'],
+          ['destroy-lonely/love-lasts-forever/merch-5-8'],
         ],
         [
-          ['destroy-lonely/merch-love-lasts-forever-website-mobile', 'destroy-lonely/merch-love-lasts-forever-website-desktop'],
+          ['destroy-lonely/love-lasts-forever/giveaways-1-1', 'destroy-lonely/love-lasts-forever/giveaways-1-2'],
         ],
         [
-          ['destroy-lonely/roblox-love-lasts-forever-merch-1-1x1', 'destroy-lonely/roblox-love-lasts-forever-merch-2-1x1', 'destroy-lonely/roblox-love-lasts-forever-merch-1-9x16', 'destroy-lonely/roblox-love-lasts-forever-merch-2-9x16'],
+          ['destroy-lonely/love-lasts-forever/giveaways-2-1', 'destroy-lonely/love-lasts-forever/giveaways-2-2'],
         ],
         [
-          ['destroy-lonely/tiktok-shop-banner-ba-flag'],
-          ['destroy-lonely/tiktok-shop-banner-logo'],
-          ['destroy-lonely/tiktok-shop-icon-image'],
+          ['destroy-lonely/love-lasts-forever/roblox-1', 'destroy-lonely/love-lasts-forever/roblox-2'],
         ],
       ]],
       ['If Looks Could Kill', [
         [
-          ['destroy-lonely/merch-if-looks-could-kill-look-killa-box-set', 'destroy-lonely/merch-if-looks-could-kill-look-killa-box-set-9x16'],
-          ['destroy-lonely/merch-if-looks-could-kill-look-killa-box-set-cd'],
-          ['destroy-lonely/merch-if-looks-could-kill-look-killa-box-set-mask'],
-          ['destroy-lonely/merch-if-looks-could-kill-look-killa-box-set-vhs'],
+          ['destroy-lonely/if-looks-could-kill/merch-1-1', 'destroy-lonely/if-looks-could-kill/merch-1-2'],
+          ['destroy-lonely/if-looks-could-kill/merch-1-3'],
+          ['destroy-lonely/if-looks-could-kill/merch-1-4'],
+          ['destroy-lonely/if-looks-could-kill/merch-1-5'],
         ],
         [
-          ['destroy-lonely/giveaways-if-looks-could-kill-gift-box-promo', 'destroy-lonely/giveaways-if-looks-could-kill-gift-box-instructions', 'destroy-lonely/giveaways-if-looks-could-kill-gift-box-promo-9x16'],
+          ['destroy-lonely/if-looks-could-kill/merch-2'],
         ],
         [
-          ['destroy-lonely/roblox-if-looks-could-kill-virtual-concert', 'destroy-lonely/roblox-if-looks-could-kill-virtual-concert-icon', 'destroy-lonely/roblox-if-looks-could-kill-virtual-concert-thumbnail'],
+          ['destroy-lonely/if-looks-could-kill/merch-3-1', 'destroy-lonely/if-looks-could-kill/merch-3-2'],
+          ['destroy-lonely/if-looks-could-kill/merch-3-3'],
+          ['destroy-lonely/if-looks-could-kill/merch-3-4'],
+          ['destroy-lonely/if-looks-could-kill/merch-3-5'],
+          ['destroy-lonely/if-looks-could-kill/merch-3-6'],
+          ['destroy-lonely/if-looks-could-kill/merch-3-7'],
         ],
         [
-          ['destroy-lonely/merch-if-looks-could-kill-pop-up-1x1', 'destroy-lonely/merch-if-looks-could-kill-pop-up-9x16', 'destroy-lonely/merch-if-looks-could-kill-pop-up-gif-gif'],
-          ['destroy-lonely/merch-if-looks-could-kill-pop-up-look-killa-juice'],
-          ['destroy-lonely/merch-if-looks-could-kill-pop-up-bloody-neck-long-sleeve-t-shirt'],
-          ['destroy-lonely/merch-if-looks-could-kill-pop-up-choker-hoodie'],
-          ['destroy-lonely/merch-if-looks-could-kill-pop-up-nun-hoodie'],
-          ['destroy-lonely/merch-if-looks-could-kill-pop-up-how-u-feel-long-sleeve-t-shirt'],
+          ['destroy-lonely/if-looks-could-kill/merch-4-1', 'destroy-lonely/if-looks-could-kill/merch-4-2'],
+          ['destroy-lonely/if-looks-could-kill/merch-4-3'],
+          ['destroy-lonely/if-looks-could-kill/merch-4-4'],
+          ['destroy-lonely/if-looks-could-kill/merch-4-5'],
         ],
         [
-          ['destroy-lonely/giveaways-if-looks-could-kill-insidious-discord-9x16', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-website-9x16', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-banner', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-discord-16x9', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-website-16x9', 'destroy-lonely/giveaways-if-looks-could-kill-insidious-instructions'],
-          ['destroy-lonely/giveaways-if-looks-could-kill-insidious-invitation'],
+          ['destroy-lonely/if-looks-could-kill/merch-5-1', 'destroy-lonely/if-looks-could-kill/merch-5-2'],
+          ['destroy-lonely/if-looks-could-kill/merch-5-3'],
+          ['destroy-lonely/if-looks-could-kill/merch-5-4'],
+          ['destroy-lonely/if-looks-could-kill/merch-5-5'],
+          ['destroy-lonely/if-looks-could-kill/merch-5-6'],
         ],
         [
-          ['destroy-lonely/merch-if-looks-could-kill-2-year-anniversary-1x1', 'destroy-lonely/merch-if-looks-could-kill-2-year-anniversary-9x16'],
-          ['destroy-lonely/merch-if-looks-could-kill-2-year-anniversary-if-looks-could-kill-long-sleeve-t-shirt'],
-          ['destroy-lonely/merch-if-looks-could-kill-2-year-anniversary-killa-mask'],
-          ['destroy-lonely/merch-if-looks-could-kill-2-year-anniversary-look-killa-box-set'],
-          ['destroy-lonely/merch-if-looks-could-kill-2-year-anniversary-pixel-lady-horror-hoodie'],
+          ['destroy-lonely/if-looks-could-kill/giveaway-1-1', 'destroy-lonely/if-looks-could-kill/giveaway-1-2'],
         ],
         [
-          ['destroy-lonely/merch-if-looks-could-kill-album-1x1', 'destroy-lonely/merch-if-looks-could-kill-album-9x16'],
-          ['destroy-lonely/merch-if-looks-could-kill-album-ghoul-hoodie'],
-          ['destroy-lonely/merch-if-looks-could-kill-album-girl-t-shirt'],
-          ['destroy-lonely/merch-if-looks-could-kill-album-posession-hoodie'],
+          ['destroy-lonely/if-looks-could-kill/giveaway-2-1', 'destroy-lonely/if-looks-could-kill/giveaway-2-2'],
+          ['destroy-lonely/if-looks-could-kill/giveaway-2-3'],
         ],
         [
-          ['destroy-lonely/merch-if-looks-could-kill-cd'],
+          ['destroy-lonely/if-looks-could-kill/roblox-1-1', 'destroy-lonely/if-looks-could-kill/roblox-1-2'],
         ],
         [
-          ['destroy-lonely/roblox-if-looks-could-kill-green-look-killa-mask-1x1', 'destroy-lonely/roblox-if-looks-could-kill-green-look-killa-mask-9x16'],
+          ['destroy-lonely/if-looks-could-kill/roblox-2-1', 'destroy-lonely/if-looks-could-kill/roblox-2-2'],
         ],
         [
-          ['destroy-lonely/roblox-if-looks-could-kill-roblox-world-icon', 'destroy-lonely/roblox-if-looks-could-kill-roblox-world-thumbnail'],
+          ['destroy-lonely/if-looks-could-kill/roblox-3-1', 'destroy-lonely/if-looks-could-kill/roblox-3-2'],
         ],
         [
-          ['destroy-lonely/roblox-if-looks-could-kill-the-look-killa-mask-1x1', 'destroy-lonely/roblox-if-looks-could-kill-the-look-killa-mask-9x16'],
+          ['destroy-lonely/if-looks-could-kill/roblox-4-1', 'destroy-lonely/if-looks-could-kill/roblox-4-2'],
         ],
       ]],
       ['NO STYLIST', [
         [
-          ['destroy-lonely/merch-no-stylist-4-year-anniversary-white', 'destroy-lonely/merch-no-stylist-4-year-anniversary-black-1x1', 'destroy-lonely/merch-no-stylist-4-year-anniversary-black-4x5', 'destroy-lonely/merch-no-stylist-4-year-anniversary-white-4x5', 'destroy-lonely/merch-no-stylist-4-year-anniversary-black-9x16', 'destroy-lonely/merch-no-stylist-4-year-anniversary-white-9x16'],
-          ['destroy-lonely/merch-no-stylist-4-year-anniversary-individual-1x1-hoodie', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-4x5-hoodie', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-9x16-hoodie'],
-          ['destroy-lonely/merch-no-stylist-4-year-anniversary-individual-1x1-long-sleeve-t-shirt', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-4x5-long-sleeve-t-shirt', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-9x16-long-sleeve-t-shirt'],
-          ['destroy-lonely/merch-no-stylist-4-year-anniversary-individual-1x1-t-shirt', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-4x5-t-shirt', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-9x16-t-shirt'],
-          ['destroy-lonely/merch-no-stylist-4-year-anniversary-individual-1x1-trucker-hat-1', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-4x5-trucker-hat-1', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-9x16-trucker-hat-1'],
-          ['destroy-lonely/merch-no-stylist-4-year-anniversary-individual-1x1-trucker-hat-2', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-4x5-trucker-hat-2', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-9x16-trucker-hat-2'],
-          ['destroy-lonely/merch-no-stylist-4-year-anniversary-individual-1x1-vinyl', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-4x5-vinyl', 'destroy-lonely/merch-no-stylist-4-year-anniversary-individual-9x16-vinyl'],
+          ['destroy-lonely/no-stylist/1'],
         ],
         [
-          ['destroy-lonely/giveaways-no-stylist-scavenger-hunt-berlin-1x1', 'destroy-lonely/giveaways-no-stylist-scavenger-hunt-berlin-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-scavenger-hunt-london-1x1', 'destroy-lonely/giveaways-no-stylist-scavenger-hunt-london-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-scavenger-hunt-paris-1x1', 'destroy-lonely/giveaways-no-stylist-scavenger-hunt-paris-9x16'],
+          ['destroy-lonely/no-stylist/merch-1-1', 'destroy-lonely/no-stylist/merch-1-2'],
         ],
         [
-          ['destroy-lonely/giveaways-no-stylist-signed-vinyl-promo-1x1', 'destroy-lonely/giveaways-no-stylist-signed-vinyl-promo-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-signed-vinyl-invite'],
+          ['destroy-lonely/no-stylist/merch-2-1', 'destroy-lonely/no-stylist/merch-2-2'],
         ],
         [
-          ['destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-promo-1x1', 'destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-promo-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-fan-pages-1x1', 'destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-fan-pages-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-nostylist-1x1', 'destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-nostylist-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-nitro-boost-1x1', 'destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-nitro-boost-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-tiktok-1x1', 'destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-tiktok-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-twitter-1x1', 'destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-twitter-9x16'],
-          ['destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-youtube-1x1', 'destroy-lonely/giveaways-no-stylist-vinyl-tour-tickets-youtube-9x16'],
+          ['destroy-lonely/no-stylist/merch-3-1', 'destroy-lonely/no-stylist/merch-3-2', 'destroy-lonely/no-stylist/merch-3-3'],
+          ['destroy-lonely/no-stylist/merch-3-4', 'destroy-lonely/no-stylist/merch-3-5', 'destroy-lonely/no-stylist/merch-3-6'],
+          ['destroy-lonely/no-stylist/merch-3-7', 'destroy-lonely/no-stylist/merch-3-8', 'destroy-lonely/no-stylist/merch-3-9'],
+          ['destroy-lonely/no-stylist/merch-3-10', 'destroy-lonely/no-stylist/merch-3-11', 'destroy-lonely/no-stylist/merch-3-12'],
+          ['destroy-lonely/no-stylist/merch-3-13', 'destroy-lonely/no-stylist/merch-3-14', 'destroy-lonely/no-stylist/merch-3-15'],
+          ['destroy-lonely/no-stylist/merch-3-16', 'destroy-lonely/no-stylist/merch-3-17', 'destroy-lonely/no-stylist/merch-3-18'],
+          ['destroy-lonely/no-stylist/merch-3-19', 'destroy-lonely/no-stylist/merch-3-20', 'destroy-lonely/no-stylist/merch-3-21'],
         ],
         [
-          ['destroy-lonely/merch-no-stylist-mixtape-1x1', 'destroy-lonely/merch-no-stylist-mixtape-9x16'],
+          ['destroy-lonely/no-stylist/giveaway-1-1', 'destroy-lonely/no-stylist/giveaway-1-2'],
+          ['destroy-lonely/no-stylist/giveaway-1-3'],
         ],
         [
-          ['destroy-lonely/merch-no-stylist-tour-1x1', 'destroy-lonely/merch-no-stylist-tour-9x16'],
+          ['destroy-lonely/no-stylist/giveaway-2-1', 'destroy-lonely/no-stylist/giveaway-2-2'],
+          ['destroy-lonely/no-stylist/giveaway-2-3', 'destroy-lonely/no-stylist/giveaway-2-4'],
+          ['destroy-lonely/no-stylist/giveaway-2-5', 'destroy-lonely/no-stylist/giveaway-2-6'],
+          ['destroy-lonely/no-stylist/giveaway-2-7', 'destroy-lonely/no-stylist/giveaway-2-8'],
+          ['destroy-lonely/no-stylist/giveaway-2-9', 'destroy-lonely/no-stylist/giveaway-2-10'],
+          ['destroy-lonely/no-stylist/giveaway-2-11', 'destroy-lonely/no-stylist/giveaway-2-12'],
+          ['destroy-lonely/no-stylist/giveaway-2-13', 'destroy-lonely/no-stylist/giveaway-2-14'],
         ],
         [
-          ['destroy-lonely/ns-ultra-listening-party'],
+          ['destroy-lonely/no-stylist/giveaway-3-1', 'destroy-lonely/no-stylist/giveaway-3-2'],
+          ['destroy-lonely/no-stylist/giveaway-3-3', 'destroy-lonely/no-stylist/giveaway-3-4'],
+          ['destroy-lonely/no-stylist/giveaway-3-5', 'destroy-lonely/no-stylist/giveaway-3-6'],
         ],
         [
-          ['destroy-lonely/roblox-no-stylist-virtual-concert-icon-1', 'destroy-lonely/roblox-no-stylist-virtual-concert-thumbnail'],
-          ['destroy-lonely/roblox-no-stylist-virtual-concert-icon-2'],
-        ],
-      ]],
-      ['Other', [
-        [
-          ['destroy-lonely/discord'],
-        ],
-        [
-          ['destroy-lonely/email-list-1x1', 'destroy-lonely/email-list-9x16'],
+          ['destroy-lonely/no-stylist/4'],
         ],
       ]],
       ['Antagonist 2.0 Tour', [
         [
-          ['opium/merch-antagonist-2-0-tour-destroy-lonely', 'opium/merch-antagonist-2-0-tour-destroy-lonely-all-1-1x1', 'opium/merch-antagonist-2-0-tour-destroy-lonely-all-1-9x16', 'opium/merch-antagonist-2-0-tour-destroy-lonely-all-2-9x16'],
-          ['opium/merch-antagonist-2-0-tour-destroy-lonely-individual-1-broken-3-hoodie', 'opium/merch-antagonist-2-0-tour-destroy-lonely-individual-2-broken-3-hoodie'],
-          ['opium/merch-antagonist-2-0-tour-destroy-lonely-individual-1-cyber-spam-t-shirt', 'opium/merch-antagonist-2-0-tour-destroy-lonely-individual-2-cyber-spam-t-shirt'],
-          ['opium/merch-antagonist-2-0-tour-destroy-lonely-individual-1-look-pain-in-the-eye-long-sleeve-t-shirt', 'opium/merch-antagonist-2-0-tour-destroy-lonely-individual-2-look-pain-in-the-eye-long-sleeve-t-shirt'],
-          ['opium/merch-antagonist-2-0-tour-destroy-lonely-individual-1-mirror-girls-t-shirt', 'opium/merch-antagonist-2-0-tour-destroy-lonely-individual-2-mirror-girls-t-shirt'],
+          ['destroy-lonely/antagonist-2-0-tour/1-1', 'destroy-lonely/antagonist-2-0-tour/1-2'],
+          ['destroy-lonely/antagonist-2-0-tour/1-3'],
+          ['destroy-lonely/antagonist-2-0-tour/1-4'],
+          ['destroy-lonely/antagonist-2-0-tour/1-5'],
+          ['destroy-lonely/antagonist-2-0-tour/1-6'],
+        ],
+        [
+          ['destroy-lonely/antagonist-2-0-tour/2-1', 'destroy-lonely/antagonist-2-0-tour/2-2'],
+          ['destroy-lonely/antagonist-2-0-tour/2-3'],
+          ['destroy-lonely/antagonist-2-0-tour/2-4'],
+          ['destroy-lonely/antagonist-2-0-tour/2-5'],
+          ['destroy-lonely/antagonist-2-0-tour/2-6'],
+        ],
+      ]],
+      ['Other', [
+        [
+          ['destroy-lonely/other/1-1', 'destroy-lonely/other/1-2'],
+        ],
+        [
+          ['destroy-lonely/other/2'],
+        ],
+      ]],
+    ]],
+    ['design-dreamville', 'Dreamville', [
+      ['', [
+        [
+          ['dreamville/1', 'dreamville/2'],
+          ['dreamville/3', 'dreamville/4'],
         ],
       ]],
     ]],
     ['design-hxg', 'HXG', [
       ['MADNESS', [
         [
-          ['hxg/madness-rage-room-listening-event', 'hxg/madness-rage-room-listening-event-4x5', 'hxg/madness-rage-room-listening-event-9x16'],
+          ['hxg/madness/1-1', 'hxg/madness/1-2', 'hxg/madness/1-3'],
         ],
         [
-          ['hxg/giveaways-madness-complexcon-tickets-1x1', 'hxg/giveaways-madness-complexcon-tickets-4x5', 'hxg/giveaways-madness-complexcon-tickets-9x16'],
+          ['hxg/madness/2-1', 'hxg/madness/2-2', 'hxg/madness/2-3'],
         ],
       ]],
       ['Homixide Lifestyle 2', [
         [
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-all-1-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-all-2-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-all-3-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-all-1-9x16', 'hxg/merch-homixide-lifestyle-2-album-available-now-all-2-9x16', 'hxg/merch-homixide-lifestyle-2-album-available-now-all-3-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-zippo', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-zippo-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-hoodie-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-hoodie-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-sweatpants-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-55-flames-sweatpants-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-ashtray-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-ashtray-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-big-5-t-shirt-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-big-5-t-shirt-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-chains-cutoff-t-shirt-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-chains-cutoff-t-shirt-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-faces-t-shirt-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-faces-t-shirt-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-girl-bandana-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-girl-bandana-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-bandana-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-bandana-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-cutoff-t-shirts-black-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-cutoff-t-shirts-black-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-cutoff-t-shirts-white-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-cutoff-t-shirts-white-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-windbreaker-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-windbreaker-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-zippo-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hl2-zippo-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hardy-hoodie-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hardy-hoodie-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hot-wheels-t-shirt-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hot-wheels-t-shirt-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-hot-wheels-zippo-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-hot-wheels-zippo-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-lifestyle-2-hoodies-black-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-lifestyle-2-hoodies-black-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-lifestyle-2-hoodies-white-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-lifestyle-2-hoodies-white-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-metal-t-shirts-black-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-metal-t-shirts-black-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-metal-t-shirts-white-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-metal-t-shirts-white-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-mug-shot-bandana-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-mug-shot-bandana-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-mug-shot-t-shirt-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-mug-shot-t-shirt-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-rolling-trays-black-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-rolling-trays-black-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-rolling-trays-white-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-rolling-trays-white-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-spotify-fans-first-t-shirt-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-spotify-fans-first-t-shirt-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-thermal-shirt-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-thermal-shirt-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-trucker-hats-black-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-trucker-hats-black-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-available-now-individual-trucker-hats-white-1x1', 'hxg/merch-homixide-lifestyle-2-album-available-now-individual-trucker-hats-white-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-album-pre-order-now-1x1', 'hxg/merch-homixide-lifestyle-2-album-pre-order-now-9x16'],
+          ['hxg/homixide-lifestyle-2/merch-1-1', 'hxg/homixide-lifestyle-2/merch-1-2'],
+          ['hxg/homixide-lifestyle-2/merch-1-3', 'hxg/homixide-lifestyle-2/merch-1-4'],
+          ['hxg/homixide-lifestyle-2/merch-1-5', 'hxg/homixide-lifestyle-2/merch-1-6'],
         ],
         [
-          ['hxg/giveaways-homixide-lifestyle-2-signed-cd', 'hxg/giveaways-homixide-lifestyle-2-signed-cd-3x4', 'hxg/giveaways-homixide-lifestyle-2-signed-cd-9x16'],
+          ['hxg/homixide-lifestyle-2/merch-2-1', 'hxg/homixide-lifestyle-2/merch-2-2'],
+          ['hxg/homixide-lifestyle-2/merch-2-3', 'hxg/homixide-lifestyle-2/merch-2-4'],
+          ['hxg/homixide-lifestyle-2/merch-2-5', 'hxg/homixide-lifestyle-2/merch-2-6'],
         ],
         [
-          ['hxg/merch-homixide-lifestyle-2-scratch-to-reveal-accessories', 'hxg/merch-homixide-lifestyle-2-scratch-to-reveal-accessories-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-scratch-to-reveal-cutoff-t-shirts-1x1', 'hxg/merch-homixide-lifestyle-2-scratch-to-reveal-cutoff-t-shirts-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-scratch-to-reveal-hoodies-sweatpants-1x1', 'hxg/merch-homixide-lifestyle-2-scratch-to-reveal-hoodies-sweatpants-9x16'],
+          ['hxg/homixide-lifestyle-2/merch-3-1', 'hxg/homixide-lifestyle-2/merch-3-2'],
         ],
         [
-          ['hxg/giveaways-homixide-lifestyle-2-los-angeles-show-tickets'],
+          ['hxg/homixide-lifestyle-2/merch-4'],
         ],
         [
-          ['hxg/giveaways-homixide-lifestyle-2-scavenger-hunt-png'],
+          ['hxg/homixide-lifestyle-2/giveaways-1'],
         ],
         [
-          ['hxg/merch-homixide-lifestyle-2-complex-shop'],
+          ['hxg/homixide-lifestyle-2/giveaways-2-1', 'hxg/homixide-lifestyle-2/giveaways-2-2', 'hxg/homixide-lifestyle-2/giveaways-2-3'],
         ],
         [
-          ['hxg/merch-homixide-lifestyle-2-fan-packs-all-1x1', 'hxg/merch-homixide-lifestyle-2-fan-packs-all-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-fan-packs-1-1x1', 'hxg/merch-homixide-lifestyle-2-fan-packs-1-9x16'],
-          ['hxg/merch-homixide-lifestyle-2-fan-packs-2-1x1', 'hxg/merch-homixide-lifestyle-2-fan-packs-2-9x16'],
+          ['hxg/homixide-lifestyle-2/giveaways-3'],
         ],
         [
-          ['hxg/merch-homixide-lifestyle-2-twitch-overlay'],
-        ],
-        [
-          ['hxg/roblox-concert'],
-        ],
-        [
-          ['hxg/twitch-promo-1', 'hxg/twitch-promo-2'],
+          ['hxg/homixide-lifestyle-2/3'],
         ],
       ]],
       ['i5u5we5', [
         [
-          ['hxg/merch-i5u5we5-album', 'hxg/merch-i5u5we5-album-1-9x16'],
-          ['hxg/merch-i5u5we5-album-2'],
+          ['hxg/i5u5we5/merch-1-1', 'hxg/i5u5we5/merch-1-2'],
         ],
         [
-          ['hxg/giveaways-i5u5we5-tour-tickets-promo', 'hxg/giveaways-i5u5we5-tour-tickets-instructions', 'hxg/giveaways-i5u5we5-tour-tickets-promo-9x16'],
+          ['hxg/i5u5we5/merch-2'],
+        ],
+        [
+          ['hxg/i5u5we5/giveaway-1', 'hxg/i5u5we5/giveaway-2'],
         ],
       ]],
       ['5TH AMNDMNT', [
         [
-          ['hxg/merch-5th-amndmnt-album-1x1', 'hxg/merch-5th-amndmnt-album-9x16'],
+          ['hxg/5th-amndmnt/1', 'hxg/5th-amndmnt/2'],
         ],
       ]],
       ['Homixide Lifestyle', [
         [
-          ['hxg/merch-homixide-lifestyle-anniversary-vinyls', 'hxg/merch-homixide-lifestyle-anniversary-vinyls-9x16'],
+          ['hxg/homixide-lifestyle/1-1', 'hxg/homixide-lifestyle/1-2'],
         ],
         [
-          ['hxg/merch-homixide-lifestyle-bundles-all-1x1', 'hxg/merch-homixide-lifestyle-bundles-all-4x5', 'hxg/merch-homixide-lifestyle-bundles-all-9x16'],
-          ['hxg/merch-homixide-lifestyle-bundles-flames-1x1', 'hxg/merch-homixide-lifestyle-bundles-flames-4x5', 'hxg/merch-homixide-lifestyle-bundles-flames-9x16'],
-          ['hxg/merch-homixide-lifestyle-bundles-hardy-1x1', 'hxg/merch-homixide-lifestyle-bundles-hardy-4x5', 'hxg/merch-homixide-lifestyle-bundles-hardy-9x16'],
-        ],
-      ]],
-      ['Other', [
-        [
-          ['hxg/discord'],
+          ['hxg/homixide-lifestyle/2-1', 'hxg/homixide-lifestyle/2-2', 'hxg/homixide-lifestyle/2-3'],
+          ['hxg/homixide-lifestyle/2-4', 'hxg/homixide-lifestyle/2-5', 'hxg/homixide-lifestyle/2-6'],
+          ['hxg/homixide-lifestyle/2-7', 'hxg/homixide-lifestyle/2-8', 'hxg/homixide-lifestyle/2-9'],
         ],
       ]],
       ['Antagonist 2.0 Tour', [
         [
-          ['opium/merch-antagonist-2-0-tour-hxg', 'opium/merch-antagonist-2-0-tour-hxg-all-2-1x1', 'opium/merch-antagonist-2-0-tour-hxg-all-1-9x16', 'opium/merch-antagonist-2-0-tour-hxg-all-2-9x16'],
-          ['opium/merch-antagonist-2-0-tour-hxg-individual-1-5s-crosses-t-shirt', 'opium/merch-antagonist-2-0-tour-hxg-individual-2-5s-crosses-t-shirt'],
-          ['opium/merch-antagonist-2-0-tour-hxg-individual-1-beno-meechie-hoodie', 'opium/merch-antagonist-2-0-tour-hxg-individual-2-beno-meechie-hoodie'],
-          ['opium/merch-antagonist-2-0-tour-hxg-individual-1-green-flames-long-sleeve-t-shirt', 'opium/merch-antagonist-2-0-tour-hxg-individual-2-green-flames-long-sleeve-t-shirt'],
-          ['opium/merch-antagonist-2-0-tour-hxg-individual-1-skull-bones-long-sleeve-t-shirt', 'opium/merch-antagonist-2-0-tour-hxg-individual-2-skull-bones-long-sleeve-t-shirt'],
+          ['hxg/antagonist-2-0-tour/1-1', 'hxg/antagonist-2-0-tour/1-2'],
+          ['hxg/antagonist-2-0-tour/1-3'],
+          ['hxg/antagonist-2-0-tour/1-4'],
+          ['hxg/antagonist-2-0-tour/1-5'],
+          ['hxg/antagonist-2-0-tour/1-6'],
+        ],
+        [
+          ['hxg/antagonist-2-0-tour/2-1', 'hxg/antagonist-2-0-tour/2-2'],
+          ['hxg/antagonist-2-0-tour/2-3'],
+          ['hxg/antagonist-2-0-tour/2-4'],
+          ['hxg/antagonist-2-0-tour/2-5'],
+          ['hxg/antagonist-2-0-tour/2-6'],
+        ],
+      ]],
+      ['Other', [
+        [
+          ['hxg/other/1-1', 'hxg/other/1-2'],
+        ],
+        [
+          ['hxg/other/2'],
         ],
       ]],
     ]],
     ['design-ken-carson', 'Ken Carson', [
       ['xperiment', [
         [
-          ['ken-carson/merch-xperiment-funko-pop-3-pack', 'ken-carson/merch-xperiment-funko-pop-3-pack-4x5', 'ken-carson/merch-xperiment-funko-pop-3-pack-9x16'],
+          ['ken-carson/xperiment/merch-1-1', 'ken-carson/xperiment/merch-1-2', 'ken-carson/xperiment/merch-1-3'],
+          ['ken-carson/xperiment/merch-1-4', 'ken-carson/xperiment/merch-1-5', 'ken-carson/xperiment/merch-1-6'],
+          ['ken-carson/xperiment/merch-1-7', 'ken-carson/xperiment/merch-1-8', 'ken-carson/xperiment/merch-1-9'],
+          ['ken-carson/xperiment/merch-1-10', 'ken-carson/xperiment/merch-1-11', 'ken-carson/xperiment/merch-1-12'],
+          ['ken-carson/xperiment/merch-1-13', 'ken-carson/xperiment/merch-1-14', 'ken-carson/xperiment/merch-1-15'],
+          ['ken-carson/xperiment/merch-1-16', 'ken-carson/xperiment/merch-1-17', 'ken-carson/xperiment/merch-1-18'],
         ],
         [
-          ['ken-carson/roblox-xperiment-merch', 'ken-carson/roblox-xperiment-merch-all-4x5', 'ken-carson/roblox-xperiment-merch-all-9x16'],
-          ['ken-carson/roblox-xperiment-merch-hat-chains-1x1', 'ken-carson/roblox-xperiment-merch-hat-chains-4x5', 'ken-carson/roblox-xperiment-merch-hat-chains-9x16'],
+          ['ken-carson/xperiment/merch-2-1', 'ken-carson/xperiment/merch-2-2', 'ken-carson/xperiment/merch-2-3'],
+          ['ken-carson/xperiment/merch-2-4', 'ken-carson/xperiment/merch-2-5', 'ken-carson/xperiment/merch-2-6'],
+          ['ken-carson/xperiment/merch-2-7', 'ken-carson/xperiment/merch-2-8', 'ken-carson/xperiment/merch-2-9'],
+          ['ken-carson/xperiment/merch-2-10', 'ken-carson/xperiment/merch-2-11', 'ken-carson/xperiment/merch-2-12'],
+          ['ken-carson/xperiment/merch-2-13', 'ken-carson/xperiment/merch-2-14', 'ken-carson/xperiment/merch-2-15'],
+          ['ken-carson/xperiment/merch-2-16', 'ken-carson/xperiment/merch-2-17', 'ken-carson/xperiment/merch-2-18'],
+          ['ken-carson/xperiment/merch-2-19', 'ken-carson/xperiment/merch-2-20', 'ken-carson/xperiment/merch-2-21'],
+          ['ken-carson/xperiment/merch-2-22', 'ken-carson/xperiment/merch-2-23', 'ken-carson/xperiment/merch-2-24'],
         ],
         [
-          ['ken-carson/merch-xperiment-album', 'ken-carson/merch-xperiment-album-all-2-1x1', 'ken-carson/merch-xperiment-album-all-1-4x5', 'ken-carson/merch-xperiment-album-all-2-4x5', 'ken-carson/merch-xperiment-album-all-1-9x16', 'ken-carson/merch-xperiment-album-all-2-9x16'],
-          ['ken-carson/merch-xperiment-album-cds-1x1', 'ken-carson/merch-xperiment-album-cds-4x5', 'ken-carson/merch-xperiment-album-cds-9x16'],
-          ['ken-carson/merch-xperiment-album-clothes-1x1', 'ken-carson/merch-xperiment-album-clothes-4x5', 'ken-carson/merch-xperiment-album-clothes-9x16'],
-          ['ken-carson/merch-xperiment-album-digital-albums-1x1', 'ken-carson/merch-xperiment-album-digital-albums-4x5', 'ken-carson/merch-xperiment-album-digital-albums-9x16'],
-          ['ken-carson/merch-xperiment-album-vinyls-cds-1x1', 'ken-carson/merch-xperiment-album-vinyls-cds-4x5', 'ken-carson/merch-xperiment-album-vinyls-cds-9x16'],
-          ['ken-carson/merch-xperiment-album-vinyls-1x1', 'ken-carson/merch-xperiment-album-vinyls-4x5', 'ken-carson/merch-xperiment-album-vinyls-9x16'],
+          ['ken-carson/xperiment/merch-3-1', 'ken-carson/xperiment/merch-3-2', 'ken-carson/xperiment/merch-3-3'],
         ],
         [
-          ['ken-carson/merch-xperiment-wwe', 'ken-carson/merch-xperiment-wwe-4x5', 'ken-carson/merch-xperiment-wwe-9x16'],
+          ['ken-carson/xperiment/merch-4-1', 'ken-carson/xperiment/merch-4-2'],
         ],
         [
-          ['ken-carson/merch-xperiment-cartunez', 'ken-carson/merch-xperiment-cartunez-4x5'],
+          ['ken-carson/xperiment/merch-5'],
         ],
         [
-          ['ken-carson/giveaways-xperiment-5-days-of-xmas-promo'],
-          ['ken-carson/giveaways-xperiment-5-days-of-xmas-day-1'],
-          ['ken-carson/giveaways-xperiment-5-days-of-xmas-day-2'],
-          ['ken-carson/giveaways-xperiment-5-days-of-xmas-day-3'],
-          ['ken-carson/giveaways-xperiment-5-days-of-xmas-day-4'],
-          ['ken-carson/giveaways-xperiment-5-days-of-xmas-day-5'],
+          ['ken-carson/xperiment/merch-6'],
         ],
         [
-          ['ken-carson/merch-xperiment-tour-all-1x1', 'ken-carson/merch-xperiment-tour-all-4x5', 'ken-carson/merch-xperiment-tour-all-9x16'],
-          ['ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt', 'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt-4x5', 'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-long-sleeve-t-shirt-9x16'],
-          ['ken-carson/merch-xperiment-tour-individual-ed-hardy-devil-t-shirt-1x1', 'ken-carson/merch-xperiment-tour-individual-ed-hardy-devil-t-shirt-4x5', 'ken-carson/merch-xperiment-tour-individual-ed-hardy-devil-t-shirt-9x16'],
-          ['ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-t-shirt-1x1', 'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-t-shirt-4x5', 'ken-carson/merch-xperiment-tour-individual-ed-hardy-reaper-t-shirt-9x16'],
-          ['ken-carson/merch-xperiment-tour-individual-father-of-lsd-t-shirt-black-1x1', 'ken-carson/merch-xperiment-tour-individual-father-of-lsd-t-shirt-black-4x5', 'ken-carson/merch-xperiment-tour-individual-father-of-lsd-t-shirt-black-9x16'],
-          ['ken-carson/merch-xperiment-tour-individual-father-of-lsd-t-shirt-white-1x1', 'ken-carson/merch-xperiment-tour-individual-father-of-lsd-t-shirt-white-4x5', 'ken-carson/merch-xperiment-tour-individual-father-of-lsd-t-shirt-white-9x16'],
-          ['ken-carson/merch-xperiment-tour-individual-xperiment-floral-t-shirt-black-1x1', 'ken-carson/merch-xperiment-tour-individual-xperiment-floral-t-shirt-black-4x5', 'ken-carson/merch-xperiment-tour-individual-xperiment-floral-t-shirt-black-9x16'],
-          ['ken-carson/merch-xperiment-tour-individual-xperiment-floral-t-shirt-white-1x1', 'ken-carson/merch-xperiment-tour-individual-xperiment-floral-t-shirt-white-4x5', 'ken-carson/merch-xperiment-tour-individual-xperiment-floral-t-shirt-white-9x16'],
+          ['ken-carson/xperiment/merch-7-1', 'ken-carson/xperiment/merch-7-2', 'ken-carson/xperiment/merch-7-3'],
         ],
         [
-          ['ken-carson/giveaways-xperiment-complexcon-tickets-1x1', 'ken-carson/giveaways-xperiment-complexcon-tickets-4x5', 'ken-carson/giveaways-xperiment-complexcon-tickets-9x16'],
+          ['ken-carson/xperiment/giveaways-1-1', 'ken-carson/xperiment/giveaways-1-2', 'ken-carson/xperiment/giveaways-1-3'],
         ],
         [
-          ['ken-carson/giveaways-xperiment-vinyl-bundle-1x1', 'ken-carson/giveaways-xperiment-vinyl-bundle-4x5', 'ken-carson/giveaways-xperiment-vinyl-bundle-9x16'],
+          ['ken-carson/xperiment/giveaways-2-1', 'ken-carson/xperiment/giveaways-2-2', 'ken-carson/xperiment/giveaways-2-3'],
         ],
         [
-          ['ken-carson/merch-xperiment-black-friday-cyber-monday'],
+          ['ken-carson/xperiment/giveaways-3-1'],
+          ['ken-carson/xperiment/giveaways-3-2'],
+          ['ken-carson/xperiment/giveaways-3-3'],
+          ['ken-carson/xperiment/giveaways-3-4'],
+          ['ken-carson/xperiment/giveaways-3-5'],
+          ['ken-carson/xperiment/giveaways-3-6'],
         ],
         [
-          ['ken-carson/merch-xperiment-gio-forbice'],
-        ],
-        [
-          ['ken-carson/merch-xperiment-pre-order-all-ex-us-1x1', 'ken-carson/merch-xperiment-pre-order-all-us-1x1', 'ken-carson/merch-xperiment-pre-order-all-ex-us-4x5', 'ken-carson/merch-xperiment-pre-order-all-us-4x5', 'ken-carson/merch-xperiment-pre-order-all-ex-us-9x16', 'ken-carson/merch-xperiment-pre-order-all-us-9x16'],
-          ['ken-carson/merch-xperiment-pre-order-cds-1x1', 'ken-carson/merch-xperiment-pre-order-cds-4x5', 'ken-carson/merch-xperiment-pre-order-cds-9x16'],
-          ['ken-carson/merch-xperiment-pre-order-clothes-1x1', 'ken-carson/merch-xperiment-pre-order-clothes-4x5', 'ken-carson/merch-xperiment-pre-order-clothes-9x16'],
-          ['ken-carson/merch-xperiment-pre-order-vinyls-cds-ex-us-1x1', 'ken-carson/merch-xperiment-pre-order-vinyls-cds-us-1x1', 'ken-carson/merch-xperiment-pre-order-vinyls-cds-ex-us-4x5', 'ken-carson/merch-xperiment-pre-order-vinyls-cds-us-4x5', 'ken-carson/merch-xperiment-pre-order-vinyls-cds-ex-us-9x16', 'ken-carson/merch-xperiment-pre-order-vinyls-cds-us-9x16'],
-          ['ken-carson/merch-xperiment-pre-order-vinyls-1x1', 'ken-carson/merch-xperiment-pre-order-vinyls-4x5', 'ken-carson/merch-xperiment-pre-order-vinyls-9x16'],
+          ['ken-carson/xperiment/roblox-1-1', 'ken-carson/xperiment/roblox-1-2', 'ken-carson/xperiment/roblox-1-3'],
+          ['ken-carson/xperiment/roblox-1-4', 'ken-carson/xperiment/roblox-1-5', 'ken-carson/xperiment/roblox-1-6'],
         ],
       ]],
       ['More Chaos', [
         [
-          ['ken-carson/merch-more-chaos-pre-order', 'ken-carson/merch-more-chaos-pre-order-all-9x16'],
-          ['ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel-1-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel-1-9x16', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-38-barrel-2-9x16'],
-          ['ken-carson/merch-more-chaos-pre-order-individual-box-sets-friends-1-pre-order-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-friends-2-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-friends-1-sold-out-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-friends-1-pre-order-9x16', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-friends-2-9x16', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-friends-1-sold-out-9x16'],
-          ['ken-carson/merch-more-chaos-pre-order-individual-box-sets-script-1-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-script-2-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-script-1-9x16', 'ken-carson/merch-more-chaos-pre-order-individual-box-sets-script-2-9x16'],
-          ['ken-carson/merch-more-chaos-pre-order-individual-vinyl-1-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-vinyl-2-1x1', 'ken-carson/merch-more-chaos-pre-order-individual-vinyl-1-9x16', 'ken-carson/merch-more-chaos-pre-order-individual-vinyl-2-9x16'],
+          ['ken-carson/more-chaos/merch-1-1', 'ken-carson/more-chaos/merch-1-2'],
+          ['ken-carson/more-chaos/merch-1-3', 'ken-carson/more-chaos/merch-1-4'],
+          ['ken-carson/more-chaos/merch-1-5', 'ken-carson/more-chaos/merch-1-6'],
+          ['ken-carson/more-chaos/merch-1-7', 'ken-carson/more-chaos/merch-1-8'],
         ],
         [
-          ['ken-carson/giveaways-more-chaos-wtf-scavenger-hunt'],
-          ['ken-carson/giveaways-more-chaos-wtf-scavenger-hunt-france'],
-          ['ken-carson/giveaways-more-chaos-wtf-scavenger-hunt-germany'],
-          ['ken-carson/giveaways-more-chaos-wtf-scavenger-hunt-netherlands-poland-united-kingdom'],
+          ['ken-carson/more-chaos/merch-2-1', 'ken-carson/more-chaos/merch-2-2'],
+          ['ken-carson/more-chaos/merch-2-3', 'ken-carson/more-chaos/merch-2-4'],
+          ['ken-carson/more-chaos/merch-2-5', 'ken-carson/more-chaos/merch-2-6'],
         ],
         [
-          ['ken-carson/giveaways-more-chaos-5-days-of-xmas-promo'],
-          ['ken-carson/giveaways-more-chaos-5-days-of-xmas-day-1'],
-          ['ken-carson/giveaways-more-chaos-5-days-of-xmas-day-2'],
-          ['ken-carson/giveaways-more-chaos-5-days-of-xmas-day-3'],
-          ['ken-carson/giveaways-more-chaos-5-days-of-xmas-day-4'],
-          ['ken-carson/giveaways-more-chaos-5-days-of-xmas-day-5'],
+          ['ken-carson/more-chaos/merch-3-1', 'ken-carson/more-chaos/merch-3-2'],
+          ['ken-carson/more-chaos/merch-3-3', 'ken-carson/more-chaos/merch-3-4'],
+          ['ken-carson/more-chaos/merch-3-5', 'ken-carson/more-chaos/merch-3-6'],
+          ['ken-carson/more-chaos/merch-3-7', 'ken-carson/more-chaos/merch-3-8'],
+          ['ken-carson/more-chaos/merch-3-9', 'ken-carson/more-chaos/merch-3-10'],
+          ['ken-carson/more-chaos/merch-3-11', 'ken-carson/more-chaos/merch-3-12'],
+          ['ken-carson/more-chaos/merch-3-13', 'ken-carson/more-chaos/merch-3-14'],
+          ['ken-carson/more-chaos/merch-3-15', 'ken-carson/more-chaos/merch-3-16'],
+          ['ken-carson/more-chaos/merch-3-17', 'ken-carson/more-chaos/merch-3-18'],
+          ['ken-carson/more-chaos/merch-3-19', 'ken-carson/more-chaos/merch-3-20'],
         ],
         [
-          ['ken-carson/merch-more-chaos-complexcon-complex', 'ken-carson/merch-more-chaos-complexcon-ken-carson-1x1', 'ken-carson/merch-more-chaos-complexcon-complex-3x4', 'ken-carson/merch-more-chaos-complexcon-ken-carson-3x4', 'ken-carson/merch-more-chaos-complexcon-complex-9x16', 'ken-carson/merch-more-chaos-complexcon-ken-carson-9x16'],
+          ['ken-carson/more-chaos/merch-4-1', 'ken-carson/more-chaos/merch-4-2', 'ken-carson/more-chaos/merch-4-3'],
         ],
         [
-          ['ken-carson/fan-guide'],
+          ['ken-carson/more-chaos/giveaways-1-1', 'ken-carson/more-chaos/giveaways-1-2', 'ken-carson/more-chaos/giveaways-1-3'],
         ],
         [
-          ['ken-carson/giveaways-more-chaos-scavenger-hunt'],
+          ['ken-carson/more-chaos/giveaways-2'],
         ],
         [
-          ['ken-carson/giveaways-more-chaos-signed-vinyl-1x1', 'ken-carson/giveaways-more-chaos-signed-vinyl-3x4', 'ken-carson/giveaways-more-chaos-signed-vinyl-9x16'],
+          ['ken-carson/more-chaos/giveaways-3-1'],
+          ['ken-carson/more-chaos/giveaways-3-2'],
+          ['ken-carson/more-chaos/giveaways-3-3'],
+          ['ken-carson/more-chaos/giveaways-3-4'],
+          ['ken-carson/more-chaos/giveaways-3-5'],
+          ['ken-carson/more-chaos/giveaways-3-6'],
         ],
         [
-          ['ken-carson/giveaways-more-chaos-wtf-giveaway-contest-all'],
-          ['ken-carson/giveaways-more-chaos-wtf-giveaway-contest-australia-france-germany-netherlands'],
-          ['ken-carson/giveaways-more-chaos-wtf-giveaway-contest-poland'],
-          ['ken-carson/giveaways-more-chaos-wtf-giveaway-contest-united-kingdom'],
+          ['ken-carson/more-chaos/giveaways-4-1'],
+          ['ken-carson/more-chaos/giveaways-4-2'],
+          ['ken-carson/more-chaos/giveaways-4-3'],
+          ['ken-carson/more-chaos/giveaways-4-4'],
         ],
         [
-          ['ken-carson/merch-more-chaos-1-year-anniversary-1x1', 'ken-carson/merch-more-chaos-1-year-anniversary-9x16'],
+          ['ken-carson/more-chaos/giveaways-5-1'],
+          ['ken-carson/more-chaos/giveaways-5-2'],
+          ['ken-carson/more-chaos/giveaways-5-3'],
+          ['ken-carson/more-chaos/giveaways-5-4'],
         ],
         [
-          ['ken-carson/merch-more-chaos-album-all-1-1x1', 'ken-carson/merch-more-chaos-album-all-2-1x1', 'ken-carson/merch-more-chaos-album-all-1-9x16', 'ken-carson/merch-more-chaos-album-all-2-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-anthems-t-shirt-1x1', 'ken-carson/merch-more-chaos-album-individual-anthems-t-shirt-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-ballads-t-shirt-1x1', 'ken-carson/merch-more-chaos-album-individual-ballads-t-shirt-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-cd-1x1', 'ken-carson/merch-more-chaos-album-individual-cd-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-evolution-t-shirt-1x1', 'ken-carson/merch-more-chaos-album-individual-evolution-t-shirt-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-more-chaos-beanie-1x1', 'ken-carson/merch-more-chaos-album-individual-more-chaos-beanie-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-more-chaos-t-shirt-1x1', 'ken-carson/merch-more-chaos-album-individual-more-chaos-t-shirt-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-pentagram-long-sleeve-t-shirt-1x1', 'ken-carson/merch-more-chaos-album-individual-pentagram-long-sleeve-t-shirt-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-upside-down-chaos-t-shirt-1x1', 'ken-carson/merch-more-chaos-album-individual-upside-down-chaos-t-shirt-9x16'],
-          ['ken-carson/merch-more-chaos-album-individual-vinyl-1x1', 'ken-carson/merch-more-chaos-album-individual-vinyl-9x16'],
+          ['ken-carson/more-chaos/3-1', 'ken-carson/more-chaos/3-2', 'ken-carson/more-chaos/3-3'],
         ],
         [
-          ['ken-carson/vinyl-pop-up-8-5x11', 'ken-carson/vinyl-pop-up-20x30', 'ken-carson/vinyl-pop-up-9x16'],
+          ['ken-carson/more-chaos/4'],
         ],
       ]],
       ['A Great Chaos', [
         [
-          ['ken-carson/merch-a-great-chaos-ed-hardy-black-friday', 'ken-carson/merch-a-great-chaos-ed-hardy-cyber-monday-1x1', 'ken-carson/merch-a-great-chaos-ed-hardy-black-friday-9x16', 'ken-carson/merch-a-great-chaos-ed-hardy-cyber-monday-9x16', 'ken-carson/merch-a-great-chaos-ed-hardy-black-friday-gif-gif', 'ken-carson/merch-a-great-chaos-ed-hardy-cyber-monday-gif-gif'],
+          ['ken-carson/a-great-chaos/merch-1-1', 'ken-carson/a-great-chaos/merch-1-2'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-album', 'ken-carson/merch-a-great-chaos-album-9x16'],
+          ['ken-carson/a-great-chaos/merch-2-1', 'ken-carson/a-great-chaos/merch-2-2'],
         ],
         [
-          ['ken-carson/playlists-rapcaviar', 'ken-carson/playlists-rapcaviar-9x16'],
-          ['ken-carson/playlists-rap-life-1x1', 'ken-carson/playlists-rap-life-9x16'],
+          ['ken-carson/a-great-chaos/merch-3-1', 'ken-carson/a-great-chaos/merch-3-2'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-tour-leg-1', 'ken-carson/merch-a-great-chaos-tour-leg-1-9x16'],
-          ['ken-carson/merch-a-great-chaos-tour-leg-3-1x1', 'ken-carson/merch-a-great-chaos-tour-leg-3-9x16'],
+          ['ken-carson/a-great-chaos/merch-4-1', 'ken-carson/a-great-chaos/merch-4-2'],
         ],
         [
-          ['ken-carson/giveaways-a-great-chaos-5-days-of-xmas-promo'],
-          ['ken-carson/giveaways-a-great-chaos-5-days-of-xmas-day-1'],
-          ['ken-carson/giveaways-a-great-chaos-5-days-of-xmas-day-2'],
-          ['ken-carson/giveaways-a-great-chaos-5-days-of-xmas-day-3'],
-          ['ken-carson/giveaways-a-great-chaos-5-days-of-xmas-day-4'],
-          ['ken-carson/giveaways-a-great-chaos-5-days-of-xmas-day-5'],
+          ['ken-carson/a-great-chaos/merch-5-1', 'ken-carson/a-great-chaos/merch-5-2'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-a-great-chaos-t-shirt-1x1-1', 'ken-carson/merch-a-great-chaos-a-great-chaos-t-shirt-1x1-2', 'ken-carson/merch-a-great-chaos-a-great-chaos-t-shirt-9x16'],
+          ['ken-carson/a-great-chaos/merch-6-1', 'ken-carson/a-great-chaos/merch-6-2'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-anniversary-cd-1x1', 'ken-carson/merch-a-great-chaos-anniversary-vinyl-cd-cd', 'ken-carson/merch-a-great-chaos-anniversary-cd-9x16'],
-          ['ken-carson/merch-a-great-chaos-anniversary-vinyl-cd-1x1', 'ken-carson/merch-a-great-chaos-anniversary-vinyl-cd-9x16'],
-          ['ken-carson/merch-a-great-chaos-anniversary-vinyl-cd-vinyl', 'ken-carson/merch-a-great-chaos-anniversary-vinyl-1x1', 'ken-carson/merch-a-great-chaos-anniversary-vinyl-9x16'],
+          ['ken-carson/a-great-chaos/merch-7-1', 'ken-carson/a-great-chaos/merch-7-2'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-im-ok-t-shirt-1x1', 'ken-carson/merch-a-great-chaos-im-ok-t-shirt-9x16'],
+          ['ken-carson/a-great-chaos/merch-8-1', 'ken-carson/a-great-chaos/merch-8-2'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-signed-cd-1x1', 'ken-carson/merch-a-great-chaos-signed-cd-9x16'],
+          ['ken-carson/a-great-chaos/merch-9-1', 'ken-carson/a-great-chaos/merch-9-2'],
+          ['ken-carson/a-great-chaos/merch-9-3', 'ken-carson/a-great-chaos/merch-9-4'],
+          ['ken-carson/a-great-chaos/merch-9-5', 'ken-carson/a-great-chaos/merch-9-6'],
         ],
         [
-          ['ken-carson/merch-a-great-chaos-i-need-u-t-shirt-1x1-1', 'ken-carson/merch-a-great-chaos-i-need-u-t-shirt-1x1-2', 'ken-carson/merch-a-great-chaos-i-need-u-t-shirt-9x16'],
+          ['ken-carson/a-great-chaos/giveaway-1'],
+          ['ken-carson/a-great-chaos/giveaway-2'],
+          ['ken-carson/a-great-chaos/giveaway-3'],
+          ['ken-carson/a-great-chaos/giveaway-4'],
+          ['ken-carson/a-great-chaos/giveaway-5'],
+          ['ken-carson/a-great-chaos/giveaway-6'],
         ],
         [
-          ['ken-carson/tiktok-shop-banner-graffiti'],
-          ['ken-carson/tiktok-shop-banner-great-chaos'],
-          ['ken-carson/tiktok-shop-banner-logo'],
-          ['ken-carson/tiktok-shop-icon-a-great-chaos'],
+          ['ken-carson/a-great-chaos/3-1', 'ken-carson/a-great-chaos/3-2'],
+          ['ken-carson/a-great-chaos/3-3', 'ken-carson/a-great-chaos/3-4'],
         ],
       ]],
       ['X', [
         [
-          ['ken-carson/merch-x-album', 'ken-carson/merch-x-album-9x16'],
+          ['ken-carson/x/merch-1-1', 'ken-carson/x/merch-1-2'],
         ],
         [
-          ['ken-carson/giveaways-x-5-days-of-xmas-promo'],
-          ['ken-carson/giveaways-x-5-days-of-xmas-day-1'],
-          ['ken-carson/giveaways-x-5-days-of-xmas-day-2'],
-          ['ken-carson/giveaways-x-5-days-of-xmas-day-3'],
-          ['ken-carson/giveaways-x-5-days-of-xmas-day-4'],
-          ['ken-carson/giveaways-x-5-days-of-xmas-day-5'],
+          ['ken-carson/x/merch-2-1', 'ken-carson/x/merch-2-2'],
         ],
         [
-          ['ken-carson/giveaways-x-discount-promo-1x1', 'ken-carson/giveaways-x-discount-code-1x1', 'ken-carson/giveaways-x-discount-promo-9x16', 'ken-carson/giveaways-x-discount-code-9x16'],
+          ['ken-carson/x/merch-3-1', 'ken-carson/x/merch-3-2'],
         ],
         [
-          ['ken-carson/giveaways-x-free-shipping-promo-1x1', 'ken-carson/giveaways-x-free-shipping-code-1x1', 'ken-carson/giveaways-x-free-shipping-promo-9x16', 'ken-carson/giveaways-x-free-shipping-code-9x16'],
+          ['ken-carson/x/merch-4-1', 'ken-carson/x/merch-4-2'],
         ],
         [
-          ['ken-carson/giveaways-x-scavenger-hunt-berlin-1x1', 'ken-carson/giveaways-x-scavenger-hunt-berlin-9x16'],
-          ['ken-carson/giveaways-x-scavenger-hunt-london-1x1', 'ken-carson/giveaways-x-scavenger-hunt-london-9x16'],
-          ['ken-carson/giveaways-x-scavenger-hunt-paris-1x1', 'ken-carson/giveaways-x-scavenger-hunt-paris-9x16'],
+          ['ken-carson/x/giveaways-1-1', 'ken-carson/x/giveaways-1-2'],
         ],
         [
-          ['ken-carson/merch-x-anniversary-vinyl-available-now-1x1', 'ken-carson/merch-x-anniversary-vinyl-order-now-1x1', 'ken-carson/merch-x-anniversary-vinyl-available-now-9x16', 'ken-carson/merch-x-anniversary-vinyl-order-now-9x16'],
+          ['ken-carson/x/giveaways-2-1', 'ken-carson/x/giveaways-2-2'],
         ],
         [
-          ['ken-carson/merch-x-box-set-1x1', 'ken-carson/merch-x-box-set-9x16'],
+          ['ken-carson/x/giveaways-3-1'],
+          ['ken-carson/x/giveaways-3-2'],
+          ['ken-carson/x/giveaways-3-3'],
+          ['ken-carson/x/giveaways-3-4'],
+          ['ken-carson/x/giveaways-3-5'],
+          ['ken-carson/x/giveaways-3-6'],
         ],
         [
-          ['ken-carson/merch-x-vinyl-1x1', 'ken-carson/merch-x-vinyl-9x16'],
+          ['ken-carson/x/giveaways-4-1', 'ken-carson/x/giveaways-4-2'],
+          ['ken-carson/x/giveaways-4-3', 'ken-carson/x/giveaways-4-4'],
+          ['ken-carson/x/giveaways-4-5', 'ken-carson/x/giveaways-4-6'],
         ],
         [
-          ['ken-carson/merch-x-xsidedown-t-shirt-1x1', 'ken-carson/merch-x-xsidedown-t-shirt-9x16'],
-        ],
-        [
-          ['ken-carson/tiktok-shop-icon-x'],
-        ],
-        [
-          ['ken-carson/xtended-listening-party-1x1', 'ken-carson/xtended-listening-party-9x16'],
+          ['ken-carson/x/3-1', 'ken-carson/x/3-2'],
         ],
       ]],
       ['Project X', [
         [
-          ['ken-carson/merch-project-x-5-year-anniversary', 'ken-carson/merch-project-x-5-year-anniversary-all-4x5', 'ken-carson/merch-project-x-5-year-anniversary-all-9x16'],
-          ['ken-carson/merch-project-x-5-year-anniversary-cd-vinyls-1x1', 'ken-carson/merch-project-x-5-year-anniversary-cd-vinyls-4x5', 'ken-carson/merch-project-x-5-year-anniversary-cd-vinyls-9x16'],
-          ['ken-carson/merch-project-x-5-year-anniversary-clothes-1x1', 'ken-carson/merch-project-x-5-year-anniversary-clothes-4x5', 'ken-carson/merch-project-x-5-year-anniversary-clothes-9x16'],
-        ],
-      ]],
-      ['Other', [
-        [
-          ['ken-carson/discord'],
-        ],
-        [
-          ['ken-carson/email-list-1x1', 'ken-carson/email-list-9x16'],
-        ],
-        [
-          ['ken-carson/mellomanic-streaming-party'],
+          ['ken-carson/project-x/1', 'ken-carson/project-x/2', 'ken-carson/project-x/3'],
+          ['ken-carson/project-x/4', 'ken-carson/project-x/5', 'ken-carson/project-x/6'],
+          ['ken-carson/project-x/7', 'ken-carson/project-x/8', 'ken-carson/project-x/9'],
         ],
       ]],
       ['Antagonist 2.0 Tour', [
         [
-          ['opium/merch-antagonist-2-0-tour-ken-carson', 'opium/merch-antagonist-2-0-tour-ken-carson-all-1-1x1', 'opium/merch-antagonist-2-0-tour-ken-carson-all-1-9x16', 'opium/merch-antagonist-2-0-tour-ken-carson-all-2-9x16'],
-          ['opium/merch-antagonist-2-0-tour-ken-carson-individual-1-xbullet-zip-up-hoodie', 'opium/merch-antagonist-2-0-tour-ken-carson-individual-2-xbullet-zip-up-hoodie'],
-          ['opium/merch-antagonist-2-0-tour-ken-carson-individual-1-xfaces-t-shirt', 'opium/merch-antagonist-2-0-tour-ken-carson-individual-2-xfaces-t-shirt'],
-          ['opium/merch-antagonist-2-0-tour-ken-carson-individual-1-xgorecore-bloody-sweatpants', 'opium/merch-antagonist-2-0-tour-ken-carson-individual-2-xgorecore-bloody-sweatpants'],
-          ['opium/merch-antagonist-2-0-tour-ken-carson-individual-1-xperiment-beanie', 'opium/merch-antagonist-2-0-tour-ken-carson-individual-2-xperiment-beanie'],
-          ['opium/merch-antagonist-2-0-tour-ken-carson-individual-1-xperiment-gorecore-zip-up-hoodie', 'opium/merch-antagonist-2-0-tour-ken-carson-individual-2-xperiment-gorecore-zip-up-hoodie'],
-          ['opium/merch-antagonist-2-0-tour-ken-carson-individual-1-xtagonist-tour-zip-up-hoodie', 'opium/merch-antagonist-2-0-tour-ken-carson-individual-2-xtagonist-tour-zip-up-hoodie'],
+          ['ken-carson/antagonist-2-0-tour/1-1', 'ken-carson/antagonist-2-0-tour/1-2'],
+          ['ken-carson/antagonist-2-0-tour/1-3'],
+          ['ken-carson/antagonist-2-0-tour/1-4'],
+          ['ken-carson/antagonist-2-0-tour/1-5'],
+          ['ken-carson/antagonist-2-0-tour/1-6'],
+          ['ken-carson/antagonist-2-0-tour/1-7'],
+          ['ken-carson/antagonist-2-0-tour/1-8'],
+        ],
+        [
+          ['ken-carson/antagonist-2-0-tour/2-1', 'ken-carson/antagonist-2-0-tour/2-2'],
+          ['ken-carson/antagonist-2-0-tour/2-3'],
+          ['ken-carson/antagonist-2-0-tour/2-4'],
+          ['ken-carson/antagonist-2-0-tour/2-5'],
+          ['ken-carson/antagonist-2-0-tour/2-6'],
+          ['ken-carson/antagonist-2-0-tour/2-7'],
+          ['ken-carson/antagonist-2-0-tour/2-8'],
+        ],
+      ]],
+      ['Other', [
+        [
+          ['ken-carson/other/1-1', 'ken-carson/other/1-2'],
+        ],
+        [
+          ['ken-carson/other/2'],
         ],
       ]],
     ]],
     ['design-opium', 'Opium', [
-      ['ComplexCon', [
+      ['', [
         [
-          ['opium/merch-complexcon'],
+          ['opium/1'],
         ],
-      ]],
-      ['No Fear', [
         [
-          ['opium/merch-no-fear'],
+          ['opium/2'],
         ],
       ]],
     ]],
-    ['design-pierre-bourne', "Pi'erre Bourne", [
+    ['design-pierre-bourne', 'Pi\'erre Bourne', [
       ['Made In Paris', [
         [
-          ['pierre-bourne/merch-made-in-paris-vinyls', 'pierre-bourne/merch-made-in-paris-vinyls-9x16'],
-          ['pierre-bourne/merch-made-in-paris-vinyls-signed-vinyl'],
-          ['pierre-bourne/merch-made-in-paris-vinyls-unsigned-vinyl'],
-          ['pierre-bourne/merch-made-in-paris-vinyls-vinyl'],
+          ['pierre-bourne/made-in-paris/1', 'pierre-bourne/made-in-paris/2'],
+          ['pierre-bourne/made-in-paris/3'],
+          ['pierre-bourne/made-in-paris/4'],
         ],
       ]],
       ['Grails', [
         [
-          ['pierre-bourne/giveaways-grails-show-tickets-promo', 'pierre-bourne/giveaways-grails-show-tickets-promo-9x16'],
-          ['pierre-bourne/giveaways-grails-show-tickets-fan-pages-1x1', 'pierre-bourne/giveaways-grails-show-tickets-fan-pages-9x16'],
-          ['pierre-bourne/giveaways-grails-show-tickets-honeyberry-2-1x1', 'pierre-bourne/giveaways-grails-show-tickets-honeyberry-2-9x16'],
-          ['pierre-bourne/giveaways-grails-show-tickets-ig-1x1', 'pierre-bourne/giveaways-grails-show-tickets-ig-9x16'],
-          ['pierre-bourne/giveaways-grails-show-tickets-twitter-1x1', 'pierre-bourne/giveaways-grails-show-tickets-twitter-9x16'],
+          ['pierre-bourne/grails/merch-1-1', 'pierre-bourne/grails/merch-1-2'],
         ],
         [
-          ['pierre-bourne/merch-grails-hoodie-t-shirts-1x1', 'pierre-bourne/merch-grails-hoodie-t-shirts-9x16'],
+          ['pierre-bourne/grails/merch-2-1', 'pierre-bourne/grails/merch-2-2'],
+        ],
+        [
+          ['pierre-bourne/grails/giveaway-1', 'pierre-bourne/grails/giveaway-2'],
+          ['pierre-bourne/grails/giveaway-3', 'pierre-bourne/grails/giveaway-4'],
+          ['pierre-bourne/grails/giveaway-5', 'pierre-bourne/grails/giveaway-6'],
+          ['pierre-bourne/grails/giveaway-7', 'pierre-bourne/grails/giveaway-8'],
+          ['pierre-bourne/grails/giveaway-9', 'pierre-bourne/grails/giveaway-10'],
         ],
       ]],
       ['Good Movie', [
         [
-          ['pierre-bourne/merch-good-movie-i-love-pb-t-shirts', 'pierre-bourne/merch-good-movie-i-love-pb-t-shirts-9x16'],
+          ['pierre-bourne/good-movie/1', 'pierre-bourne/good-movie/2'],
         ],
       ]],
       ['Yo!88', [
         [
-          ['pierre-bourne/merch-yo-88-tracklist-t-shirts', 'pierre-bourne/merch-yo-88-tracklist-t-shirts-9x16'],
+          ['pierre-bourne/yo-88/1', 'pierre-bourne/yo-88/2'],
         ],
       ]],
-      ["The Life Of Pi'erre 4", [
+      ['The Life Of Pi\'erre 4', [
         [
-          ['pierre-bourne/merch-the-life-of-pierre-4-vinyl', 'pierre-bourne/merch-the-life-of-pierre-4-vinyl-4x5', 'pierre-bourne/merch-the-life-of-pierre-4-vinyl-9x16'],
+          ['pierre-bourne/the-life-of-pierre-4/1', 'pierre-bourne/the-life-of-pierre-4/2', 'pierre-bourne/the-life-of-pierre-4/3'],
         ],
       ]],
       ['Other', [
         [
-          ['pierre-bourne/discord'],
-        ],
-        [
-          ['pierre-bourne/merch-other-1x1', 'pierre-bourne/merch-other-9x16'],
-        ],
-      ]],
-    ]],
-    ['design-playboi-carti', 'Playboi Carti', [
-      ['Antagonist 2.0 Tour', [
-        [
-          ['opium/merch-antagonist-2-0-tour-playboi-carti', 'opium/merch-antagonist-2-0-tour-playboi-carti-9x16'],
+          ['pierre-bourne/other/1'],
         ],
       ]],
     ]],
     ['design-rema', 'Rema', [
-      ['TEA', [
+      ['E-Mortal Boy', [
         [
-          ['rema/merch-tea', 'rema/merch-tea-4x5', 'rema/merch-tea-9x16'],
+          ['rema/e-mortal-boy/1', 'rema/e-mortal-boy/2', 'rema/e-mortal-boy/3'],
         ],
       ]],
-      ['Rave & Roses', [
+      ['Rave & Roses (Ultra)', [
         [
-          ['rema/merch-singles-day', 'rema/merch-singles-day-9x16'],
+          ['rema/rave-roses-ultra/1', 'rema/rave-roses-ultra/2'],
         ],
       ]],
       ['Other', [
         [
-          ['rema/discord'],
+          ['rema/other/1'],
         ],
       ]],
     ]],
     ['design-untiljapan', 'untiljapan', [
-      ['untiljapan Live', [
-        [
-          ['untiljapan/merch-untiljapan-live'],
-        ],
-      ]],
       ['Other', [
         [
-          ['untiljapan/discord'],
+          ['untiljapan/other/1'],
+        ],
+      ]],
+    ]],
+    ['design-winners-circle-music', 'Winners Circle Music', [
+      ['', [
+        [
+          ['winners-circle-music/1'],
         ],
       ]],
     ]],
   ];
 
-  const SECTIONS = ['work', 'design'];
+  // Each deck is one set, with a slide per line. It's built the same way as the designs.
+  const slides = (deck, count) => Array.from({ length: count }, (_, i) => ['decks/' + deck + '/' + (i + 1)]);
+  const decks = [
+    ['deck-fan-community', 'Fan Community Building & Growth Recap', [['', [slides('fan-community', 19)]]]],
+    ['deck-kidd-punx', 'Kidd Punx', [['', [slides('kidd-punx', 15)]]]],
+  ];
+
+  const SECTIONS = ['work', 'design', 'decks'];
   const FADE_MS = 250;
   const EASE = 'cubic-bezier(0.16,1,0.3,1)';
   const SCROLL_KEYS = [' ', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'];
@@ -820,9 +806,10 @@
     if (!target.src.endsWith('/' + fileFor(target, file))) swapIn(target, file);
   }), { rootMargin: '200% 0px' });
 
-  const gallery = [];
-  const designBox = document.getElementById('designbox');
-  design.forEach(([id, artist, eras]) => {
+  // Full screen moves through one tab's images, never from the designs into the decks.
+  const galleries = { design: [], decks: [] };
+  [['design', design], ['decks', decks]].forEach(([section, groups]) => groups.forEach(([id, artist, eras]) => {
+    const gallery = galleries[section];
     const group = document.createElement('div');
     group.id = id;
     group.className = 'design-group href-section';
@@ -830,7 +817,7 @@
     heading.className = 'exp-group';
     heading.textContent = artist;
     group.appendChild(heading);
-    designBox.appendChild(group);
+    document.getElementById(section + 'box').appendChild(group);
 
     // Artists and eras take no room until they start loading, so the
     // page can't be scrolled into empty space below what has come in.
@@ -839,17 +826,20 @@
       const era = document.createElement('div');
       era.className = 'design-era';
       era.style.display = 'none';
-      const title = document.createElement('h4');
-      title.className = 'era-name';
-      title.textContent = name;
       const grid = document.createElement('div');
       grid.className = 'design-grid';
-      era.append(title, grid);
+      if (name) {
+        const title = document.createElement('h4');
+        title.className = 'era-name';
+        title.textContent = name;
+        era.appendChild(title);
+      }
+      era.appendChild(grid);
       group.appendChild(era);
       sets.forEach((items, s) => {
         const set = document.createElement('div');
         grid.appendChild(set);
-        const label = artist + ', ' + name + ', ' + (s + 1) + ' of ' + sets.length;
+        const label = [artist, name, sets.length > 1 && (s + 1) + ' of ' + sets.length].filter(Boolean).join(', ');
         const img = zoomableImage('design/' + items[0][0] + '.webp', label);
         const starts = items.map(files => {
           const at = gallery.length;
@@ -858,7 +848,7 @@
         });
         img.dataset.index = starts[0];
         set.appendChild(img);
-        queueLoad('design', 'image', done => {
+        queueLoad(section, 'image', done => {
           group.style.display = era.style.display = '';
           img.addEventListener('load', () => {
             matchBackground(img);
@@ -877,7 +867,7 @@
         const step = by => (at + by + items.length) % items.length;
         const show = () => {
           count.textContent = (at + 1) + ' / ' + items.length;
-          img.alt = label + ', design ' + (at + 1) + ' of ' + items.length;
+          img.alt = label + (section === 'decks' ? ', slide ' : ', design ') + (at + 1) + ' of ' + items.length;
         };
         show();
         const [back, next] = [['lb-prev', 'Previous', -1], ['lb-next', 'Next', 1]].map(([arrow, spoken, by]) => {
@@ -886,7 +876,7 @@
           btn.tabIndex = -1;
           btn.className = 'set-btn';
           btn.innerHTML = document.getElementById(arrow).innerHTML;
-          btn.setAttribute('aria-label', spoken + ' design in this set');
+          btn.setAttribute('aria-label', spoken + (section === 'decks' ? ' slide' : ' design in this set'));
           const warmUp = () => { new Image().src = fileFor(img, items[step(by)][0]); };
           btn.addEventListener('pointerenter', warmUp);
           btn.addEventListener('click', () => {
@@ -903,7 +893,7 @@
         set.appendChild(caption);
       });
     });
-  });
+  }));
 
   document.querySelectorAll('.work').forEach(entry => {
     const duties = entry.querySelector('.duties');
@@ -991,7 +981,7 @@
 
   function openLightbox(trigger) {
     if (lbBusy) return;
-    lbList = gallery;
+    lbList = galleries[current];
     lbIndex = Number(trigger.dataset.index);
     const visibility = lbList.length === 1 ? 'hidden' : '';
     [lbPrev, lbNext].forEach(el => { el.style.visibility = visibility; });
