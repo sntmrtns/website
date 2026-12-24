@@ -18,7 +18,7 @@
   // that could be (images, Details buttons) sets its own tabIndex to -1.
   document.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
 
-  // Artists in alphabetical order, then their eras, in the order of the numbered portfolio folders. Work with no era has no era name.
+  // Artists in alphabetical order, then their eras, in the order of the numbered portfolio folders. Work with no era has no era name. Each id matches a menu link in index.html.
   // Every block inside an era is one square. Every line inside a block is one image in it, shown one at a time:
   // each design, and each other size, colour or wording of it.
   const design = [
