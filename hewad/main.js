@@ -798,8 +798,8 @@
     if (matching >= edge.length * 0.8) img.style.backgroundColor = 'rgb(' + colour.join() + ')';
   }
 
-  // The small file is plenty until a design is shown bigger than about 500 pixels.
-  const fileFor = (img, file) => (img.offsetWidth * devicePixelRatio > 500 ? 'design/' : 'design/small/') + file + '.webp';
+  // The small file is 480 pixels, so anything shown bigger than that needs the full one.
+  const fileFor = (img, file) => (img.offsetWidth * devicePixelRatio > 480 ? 'design/' : 'design/small/') + file + '.webp';
 
   // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
   function swapIn(img, file) {
@@ -811,6 +811,14 @@
     };
     pre.src = fileFor(img, file);
   }
+
+  // Designs load in the background while their tab is hidden and has no size yet,
+  // so each one picks its sharp file when it is about to scroll into view.
+  const sharpener = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    const file = target.dataset.src.slice('design/'.length, -'.webp'.length);
+    if (!target.src.endsWith('/' + fileFor(target, file))) swapIn(target, file);
+  }), { rootMargin: '200% 0px' });
 
   const gallery = [];
   const designBox = document.getElementById('designbox');
@@ -854,7 +862,7 @@
           group.style.display = era.style.display = '';
           img.addEventListener('load', () => {
             matchBackground(img);
-            if (img.offsetWidth * devicePixelRatio > 500 && img.dataset.index === String(starts[0])) swapIn(img, items[0][0]);
+            sharpener.observe(img);
           }, { once: true });
           loadImage(img, done, 'design/small/' + items[0][0] + '.webp');
         });
