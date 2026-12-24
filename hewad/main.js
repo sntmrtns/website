@@ -645,11 +645,11 @@
     ]],
   ];
 
-  // Each deck is one set, with a slide per line. It's built the same way as the designs.
-  const slides = (deck, count) => Array.from({ length: count }, (_, i) => ['decks/' + deck + '/' + (i + 1)]);
+  // Each deck is built the same way as an artist, with every slide in its own box.
+  const slides = (deck, count) => Array.from({ length: count }, (_, i) => [['decks/' + deck + '/' + (i + 1)]]);
   const decks = [
-    ['deck-fan-community', 'Fan Community Building & Growth Recap', [['', [slides('fan-community', 19)]]]],
-    ['deck-kidd-punx', 'Kidd Punx', [['', [slides('kidd-punx', 15)]]]],
+    ['deck-fan-community', 'Fan Community Building & Growth Recap', [['', slides('fan-community', 19)]]],
+    ['deck-kidd-punx', 'Kidd Punx', [['', slides('kidd-punx', 15)]]],
   ];
 
   const SECTIONS = ['work', 'design', 'decks'];
@@ -867,7 +867,7 @@
         const step = by => (at + by + items.length) % items.length;
         const show = () => {
           count.textContent = (at + 1) + ' / ' + items.length;
-          img.alt = label + (section === 'decks' ? ', slide ' : ', design ') + (at + 1) + ' of ' + items.length;
+          img.alt = label + ', design ' + (at + 1) + ' of ' + items.length;
         };
         show();
         const [back, next] = [['lb-prev', 'Previous', -1], ['lb-next', 'Next', 1]].map(([arrow, spoken, by]) => {
@@ -876,7 +876,7 @@
           btn.tabIndex = -1;
           btn.className = 'set-btn';
           btn.innerHTML = document.getElementById(arrow).innerHTML;
-          btn.setAttribute('aria-label', spoken + (section === 'decks' ? ' slide' : ' design in this set'));
+          btn.setAttribute('aria-label', spoken + ' design in this set');
           const warmUp = () => { new Image().src = fileFor(img, items[step(by)][0]); };
           btn.addEventListener('pointerenter', warmUp);
           btn.addEventListener('click', () => {

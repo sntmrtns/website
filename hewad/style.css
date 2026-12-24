@@ -107,8 +107,8 @@ p{font-size:16px}
 .era-name{margin:0 0 24px;font-size:16px;font-weight:300;line-height:1.5;text-box:trim-both cap alphabetic}
 .design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .design img{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:zoom-in}
-/* Slides are wide, so each deck takes the whole row. */
-#decksbox .design-grid{grid-template-columns:minmax(0,1fr)}
+/* Slides are three across at every size, phones included. */
+#decksbox .design-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #decksbox img{aspect-ratio:16/9}
 .set-caption{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:16px}
 .set-caption span{line-height:1.5;text-box:trim-both cap alphabetic}
