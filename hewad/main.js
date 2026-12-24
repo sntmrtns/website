@@ -1034,8 +1034,6 @@
       group.appendChild(era);
       sets.forEach((files, s) => {
         const set = document.createElement('div');
-        // Decks have their own menu links. The id is the deck's folder name.
-        if (section === 'decks') set.id = 'deck-' + files[0].split('/')[1];
         grid.appendChild(set);
         const label = [artist, name, sets.length > 1 && (s + 1) + ' of ' + sets.length].filter(Boolean).join(', ');
         const img = zoomableImage('design/' + files[0] + '.webp', label);
@@ -1242,10 +1240,7 @@
   window.addEventListener('resize', dropScrollPad);
 
   function scrollToId(id) {
-    const target = document.getElementById(id);
-    // A deck sits beside others in its group, so its link goes to the group and hands it the arrow keys.
-    const el = target.closest('.design-group') || target;
-    if (el !== target) lastSet = target;
+    const el = document.getElementById(id);
     // Anything still waiting to load takes no room, which would put the target in the wrong place.
     document.querySelectorAll('.design-group,.design-era').forEach(box => { box.style.display = ''; });
     const anchor = el.closest('[id^="section-"]').querySelector('.href-section');
