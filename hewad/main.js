@@ -66,7 +66,7 @@
           'destroy-lonely/drop-dead-gorgeous/grey-day-tour-3',
         ],
       ]],
-      ['Broken Hearts 3', [
+      ['</3³', [
         [
           'destroy-lonely/broken-hearts-3/1',
         ],
