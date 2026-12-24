@@ -857,11 +857,10 @@
     ]],
   ];
 
-  // Each deck is built the same way as an artist, with all its slides in one box, shown one at a time.
+  // Decks are grouped by company, the way designs are by artist. Each deck is one box, shown one slide at a time.
   const slides = (deck, count) => Array.from({ length: count }, (_, i) => 'decks/' + deck + '/' + (i + 1));
   const decks = [
-    ['deck-fan-community', 'Fan Community Building & Growth Recap', [['', [slides('fan-community', 19)]]]],
-    ['deck-kidd-punx', 'Kidd Punx', [['', [slides('kidd-punx', 15)]]]],
+    ['deck-interscope', 'Interscope', [['', [slides('fan-community', 19), slides('kidd-punx', 15)]]]],
   ];
 
   const SECTIONS = ['work', 'design', 'decks'];

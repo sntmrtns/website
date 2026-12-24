@@ -3,7 +3,7 @@
 *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 img{-webkit-user-drag:none}
 
-body{background:#fff;margin:0;overflow:hidden;opacity:0;animation:reveal 0s linear 7s forwards}
+body{background:#000;margin:0;overflow:hidden;opacity:0;animation:reveal 0s linear 7s forwards}
 body.fade-in{animation:fadeIn 1s cubic-bezier(0.16,1,0.3,1) 0.5s both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes reveal{to{opacity:1}}
@@ -12,7 +12,7 @@ body.fade-in{animation:fadeIn 1s cubic-bezier(0.16,1,0.3,1) 0.5s both}
 .page-container{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .image-container{width:720px}
 .image-container img{display:none;width:100%}
-.page-footer{position:absolute;bottom:100px;left:0;right:0;display:flex;justify-content:center;gap:26px;font-family:"Roboto Mono",monospace;font-size:20px;font-weight:600;color:#000}
+.page-footer{position:absolute;bottom:100px;left:0;right:0;display:flex;justify-content:center;gap:26px;font-family:"Roboto Mono",monospace;font-size:20px;font-weight:600;color:#fff}
 
 @media(max-width:768px) and (pointer:coarse){
   .image-container{width:70vw}
@@ -27,4 +27,5 @@ body.fade-in{animation:fadeIn 1s cubic-bezier(0.16,1,0.3,1) 0.5s both}
   body,body.fade-in{background:#fff;opacity:1;animation:none;overflow:visible}
   .zoom-wrap,.page-container,.page-footer{position:static}
   .page-footer{margin-top:40px;color:#000}
+  .image-container img{filter:invert(1)}
 }
