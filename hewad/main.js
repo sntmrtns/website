@@ -62,8 +62,8 @@
         ],
         [
           'destroy-lonely/drop-dead-gorgeous/grey-day-tour-1',
-          'destroy-lonely/drop-dead-gorgeous/grey-day-tour-2',
           'destroy-lonely/drop-dead-gorgeous/grey-day-tour-3',
+          'destroy-lonely/drop-dead-gorgeous/grey-day-tour-2',
         ],
       ]],
       ['</3³', [
