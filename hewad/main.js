@@ -1267,7 +1267,22 @@
     syncSections(true);
     pump();
     window.scrollTo({ top: 0, behavior: 'instant' });
+    fadeSidebar();
   }
+
+  // Fades the sidebar's edges wherever there's more to scroll to.
+  const scrollers = document.querySelectorAll('.header-top, .sub-btns');
+  function fadeSidebar() {
+    scrollers.forEach(el => {
+      const below = el.scrollHeight - el.clientHeight - el.scrollTop;
+      const scrolls = getComputedStyle(el).overflowY === 'auto';
+      el.style.setProperty('--above', (scrolls ? Math.min(48, Math.max(0, el.scrollTop)) : 0) + 'px');
+      el.style.setProperty('--below', (scrolls ? Math.min(48, Math.max(0, below)) : 0) + 'px');
+    });
+  }
+  scrollers.forEach(el => el.addEventListener('scroll', fadeSidebar, { passive: true }));
+  window.addEventListener('resize', fadeSidebar);
+  fadeSidebar();
 
   const nav = document.getElementById('mobile-nav');
   const menuBtn = document.getElementById('mobile-bar-btn');

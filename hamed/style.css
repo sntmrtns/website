@@ -18,7 +18,15 @@ p{font-size:16px}
 
 .site-root{display:flex;max-width:2560px;margin:0 auto}
 /* As wide as the logo and the name, so the gap to the content is exactly what shows. */
-.header{width:142px;margin-left:96px;padding-top:96px;position:sticky;top:0;height:100%}
+.header{box-sizing:border-box;display:flex;flex-direction:column;flex:none;width:142px;height:100vh;margin-left:96px;padding:96px 0;position:sticky;top:0;align-self:flex-start}
+/* Everything above the contact icons, which stay at the bottom of the window. When the window is too
+   short, the list under the open tab scrolls, and fades out where there's more of it.
+   The extra room on the right and bottom keeps letters from being cut off, and changes no gaps.
+   It must never move sideways, or the arrow keys would shift it. */
+.header-top{display:flex;flex-direction:column;flex:1;min-height:0;margin:0 -32px -12px 0;padding:0 28px 12px 0}
+.nav,.sub-btns{min-height:0}
+.logo-box,.btn,.contact{flex:none}
+.header-top,.sub-btns{scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 var(--above,0px),#000 calc(100% - var(--below,0px)),transparent);mask-image:linear-gradient(transparent,#000 var(--above,0px),#000 calc(100% - var(--below,0px)),transparent)}
 .logo-box,.nav,.sub-btns{display:flex;flex-direction:column}
 /* Sidebar text is only as tall as its capitals, so any gap added is exactly what shows. */
 .logo-box{width:fit-content;gap:48px;margin-bottom:96px}
@@ -32,11 +40,12 @@ p{font-size:16px}
 .btn[aria-current="page"]{text-transform:uppercase;font-weight:600;pointer-events:none}
 /* Clickable area reaches 12px past the text, halfway into the smallest gap. */
 .btn::after{content:"";position:absolute;inset:-12px 0}
-.sub-btns{margin:-12px 0 0 24px}
+/* The padding gives the letters room to fade, and the margins take it back. */
+.sub-btns{margin:-24px 0 -12px 24px;padding:12px 0;overflow:hidden auto}
 /* Ten letters is where the name above ends, so longer entries wrap. Wrapped lines sit 8px apart. */
 .sub-btns .btn{width:max-content;max-width:calc(10ch + 1px);white-space:normal;line-height:23px;margin:-4px 0}
 .sub-btns .btn::after{inset:-8px 0}
-/* Contact icons: their own group, 96px under the menu, as the menu is under the name. */
+/* Contact icons: their own group, 96px from the bottom, and never closer than 96px to the menu. */
 .contact{display:flex;align-items:center;gap:32px;margin-top:96px}
 .contact-link{position:relative;display:block;color:#fff;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 .contact-link:hover{opacity:0.6}
@@ -46,6 +55,12 @@ p{font-size:16px}
 .contact-link svg{display:block;width:24px;height:24px}
 /* Clickable area reaches 12px above and below the icon and 16px to each side, halfway into the gap. */
 .contact-link::after{content:"";position:absolute;inset:-12px -16px}
+/* Too short for a list of its own to be useful, so the logo and the whole menu scroll together. */
+@media(max-height:1000px){
+  .header-top{overflow:hidden auto}
+  .nav,.sub-btns{flex:none}
+  .sub-btns{overflow:visible}
+}
 
 .main{flex:1;min-width:0;align-self:flex-start}
 .content{position:relative;padding-bottom:96px;margin:96px 96px 0 144px}
