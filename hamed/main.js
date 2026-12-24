@@ -678,7 +678,7 @@
     releaseSecond(name);
     pump();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    fadeSidebar();
+    fitSidebar();
   }
 
   // Fades the sidebar's edges wherever there's more to scroll to.
@@ -687,13 +687,38 @@
     scrollers.forEach(el => {
       const below = el.scrollHeight - el.clientHeight - el.scrollTop;
       const scrolls = getComputedStyle(el).overflowY === 'auto';
-      el.style.setProperty('--above', (scrolls ? Math.min(48, Math.max(0, el.scrollTop)) : 0) + 'px');
-      el.style.setProperty('--below', (scrolls ? Math.min(48, Math.max(0, below)) : 0) + 'px');
+      el.style.setProperty('--above', (scrolls ? Math.min(32, Math.max(0, el.scrollTop)) : 0) + 'px');
+      el.style.setProperty('--below', (scrolls ? Math.min(32, Math.max(0, below)) : 0) + 'px');
     });
   }
   scrollers.forEach(el => el.addEventListener('scroll', fadeSidebar, { passive: true }));
-  window.addEventListener('resize', fadeSidebar);
-  fadeSidebar();
+
+  // When a list is too long for the window, it stops partway through a name, so it's clear there's more.
+  function fitSidebar() {
+    scrollers.forEach(el => {
+      const at = el.scrollTop;
+      el.style.maxHeight = '';
+      const room = el.clientHeight;
+      if (getComputedStyle(el).overflowY === 'auto' && el.scrollHeight - room > 1) {
+        const top = el.getBoundingClientRect().top - el.scrollTop;
+        let stop = 0;
+        el.querySelectorAll('.btn').forEach(btn => {
+          const box = btn.getBoundingClientRect();
+          const line = parseFloat(getComputedStyle(btn).lineHeight);
+          // Capitals are 15px tall, in the middle of each line.
+          for (let y = box.top - top + (line - 15) / 2 + 13; y < box.bottom - top; y += line) {
+            if (y <= room) stop = Math.max(stop, y);
+          }
+        });
+        if (stop) el.style.maxHeight = stop + 'px';
+      }
+      el.scrollTop = at;
+    });
+    fadeSidebar();
+  }
+  window.addEventListener('resize', fitSidebar);
+  document.fonts.ready.then(fitSidebar);
+  fitSidebar();
 
   // Scrolling over the sidebar never moves the page, even when the list is at its end or fits whole.
   document.querySelector('.header').addEventListener('wheel', e => {

@@ -26,7 +26,7 @@ p{font-size:16px}
 .header-top{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;margin:0 -32px -12px 0;padding:0 28px 12px 0}
 .nav,.sub-btns{min-height:0}
 .logo-box,.btn,.contact{flex:none}
-.header-top,.sub-btns{overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 var(--above,0px),#000 calc(100% - var(--below,0px)),transparent);mask-image:linear-gradient(transparent,#000 var(--above,0px),#000 calc(100% - var(--below,0px)),transparent)}
+.header-top,.sub-btns{overscroll-behavior:contain;scrollbar-width:none;--fade:linear-gradient(transparent,rgba(0,0,0,0.16) calc(var(--above,0px)*0.25),rgba(0,0,0,0.5) calc(var(--above,0px)*0.5),rgba(0,0,0,0.84) calc(var(--above,0px)*0.75),#000 var(--above,0px),#000 calc(100% - var(--below,0px)),rgba(0,0,0,0.84) calc(100% - var(--below,0px)*0.75),rgba(0,0,0,0.5) calc(100% - var(--below,0px)*0.5),rgba(0,0,0,0.16) calc(100% - var(--below,0px)*0.25),transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 .logo-box,.nav,.sub-btns{display:flex;flex-direction:column}
 /* Sidebar text is only as tall as its capitals, so any gap added is exactly what shows. */
 .logo-box{width:fit-content;gap:48px;margin-bottom:96px}
