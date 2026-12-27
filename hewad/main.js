@@ -1068,7 +1068,9 @@
       main.style.paddingBottom = padHeight + 'px';
       padLockUntil = performance.now() + 1500;
     }
+    picked = { id, top, arrived: false };
     window.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    markPlace();
   }
 
   function showSection(name) {
@@ -1085,6 +1087,8 @@
     pump();
     window.scrollTo({ top: 0, behavior: 'instant' });
     fitSidebar();
+    picked = null;
+    markPlace();
   }
 
   // Fades the sidebar's edges wherever there's more to scroll to.
@@ -1125,6 +1129,68 @@
   window.addEventListener('resize', fitSidebar);
   document.fonts.ready.then(fitSidebar);
   fitSidebar();
+
+  // The menu entry for whatever is on screen is bold, and its list scrolls to keep it in view.
+  // An entry that was just clicked stays marked until the page is scrolled away from it.
+  let picked = null, marked = null;
+  function markPlace() {
+    const entries = [...document.querySelectorAll('#sub-' + current + ' [data-scroll]')];
+    let now = picked && entries.find(btn => btn.dataset.scroll === picked.id);
+    if (!now) {
+      // Whatever has passed this line is on screen. It drops to the bottom of the window as the page
+      // runs out, so the last few entries get their turn even though they never reach the top.
+      const end = Math.max(0, document.documentElement.scrollHeight - padHeight - innerHeight);
+      const drop = Math.min(end, innerHeight * 0.6);
+      const dropped = drop && Math.min(1, Math.max(0, (scrollY - end + drop) / drop));
+      const line = innerHeight * (0.4 + 0.6 * dropped);
+      now = entries[0];
+      entries.forEach(btn => {
+        const box = document.getElementById(btn.dataset.scroll).getBoundingClientRect();
+        if (box.height && box.top <= line) now = btn;
+      });
+    }
+    if (now === marked) return;
+    if (marked) marked.removeAttribute('aria-current');
+    marked = now;
+    now.setAttribute('aria-current', 'true');
+    showMarked();
+  }
+
+  function showMarked() {
+    scrollers.forEach(el => {
+      if (!marked || !el.contains(marked) || getComputedStyle(el).overflowY !== 'auto') return;
+      const box = marked.getBoundingClientRect();
+      const top = box.top - el.getBoundingClientRect().top + el.scrollTop;
+      const room = 48; // clears the fade
+      let to = Math.min(el.scrollTop, top - room);
+      to = Math.max(to, top + box.height + room - el.clientHeight);
+      if (marked === marked.parentElement.firstElementChild && top + box.height + room <= el.clientHeight) to = 0;
+      if (Math.abs(to - el.scrollTop) > 1) el.scrollTo({ top: to, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+
+  let placeQueued = false;
+  window.addEventListener('scroll', () => {
+    if (picked) {
+      const there = Math.abs(scrollY - picked.top) < 2;
+      if (there) picked.arrived = true;
+      else if (picked.arrived) picked = null;
+    }
+    if (placeQueued) return;
+    placeQueued = true;
+    requestAnimationFrame(() => {
+      placeQueued = false;
+      markPlace();
+    });
+  }, { passive: true });
+  // Scrolling by hand before a click's scroll has finished takes over from it.
+  document.querySelector('.main').addEventListener('wheel', () => { picked = null; }, { passive: true });
+  window.addEventListener('resize', () => {
+    picked = null;
+    markPlace();
+    showMarked();
+  });
+  markPlace();
 
   // Scrolling over the sidebar never moves the page, even when the list is at its end or fits whole.
   document.querySelector('.header').addEventListener('wheel', e => {
