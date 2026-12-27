@@ -1130,7 +1130,7 @@
   document.fonts.ready.then(fitSidebar);
   fitSidebar();
 
-  // The menu entry for whatever is on screen is bold, and its list scrolls to keep it in view.
+  // The menu list scrolls to keep the entry for whatever is on screen in view.
   // An entry that was just clicked stays marked until the page is scrolled away from it.
   let picked = null, marked = null;
   function markPlace() {
