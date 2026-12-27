@@ -1250,8 +1250,8 @@
     const t = e.target;
     if (lbIsOpen()) {
       if (swiped) swiped = false;
-      else if (t === lbPrev) lbNav(-1);
-      else if (t === lbNext) lbNav(1);
+      else if (lbPrev.contains(t)) lbNav(-1);
+      else if (lbNext.contains(t)) lbNav(1);
       else closeLightbox();
       return;
     }
