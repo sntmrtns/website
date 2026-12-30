@@ -382,6 +382,75 @@
     img.src = img.dataset.src;
   }
 
+  // Safari turns a big image soft when it shrinks one that was swapped in, so swapped
+  // images are shrunk here first, to the exact pixels they fill. Gives back the file
+  // itself when there is nothing to shrink, and in other browsers, which stay sharp.
+  // Only the latest few copies are kept.
+  const softens = CSS.supports('font', '-apple-system-body');
+  const shrunk = new Map();
+  function shrink(src, box, cover) {
+    const key = [src, box.width, box.height, devicePixelRatio].join(' ');
+    if (shrunk.has(key)) return shrunk.get(key);
+    const made = new Promise(resolve => {
+      const pre = new Image();
+      onLoad(pre, () => {
+        const [w, h] = [pre.naturalWidth, pre.naturalHeight];
+        const [boxW, boxH] = [box.width, box.height].map(size => Math.round(size * devicePixelRatio));
+        const scale = (cover ? Math.max : Math.min)(boxW / w, boxH / h);
+        if (!softens || !w || !boxW || !boxH || scale >= 1) return resolve(src);
+        const canvas = document.createElement('canvas');
+        canvas.width = cover ? boxW : Math.round(w * scale);
+        canvas.height = cover ? boxH : Math.round(h * scale);
+        const pen = canvas.getContext('2d');
+        if (!pen) return resolve(src);
+        pen.imageSmoothingQuality = 'high';
+        const [drawW, drawH] = cover ? [w * scale, h * scale] : [canvas.width, canvas.height];
+        pen.drawImage(pre, (canvas.width - drawW) / 2, (canvas.height - drawH) / 2, drawW, drawH);
+        canvas.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : src));
+      }, 8000);
+      pre.src = src;
+    });
+    shrunk.set(key, made);
+    if (shrunk.size > 16) {
+      const [oldest, copy] = shrunk.entries().next().value;
+      shrunk.delete(oldest);
+      copy.then(url => { if (url.startsWith('blob:')) URL.revokeObjectURL(url); });
+    }
+    return made;
+  }
+
+  // The whole pixels an image covers on the page.
+  function pixelBox(img) {
+    const { left, right, top, bottom } = img.getBoundingClientRect();
+    const snap = edge => Math.round(edge * devicePixelRatio) / devicePixelRatio;
+    return { width: snap(right) - snap(left), height: snap(bottom + scrollY) - snap(top + scrollY) };
+  }
+
+  let resizeTimer;
+  const swapped = new Map();
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      // A phone's address bar coming and going resizes the page but not the images.
+      swapped.forEach((size, img) => {
+        const box = pixelBox(img);
+        if (box.width && box.width + ' ' + box.height !== size) swapIn(img);
+      });
+      if (lightbox.classList.contains('lb-open')) lbShow();
+    }, 200);
+  });
+
+  // Gets a set's image ready out of sight, then swaps it in, unless the set has moved on by then.
+  function swapIn(img) {
+    const src = img.dataset.src;
+    const box = pixelBox(img);
+    const size = box.width + ' ' + box.height;
+    swapped.set(img, size);
+    shrink(src, box, true).then(url => {
+      if (img.dataset.src === src && swapped.get(img) === size) img.src = url;
+    });
+  }
+
   let lastSet = null;
 
   // A set shows one image at a time, with its place in the set underneath,
@@ -405,17 +474,14 @@
       btn.className = 'set-btn';
       btn.innerHTML = document.getElementById(arrow).innerHTML;
       btn.setAttribute('aria-label', spoken + ' design in this set');
-      const warmUp = () => { new Image().src = files[step(by)]; };
+      const warmUp = () => { shrink(files[step(by)], pixelBox(img), true); };
       btn.addEventListener('pointerenter', warmUp);
       btn.addEventListener('click', () => {
         at = step(by);
         lastSet = cell;
-        const src = img.dataset.src = files[at];
+        img.dataset.src = files[at];
         show();
-        // Loads out of sight, then swaps in, unless the set has moved on by then.
-        const pre = new Image();
-        pre.onload = () => { if (img.dataset.src === src) img.src = src; };
-        pre.src = src;
+        swapIn(img);
         warmUp();
       });
       return btn;
@@ -629,17 +695,17 @@
   function lbShow(then) {
     const token = ++lbToken;
     const src = lbList[lbIndex];
-    const pre = new Image();
-    onLoad(pre, () => {
+    // The same room the image is given in the stylesheet.
+    const room = { width: innerWidth * 0.8, height: Math.round(innerHeight * 0.9) };
+    shrink(src, room).then(url => {
       if (token !== lbToken) return;
-      lbImg.src = src;
       // The tiny pixelated designs are meant to be seen large.
-      lbImg.style.objectFit = pre.naturalWidth < 200 ? 'contain' : '';
+      lbImg.onload = () => { lbImg.style.objectFit = url === src && lbImg.naturalWidth < 200 ? 'contain' : ''; };
+      lbImg.src = url;
       lbImg.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
       if (then) then();
-    }, 8000);
-    pre.src = src;
-    [-1, 1].forEach(d => { new Image().src = lbList[lbWrap(lbIndex + d)]; });
+    });
+    [-1, 1].forEach(d => { shrink(lbList[lbWrap(lbIndex + d)], room); });
   }
 
   function lbNav(dir) {

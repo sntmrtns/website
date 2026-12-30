@@ -147,7 +147,7 @@ iframe.fade{opacity:.01;will-change:opacity}
 #lightbox.lb-visible{display:grid}
 #lightbox.lb-open{opacity:1}
 /* Never shown bigger than its real size, which would blur it. */
-#lightbox img{height:90vh;max-width:80vw;width:auto;object-fit:scale-down;pointer-events:none}
+#lightbox img{height:90vh;height:round(90vh,1px);max-width:80vw;width:auto;object-fit:scale-down;pointer-events:none}
 #lb-prev,#lb-next{display:flex;line-height:0;padding:clamp(10px,1.2vh,14px);opacity:0.4;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}
 #lb-prev{justify-self:end;margin-right:2.8vh}
 #lb-next{justify-self:start;margin-left:2.8vh}
