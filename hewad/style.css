@@ -79,6 +79,8 @@ p{font-size:16px}
 /* Gaps under a closed entry count from the Details underline, which hangs 3px under the letters. */
 .work.collapsed{padding-bottom:calc(var(--gap) + 3px)}
 .work.collapsed:last-child{padding-bottom:3px}
+/* Opening or closing an entry never scrolls the page to make up for it. */
+#section-work{overflow-anchor:none}
 .entry-name{margin:0}
 /* A linked logo fades on hover, like the menu. */
 .entry-link{display:block;width:fit-content;max-width:100%;transition:opacity 0.15s cubic-bezier(0.16,1,0.3,1)}

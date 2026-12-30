@@ -521,8 +521,9 @@
       btn.setAttribute('aria-expanded', String(opening));
       btn.textContent = opening ? 'Hide' : 'Details';
       entry.classList.remove('collapsed');
-      const open = { height: wrap.offsetHeight + 'px', opacity: 1, overflow: 'hidden' };
-      const closed = { height: '0px', opacity: 0, overflow: 'hidden' };
+      const open = { height: wrap.getBoundingClientRect().height + 'px', opacity: 1, overflow: 'hidden' };
+      // Closed entries have 3px more under them (see .work.collapsed), so nothing below jumps at either end.
+      const closed = { height: '3px', opacity: 0, overflow: 'hidden' };
       play(wrap, opening ? [closed, open] : [open, closed], () => {
         busy = false;
         if (!opening) entry.classList.add('collapsed');
