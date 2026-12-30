@@ -55,7 +55,7 @@
   ];
 
   // One ad in several colours shares a square, starting with the first colour.
-  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=3');
+  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=4');
 
   const design = [
     [['richie-souf/2026-09-15-2.webp?v=3', 'richie-souf/2026-09-15-1.webp?v=3'], 1],
@@ -382,8 +382,11 @@
     img.src = src;
   }
 
+  // The collar ads are always shown from their original files, so they have no small ones.
+  const smallFile = src => src.includes('/collar-') ? src : src.replace('design/', 'design/small/');
+
   // The small file is 480 pixels, so anything shown bigger than that needs the full one.
-  const fileFor = (img, src) => img.offsetWidth * devicePixelRatio > 480 ? src : src.replace('design/', 'design/small/');
+  const fileFor = (img, src) => img.offsetWidth * devicePixelRatio > 480 ? src : smallFile(src);
 
   // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
   function swapIn(img, src) {
@@ -484,7 +487,7 @@
         queueLoad(section, 'image', done => {
           rowEl.style.display = '';
           if (section === 'design') img.addEventListener('load', () => sharpener.observe(img), { once: true });
-          loadImage(img, done, section === 'design' ? files[0].replace('design/', 'design/small/') : files[0]);
+          loadImage(img, done, section === 'design' ? smallFile(files[0]) : files[0]);
         });
       });
       if (missing) {
