@@ -382,11 +382,20 @@
     img.src = img.dataset.src;
   }
 
-  // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
-  function swapIn(img, src) {
-    const pre = new Image();
-    pre.onload = () => { if (img.dataset.src === src) img.src = pre.src; };
-    pre.src = src;
+  // Puts one image over another with a very quick fade, then takes the old one away.
+  // Safari draws a big image soft when it's swapped into an image already on the page,
+  // or added without a fade, so each one gets an element of its own and fades in.
+  function fadeOver(old, next) {
+    next.style.opacity = 0;
+    next.style.transition = 'opacity 50ms';
+    old.after(next);
+    next.getBoundingClientRect();
+    next.style.opacity = '';
+    setTimeout(() => {
+      if (old === document.activeElement) next.focus({ preventScroll: true });
+      old.remove();
+      next.style.transition = '';
+    }, 100);
   }
 
   let lastSet = null;
@@ -395,6 +404,18 @@
   // between the same arrows the full-screen view uses.
   function makeSet(cell, img, files, label) {
     img.setFiles = files;
+    // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
+    const swapIn = src => {
+      const next = img.cloneNode();
+      next.onload = () => {
+        if (img.dataset.src !== src) return;
+        next.setFiles = files;
+        img.setFiles = [];
+        fadeOver(img, next);
+        img = next;
+      };
+      next.src = src;
+    };
     const caption = document.createElement('div');
     caption.className = 'set-caption';
     const count = document.createElement('span');
@@ -419,7 +440,7 @@
         lastSet = cell;
         img.dataset.src = files[at];
         show();
-        swapIn(img, files[at]);
+        swapIn(files[at]);
         warmUp();
       });
       return btn;
@@ -605,7 +626,7 @@
   syncSections();
 
   const lightbox = document.getElementById('lightbox');
-  const lbImg = new Image();
+  let lbImg = new Image();
   const lbPrev = document.getElementById('lb-prev');
   const lbNext = document.getElementById('lb-next');
   lbImg.alt = '';
@@ -633,14 +654,16 @@
   function lbShow(then) {
     const token = ++lbToken;
     const src = lbList[lbIndex];
-    const pre = new Image();
-    onLoad(pre, () => {
+    const next = new Image();
+    next.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
+    onLoad(next, () => {
       if (token !== lbToken) return;
-      lbImg.src = src;
-      lbImg.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
+      if (lbIsOpen()) fadeOver(lbImg, next);
+      else lbImg.replaceWith(next);
+      lbImg = next;
       if (then) then();
     }, 8000);
-    pre.src = src;
+    next.src = src;
     [-1, 1].forEach(d => { new Image().src = lbList[lbWrap(lbIndex + d)]; });
   }
 
