@@ -58,7 +58,7 @@
   const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=6');
 
   const design = [
-    [['richie-souf/2026-09-15-2.webp?v=4', 'richie-souf/2026-09-15-1.webp?v=4'], 1],
+    [['richie-souf/2026-09-15-2.webp?v=5', 'richie-souf/2026-09-15-1.webp?v=5'], 1],
     ['roxie/2026-08-30.webp?v=4', 1],
     ['2-20-03/2026-02-20.jpg', 1],
     ['sneak/2026-02-11.jpg', 1],
