@@ -795,29 +795,121 @@
   function loadImage(img, done, src) {
     img.addEventListener('load', () => afterSectionEnter(img, () => img.classList.add('loaded')), { once: true });
     onLoad(img, done);
+    // Safari can leave a big image blank if it's still decoding as it fades in.
+    if (softens) img.decoding = 'sync';
     img.src = src;
   }
 
-  // The small file is 480 pixels, so anything shown bigger than that needs the full one.
-  const fileFor = (img, file) => (img.offsetWidth * devicePixelRatio > 480 ? 'design/' : 'design/small/') + file + '.webp';
+  // Safari often draws a big image soft when it shrinks it to fit the page. There, each
+  // image is drawn from its full file at the exact pixels it fills on screen, which stays
+  // sharp. Gives back the file itself in other browsers, or when there is nothing to shrink.
+  const softens = CSS.supports('font', '-apple-system-body');
+  function sharpen(src, box, pad, timeout) {
+    return new Promise(resolve => {
+      const full = new Image();
+      onLoad(full, async () => {
+        try {
+          const [w, h] = [full.naturalWidth, full.naturalHeight];
+          const [boxW, boxH] = [box.width, box.height].map(size => Math.ceil(size * devicePixelRatio - 0.01));
+          const scale = Math.min(boxW / w, boxH / h);
+          if (!softens || !w || !boxW || !boxH || scale >= 1) return resolve(src);
+          await full.decode();
+          const [drawW, drawH] = [w, h].map(size => Math.max(1, Math.round(size * scale)));
+          const canvas = document.createElement('canvas');
+          canvas.width = pad ? boxW : drawW;
+          canvas.height = pad ? boxH : drawH;
+          // Drawn in software, which shrinks smoothly. The graphics chip leaves jagged edges.
+          const pen = canvas.getContext('2d', { willReadFrequently: true });
+          pen.imageSmoothingQuality = 'high';
+          pen.drawImage(full, Math.round((canvas.width - drawW) / 2), Math.round((canvas.height - drawH) / 2), drawW, drawH);
+          const blob = await new Promise(done => canvas.toBlob(done));
+          const url = URL.createObjectURL(blob);
+          const ready = new Image();
+          ready.src = url;
+          await ready.decode();
+          resolve(url);
+        } catch {
+          resolve(src);
+        }
+      }, timeout);
+      full.src = src;
+    });
+  }
 
-  // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
-  function swapIn(img, file) {
-    const pre = new Image();
-    pre.onload = () => {
-      if (img.dataset.src !== 'design/' + file + '.webp') return;
-      img.src = pre.src;
-    };
-    pre.src = fileFor(img, file);
+  // A drawn copy is shown pixel for pixel, so it isn't scaled again.
+  function putImage(img, url) {
+    const old = img.drawnUrl;
+    const copy = url.startsWith('blob:');
+    img.drawnUrl = copy ? url : '';
+    img.style.objectFit = copy ? 'none' : '';
+    if (copy) {
+      img.srcset = url + ' ' + devicePixelRatio + 'x';
+    } else {
+      img.removeAttribute('srcset');
+      img.src = url;
+    }
+    if (old && old !== url) URL.revokeObjectURL(old);
+  }
+
+  // The whole pixels an image covers on the page.
+  function pixelBox(img) {
+    const { left, right, top, bottom } = img.getBoundingClientRect();
+    const snap = edge => Math.round(edge * devicePixelRatio) / devicePixelRatio;
+    return { width: snap(right) - snap(left), height: snap(bottom + scrollY) - snap(top + scrollY) };
+  }
+
+  // The small file is 480 pixels, so anything shown bigger than that needs the full one.
+  // Drawing always starts from the full one.
+  const fileFor = img => {
+    if (softens || img.offsetWidth * devicePixelRatio > 480) return img.dataset.src;
+    return img.dataset.src.replace('design/', 'design/small/');
+  };
+
+  const drawn = new Map();
+  const drawKey = (img, box) => [fileFor(img), box.width, box.height, devicePixelRatio].join(' ');
+
+  // Gets a design ready out of sight, then shows it, unless its square has moved on by then.
+  function showImage(img) {
+    const box = pixelBox(img);
+    const key = drawKey(img, box);
+    drawn.set(img, key);
+    sharpen(fileFor(img), box, true).then(url => {
+      if (drawn.get(img) === key) putImage(img, url);
+      else if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+    });
+  }
+
+  function refresh(img) {
+    const box = pixelBox(img);
+    if (!box.width || !box.height) return;
+    if (drawKey(img, box) !== drawn.get(img)) showImage(img);
+    else if (img.drawnUrl) img.style.objectFit = 'none';
   }
 
   // Designs load in the background while their tab is hidden and has no size yet,
-  // so each one picks its sharp file when it is about to scroll into view.
+  // so each one gets its sharp version when it is about to scroll into view.
+  const near = new Set();
   const sharpener = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    const file = target.dataset.src.slice('design/'.length, -'.webp'.length);
-    if (!target.src.endsWith('/' + fileFor(target, file))) swapIn(target, file);
+    if (!isIntersecting) return near.delete(target);
+    near.add(target);
+    refresh(target);
   }), { rootMargin: '200% 0px' });
+
+  // Draws designs again when they change size on the page. Those further away wait
+  // until they are about to scroll into view.
+  let redrawTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(redrawTimer);
+    // Until then, the old copies stretch to fit.
+    drawn.forEach((key, img) => {
+      const box = pixelBox(img);
+      if (box.width && img.drawnUrl) img.style.objectFit = drawKey(img, box) === key ? 'none' : '';
+    });
+    redrawTimer = setTimeout(() => {
+      near.forEach(refresh);
+      if (lbIsOpen()) lbShow();
+    }, 200);
+  });
 
   let lastSet = null;
 
@@ -886,7 +978,7 @@
           btn.className = 'set-btn';
           btn.innerHTML = document.getElementById(arrow).innerHTML;
           btn.setAttribute('aria-label', spoken + ' design in this set');
-          const warmUp = () => { new Image().src = fileFor(img, files[step(by)]); };
+          const warmUp = () => { new Image().src = fileFor({ offsetWidth: img.offsetWidth, dataset: { src: 'design/' + files[step(by)] + '.webp' } }); };
           btn.addEventListener('pointerenter', warmUp);
           btn.addEventListener('click', () => {
             at = step(by);
@@ -894,7 +986,7 @@
             img.dataset.index = start + at;
             img.dataset.src = 'design/' + files[at] + '.webp';
             show();
-            swapIn(img, files[at]);
+            showImage(img);
             warmUp();
           });
           return btn;
@@ -962,6 +1054,7 @@
 
   const lightbox = document.getElementById('lightbox');
   const lbImg = new Image();
+  if (softens) lbImg.decoding = 'sync';
   const lbPrev = document.getElementById('lb-prev');
   const lbNext = document.getElementById('lb-next');
   lbImg.alt = '';
@@ -989,14 +1082,14 @@
   function lbShow(then) {
     const token = ++lbToken;
     const src = lbList[lbIndex];
-    const pre = new Image();
-    onLoad(pre, () => {
-      if (token !== lbToken) return;
-      lbImg.src = src;
+    // The same room the image is given in the stylesheet.
+    const room = { width: innerWidth * 0.8, height: innerHeight * 0.9 };
+    sharpen(src, room, false, 8000).then(url => {
+      if (token !== lbToken) return url.startsWith('blob:') && URL.revokeObjectURL(url);
+      putImage(lbImg, url);
       lbImg.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
       if (then) then();
-    }, 8000);
-    pre.src = src;
+    });
     [-1, 1].forEach(d => { new Image().src = lbList[lbWrap(lbIndex + d)]; });
   }
 
