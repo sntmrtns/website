@@ -55,7 +55,7 @@
   ];
 
   // One ad in several colours shares a square, starting with the first colour.
-  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=4');
+  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=5');
 
   const design = [
     [['richie-souf/2026-09-15-2.webp?v=4', 'richie-souf/2026-09-15-1.webp?v=4'], 1],
