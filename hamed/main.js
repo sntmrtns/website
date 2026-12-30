@@ -376,26 +376,107 @@
     return img;
   }
 
+  // Safari often draws a big image soft when it shrinks it to fit the page. There, each
+  // image is drawn from its full file at the exact pixels it fills on screen, which stays
+  // sharp. Gives back the file itself in other browsers, or when there is nothing to shrink.
+  const softens = CSS.supports('font', '-apple-system-body');
+  function sharpen(src, box, cover, timeout) {
+    return new Promise(resolve => {
+      const full = new Image();
+      onLoad(full, async () => {
+        try {
+          const [w, h] = [full.naturalWidth, full.naturalHeight];
+          const [boxW, boxH] = [box.width, box.height].map(size => Math.ceil(size * devicePixelRatio - 0.01));
+          const scale = (cover ? Math.max : Math.min)(boxW / w, boxH / h);
+          if (!softens || !w || !boxW || !boxH || scale >= 1) return resolve(src);
+          await full.decode();
+          const [drawW, drawH] = [w, h].map(size => Math.max(1, (cover ? Math.ceil : Math.round)(size * scale - 0.01)));
+          const canvas = document.createElement('canvas');
+          canvas.width = cover ? boxW : drawW;
+          canvas.height = cover ? boxH : drawH;
+          // Drawn in software, which shrinks smoothly. The graphics chip leaves jagged edges.
+          const pen = canvas.getContext('2d', { willReadFrequently: true });
+          pen.imageSmoothingQuality = 'high';
+          pen.drawImage(full, Math.round((canvas.width - drawW) / 2), Math.round((canvas.height - drawH) / 2), drawW, drawH);
+          const blob = await new Promise(done => canvas.toBlob(done));
+          const url = URL.createObjectURL(blob);
+          const ready = new Image();
+          ready.src = url;
+          await ready.decode();
+          resolve(url);
+        } catch {
+          resolve(src);
+        }
+      }, timeout);
+      full.src = src;
+    });
+  }
+
+  // A drawn copy is shown pixel for pixel, so it isn't scaled again.
+  function putImage(img, url) {
+    const old = img.drawnUrl;
+    const copy = url.startsWith('blob:');
+    img.drawnUrl = copy ? url : '';
+    img.style.objectFit = copy ? 'none' : '';
+    if (copy) {
+      img.srcset = url + ' ' + devicePixelRatio + 'x';
+    } else {
+      img.removeAttribute('srcset');
+      img.src = url;
+    }
+    if (old && old !== url) URL.revokeObjectURL(old);
+  }
+
+  // The whole pixels an image covers on the page.
+  function pixelBox(img) {
+    const { left, right, top, bottom } = img.getBoundingClientRect();
+    const snap = edge => Math.round(edge * devicePixelRatio) / devicePixelRatio;
+    return { width: snap(right) - snap(left), height: snap(bottom + scrollY) - snap(top + scrollY) };
+  }
+
+  const drawn = new Map();
+  const drawKey = (img, box) => [img.dataset.src, box.width, box.height, devicePixelRatio].join(' ');
+
+  // Gets an image ready out of sight, then shows it, unless its square has moved on by then.
+  function showImage(img) {
+    const box = pixelBox(img);
+    const key = drawKey(img, box);
+    drawn.set(img, key);
+    sharpen(img.dataset.src, box, true).then(url => {
+      if (drawn.get(img) === key) putImage(img, url);
+      else if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+    });
+  }
+
+  // Draws images again when they change size on the page.
+  let redrawTimer;
+  function redraw() {
+    clearTimeout(redrawTimer);
+    // Until then, the old copies stretch to fit.
+    drawn.forEach((key, img) => {
+      const box = pixelBox(img);
+      if (box.width && img.drawnUrl) img.style.objectFit = drawKey(img, box) === key ? 'none' : '';
+    });
+    redrawTimer = setTimeout(() => {
+      drawn.forEach((key, img) => {
+        const box = pixelBox(img);
+        if (!box.width || !box.height) return;
+        if (drawKey(img, box) !== key) showImage(img);
+        else if (img.drawnUrl) img.style.objectFit = 'none';
+      });
+      if (lbIsOpen()) lbShow();
+    }, 200);
+  }
+  const sizeWatch = softens && new ResizeObserver(redraw);
+  if (softens) window.addEventListener('resize', redraw);
+
   function loadImage(img, done) {
     img.addEventListener('load', () => afterSectionEnter(img, () => img.classList.add('loaded')), { once: true });
     onLoad(img, done);
-    img.src = img.dataset.src;
-  }
-
-  // Puts one image over another with a very quick fade, then takes the old one away.
-  // Safari draws a big image soft when it's swapped into an image already on the page,
-  // or added without a fade, so each one gets an element of its own and fades in.
-  function fadeOver(old, next) {
-    next.style.opacity = 0;
-    next.style.transition = 'opacity 50ms';
-    old.after(next);
-    next.getBoundingClientRect();
-    next.style.opacity = '';
-    setTimeout(() => {
-      if (old === document.activeElement) next.focus({ preventScroll: true });
-      old.remove();
-      next.style.transition = '';
-    }, 100);
+    // Safari can leave a big image blank if it's still decoding as it fades in.
+    if (softens) img.decoding = 'sync';
+    showImage(img);
+    if (sizeWatch) sizeWatch.observe(img);
   }
 
   let lastSet = null;
@@ -404,18 +485,6 @@
   // between the same arrows the full-screen view uses.
   function makeSet(cell, img, files, label) {
     img.setFiles = files;
-    // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
-    const swapIn = src => {
-      const next = img.cloneNode();
-      next.onload = () => {
-        if (img.dataset.src !== src) return;
-        next.setFiles = files;
-        img.setFiles = [];
-        fadeOver(img, next);
-        img = next;
-      };
-      next.src = src;
-    };
     const caption = document.createElement('div');
     caption.className = 'set-caption';
     const count = document.createElement('span');
@@ -440,7 +509,7 @@
         lastSet = cell;
         img.dataset.src = files[at];
         show();
-        swapIn(files[at]);
+        showImage(img);
         warmUp();
       });
       return btn;
@@ -626,7 +695,8 @@
   syncSections();
 
   const lightbox = document.getElementById('lightbox');
-  let lbImg = new Image();
+  const lbImg = new Image();
+  if (softens) lbImg.decoding = 'sync';
   const lbPrev = document.getElementById('lb-prev');
   const lbNext = document.getElementById('lb-next');
   lbImg.alt = '';
@@ -654,16 +724,14 @@
   function lbShow(then) {
     const token = ++lbToken;
     const src = lbList[lbIndex];
-    const next = new Image();
-    next.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
-    onLoad(next, () => {
-      if (token !== lbToken) return;
-      if (lbIsOpen()) fadeOver(lbImg, next);
-      else lbImg.replaceWith(next);
-      lbImg = next;
+    // The same room the image is given in the stylesheet.
+    const room = { width: innerWidth * 0.8, height: innerHeight * 0.9 };
+    sharpen(src, room, false, 8000).then(url => {
+      if (token !== lbToken) return url.startsWith('blob:') && URL.revokeObjectURL(url);
+      putImage(lbImg, url);
+      lbImg.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
       if (then) then();
-    }, 8000);
-    next.src = src;
+    });
     [-1, 1].forEach(d => { new Image().src = lbList[lbWrap(lbIndex + d)]; });
   }
 
