@@ -58,25 +58,25 @@
   const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=4');
 
   const design = [
-    [['richie-souf/2026-09-15-2.webp?v=3', 'richie-souf/2026-09-15-1.webp?v=3'], 1],
-    ['roxie/2026-08-30.webp?v=3', 1],
-    ['2-20-03/2026-02-20.webp?v=3', 1],
-    ['sneak/2026-02-11.webp?v=3', 1],
-    ['not-a-human/2026-01-16-2.webp?v=3', 1],
-    ['not-a-human/2026-01-16-1.webp?v=3', 1],
-    [['2-20-03/2025-12-12.webp?v=3', '2-20-03/2025-12-12-photo.webp?v=3', '2-20-03/2025-12-12-negative.webp?v=3'], 1],
-    ['not-a-human/2025-07-17.webp?v=3', 1],
-    ['sneak/2025-03-25-2.webp?v=3', 1],
-    ['sneak/2025-03-18.webp?v=3', 1],
+    [['richie-souf/2026-09-15-2.webp?v=4', 'richie-souf/2026-09-15-1.webp?v=4'], 1],
+    ['roxie/2026-08-30.webp?v=4', 1],
+    ['2-20-03/2026-02-20.jpg', 1],
+    ['sneak/2026-02-11.jpg', 1],
+    ['not-a-human/2026-01-16-2.png', 1],
+    ['not-a-human/2026-01-16-1.png', 1],
+    [['2-20-03/2025-12-12.webp?v=4', '2-20-03/2025-12-12-photo.webp?v=4', '2-20-03/2025-12-12-negative.webp?v=4'], 1],
+    ['not-a-human/2025-07-17.png', 1],
+    ['sneak/2025-03-25-2.jpg', 1],
+    ['sneak/2025-03-18.jpg', 1],
     [soufpaw('collar-closeup', 'tan', 'olive', 'black', 'grey'), 1],
     [soufpaw('collar-dog', 'grey', 'olive', 'tan', 'black'), 1],
     [soufpaw('collar-split', 'tan', 'olive', 'black', 'grey'), 1],
     [soufpaw('leash-closeup', 'black', 'olive', 'tan', 'grey'), 1],
     [soufpaw('leash-dog', 'olive', 'tan', 'black', 'grey'), 1],
     [soufpaw('leash-split', 'black', 'olive', 'tan', 'grey'), 1],
-    [['2-20-03/2024-02-22-2.webp?v=3', '2-20-03/2024-02-22-1.webp?v=3', '2-20-03/2024-07-01.webp?v=3', '2-20-03/2024-07-31.webp?v=3'], 1],
-    [['2-20-03/2023-11-11.webp?v=3', '2-20-03/2023-11-10.webp?v=3'], 1],
-    ['2-20-03/2023-11-02.webp?v=3', 1],
+    [['2-20-03/2024-02-22-2.webp?v=4', '2-20-03/2024-02-22-1.webp?v=4', '2-20-03/2024-07-01.webp?v=4', '2-20-03/2024-07-31.webp?v=4'], 1],
+    [['2-20-03/2023-11-11.webp?v=4', '2-20-03/2023-11-10.webp?v=4'], 1],
+    ['2-20-03/2023-11-02.jpg', 1],
   ];
 
   const music = {
@@ -376,32 +376,18 @@
     return img;
   }
 
-  function loadImage(img, done, src) {
+  function loadImage(img, done) {
     img.addEventListener('load', () => afterSectionEnter(img, () => img.classList.add('loaded')), { once: true });
     onLoad(img, done);
-    img.src = src;
+    img.src = img.dataset.src;
   }
-
-  // The collar ads are always shown from their original files, so they have no small ones.
-  const smallFile = src => src.includes('/collar-') ? src : src.replace('design/', 'design/small/');
-
-  // The small file is 480 pixels, so anything shown bigger than that needs the full one.
-  const fileFor = (img, src) => img.offsetWidth * devicePixelRatio > 480 ? src : smallFile(src);
 
   // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
   function swapIn(img, src) {
     const pre = new Image();
     pre.onload = () => { if (img.dataset.src === src) img.src = pre.src; };
-    pre.src = fileFor(img, src);
+    pre.src = src;
   }
-
-  // Designs load in the background while their tab is hidden and has no size yet,
-  // so each one picks its sharp file when it is about to scroll into view.
-  const sharpener = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    const { src } = target.dataset;
-    if (!target.src.endsWith('/' + fileFor(target, src))) swapIn(target, src);
-  }), { rootMargin: '200% 0px' });
 
   let lastSet = null;
 
@@ -426,7 +412,7 @@
       btn.className = 'set-btn';
       btn.innerHTML = document.getElementById(arrow).innerHTML;
       btn.setAttribute('aria-label', spoken + ' design in this set');
-      const warmUp = () => { new Image().src = fileFor(img, files[step(by)]); };
+      const warmUp = () => { new Image().src = files[step(by)]; };
       btn.addEventListener('pointerenter', warmUp);
       btn.addEventListener('click', () => {
         at = step(by);
@@ -486,8 +472,7 @@
         rowEl.appendChild(cell);
         queueLoad(section, 'image', done => {
           rowEl.style.display = '';
-          if (section === 'design') img.addEventListener('load', () => sharpener.observe(img), { once: true });
-          loadImage(img, done, section === 'design' ? smallFile(files[0]) : files[0]);
+          loadImage(img, done);
         });
       });
       if (missing) {
