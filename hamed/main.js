@@ -54,8 +54,11 @@
     ['DSC04300.webp', 4 / 5], ['DSC03885.webp', 4 / 5], ['DSC04340-2.webp', 4 / 5],
   ];
 
+  // One ad in several colours shares a square, starting with the first colour.
+  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp');
+
   const design = [
-    ['richie-souf/2026-09-15-2.webp', 1],
+    [['richie-souf/2026-09-15-2.webp', 'richie-souf/2026-09-15-1.webp'], 1],
     ['roxie/2026-08-30.webp', 1],
     ['2-20-03/2026-02-20.webp', 1],
     ['sneak/2026-02-11.webp', 1],
@@ -65,12 +68,12 @@
     ['not-a-human/2025-07-17.webp', 1],
     ['sneak/2025-03-25-2.webp', 1],
     ['sneak/2025-03-18.webp', 1],
-    ['soufpaw/collar-closeup-tan.webp', 1],
-    ['soufpaw/collar-dog-grey.webp', 1],
-    ['soufpaw/collar-split-tan.webp', 1],
-    ['soufpaw/leash-closeup-black.webp', 1],
-    ['soufpaw/leash-dog-olive.webp', 1],
-    ['soufpaw/leash-split-black.webp', 1],
+    [soufpaw('collar-closeup', 'tan', 'olive', 'black', 'grey'), 1],
+    [soufpaw('collar-dog', 'grey', 'olive', 'tan', 'black'), 1],
+    [soufpaw('collar-split', 'tan', 'olive', 'black', 'grey'), 1],
+    [soufpaw('leash-closeup', 'black', 'olive', 'tan', 'grey'), 1],
+    [soufpaw('leash-dog', 'olive', 'tan', 'black', 'grey'), 1],
+    [soufpaw('leash-split', 'black', 'olive', 'tan', 'grey'), 1],
     ['2-20-03/2024-02-22-2.webp', 1],
     ['2-20-03/2023-11-11.webp', 1],
     ['2-20-03/2023-11-02.webp', 1],
@@ -379,6 +382,64 @@
     img.src = img.dataset.src;
   }
 
+  let lastSet = null;
+
+  // A set shows one image at a time, with its place in the set underneath,
+  // between the same arrows the full-screen view uses.
+  function makeSet(cell, img, files, label) {
+    img.setFiles = files;
+    const caption = document.createElement('div');
+    caption.className = 'set-caption';
+    const count = document.createElement('span');
+    let at = 0;
+    const step = by => (at + by + files.length) % files.length;
+    const show = () => {
+      count.textContent = (at + 1) + ' / ' + files.length;
+      img.alt = label + ', design ' + (at + 1) + ' of ' + files.length;
+    };
+    show();
+    const [back, next] = [['lb-prev', 'Previous', -1], ['lb-next', 'Next', 1]].map(([arrow, spoken, by]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.tabIndex = -1;
+      btn.className = 'set-btn';
+      btn.innerHTML = document.getElementById(arrow).innerHTML;
+      btn.setAttribute('aria-label', spoken + ' design in this set');
+      const warmUp = () => { new Image().src = files[step(by)]; };
+      btn.addEventListener('pointerenter', warmUp);
+      btn.addEventListener('click', () => {
+        at = step(by);
+        lastSet = cell;
+        const src = img.dataset.src = files[at];
+        show();
+        // Loads out of sight, then swaps in, unless the set has moved on by then.
+        const pre = new Image();
+        pre.onload = () => { if (img.dataset.src === src) img.src = src; };
+        pre.src = src;
+        warmUp();
+      });
+      return btn;
+    });
+    caption.append(back, count, next);
+    cell.appendChild(caption);
+
+    // Swiping sideways steps the set, as in the full-screen view. Up and down still scrolls the page.
+    cell.classList.add('set');
+    let from = null;
+    cell.addEventListener('touchstart', e => {
+      const zoomed = window.visualViewport && visualViewport.scale > 1.01;
+      from = e.touches.length === 1 && !zoomed ? e.touches[0] : null;
+    }, { passive: true });
+    cell.addEventListener('touchcancel', () => { from = null; }, { passive: true });
+    cell.addEventListener('touchend', e => {
+      if (!from) return;
+      const dx = e.changedTouches[0].clientX - from.clientX;
+      const dy = e.changedTouches[0].clientY - from.clientY;
+      from = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : back).click();
+    }, { passive: true });
+  }
+
   function buildRows(box, items, section, dir, label, reverse) {
     const rows = [];
     for (let i = 0; i < items.length; i += ROW_SIZE) rows.push(items.slice(i, i + ROW_SIZE));
@@ -396,8 +457,14 @@
       row.forEach(([name, ratio]) => {
         const cell = document.createElement('div');
         cell.style.flex = ratio;
-        const img = zoomableImage(dir + name, label + ' ' + ++n + ' of ' + items.length);
+        const files = [].concat(name).map(file => dir + file);
+        const alt = label + ' ' + ++n + ' of ' + items.length;
+        const img = zoomableImage(files[0], alt);
         cell.appendChild(img);
+        if (files.length > 1) {
+          makeSet(cell, img, files, alt);
+          rowEl.classList.add('has-set');
+        }
         rowEl.appendChild(cell);
         queueLoad(section, 'image', done => {
           rowEl.style.display = '';
@@ -582,8 +649,8 @@
   function openLightbox(trigger) {
     if (lbBusy) return;
     const imgs = Array.from(trigger.closest('.design, .photos').querySelectorAll('img'));
-    lbList = imgs.map(img => img.dataset.src);
-    lbIndex = imgs.indexOf(trigger);
+    lbList = imgs.flatMap(img => img.setFiles || img.dataset.src);
+    lbIndex = lbList.indexOf(trigger.dataset.src);
     pauseAll();
     const visibility = lbList.length === 1 ? 'hidden' : '';
     [lbPrev, lbNext].forEach(el => { el.style.visibility = visibility; });
@@ -802,6 +869,20 @@
 
   document.addEventListener('mousedown', e => { if (!e.target.closest('video')) e.preventDefault(); });
 
+  // The set the arrow keys step through: the one under the mouse, or else the last one
+  // used if it's still on screen, or else the first one on screen.
+  function setForKeys() {
+    if (current !== 'design') return null;
+    const hovered = document.querySelector('.design .photos-row > :hover');
+    if (hovered) return hovered.matches('.set') ? hovered : null;
+    const onScreen = set => {
+      const { top, height } = set.firstChild.getBoundingClientRect();
+      return height > 0 && top + height / 2 > 0 && top + height / 2 < innerHeight;
+    };
+    if (lastSet && onScreen(lastSet)) return lastSet;
+    return [...document.querySelectorAll('.design .set')].find(onScreen);
+  }
+
   document.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.design img, .photos img')) {
       e.preventDefault();
@@ -810,8 +891,13 @@
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowLeft') lbNav(-1);
       else if (e.key === 'ArrowRight') lbNav(1);
-    } else if (navOpen && e.key === 'Escape') {
-      closeNav();
+    } else if (navOpen) {
+      if (e.key === 'Escape') closeNav();
+    } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !lbBusy && !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)) {
+      const set = setForKeys();
+      if (!set) return;
+      e.preventDefault();
+      set.querySelectorAll('.set-btn')[e.key === 'ArrowLeft' ? 0 : 1].click();
     }
   });
 
