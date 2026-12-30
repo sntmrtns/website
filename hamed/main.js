@@ -55,28 +55,28 @@
   ];
 
   // One ad in several colours shares a square, starting with the first colour.
-  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=2');
+  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=3');
 
   const design = [
-    [['richie-souf/2026-09-15-2.webp?v=2', 'richie-souf/2026-09-15-1.webp'], 1],
-    ['roxie/2026-08-30.webp', 1],
-    ['2-20-03/2026-02-20.webp', 1],
-    ['sneak/2026-02-11.webp', 1],
-    ['not-a-human/2026-01-16-2.webp', 1],
-    ['not-a-human/2026-01-16-1.webp', 1],
-    [['2-20-03/2025-12-12.webp?v=2', '2-20-03/2025-12-12-photo.webp', '2-20-03/2025-12-12-negative.webp?v=2'], 1],
-    ['not-a-human/2025-07-17.webp', 1],
-    ['sneak/2025-03-25-2.webp', 1],
-    ['sneak/2025-03-18.webp', 1],
+    [['richie-souf/2026-09-15-2.webp?v=3', 'richie-souf/2026-09-15-1.webp?v=3'], 1],
+    ['roxie/2026-08-30.webp?v=3', 1],
+    ['2-20-03/2026-02-20.webp?v=3', 1],
+    ['sneak/2026-02-11.webp?v=3', 1],
+    ['not-a-human/2026-01-16-2.webp?v=3', 1],
+    ['not-a-human/2026-01-16-1.webp?v=3', 1],
+    [['2-20-03/2025-12-12.webp?v=3', '2-20-03/2025-12-12-photo.webp?v=3', '2-20-03/2025-12-12-negative.webp?v=3'], 1],
+    ['not-a-human/2025-07-17.webp?v=3', 1],
+    ['sneak/2025-03-25-2.webp?v=3', 1],
+    ['sneak/2025-03-18.webp?v=3', 1],
     [soufpaw('collar-closeup', 'tan', 'olive', 'black', 'grey'), 1],
     [soufpaw('collar-dog', 'grey', 'olive', 'tan', 'black'), 1],
     [soufpaw('collar-split', 'tan', 'olive', 'black', 'grey'), 1],
     [soufpaw('leash-closeup', 'black', 'olive', 'tan', 'grey'), 1],
     [soufpaw('leash-dog', 'olive', 'tan', 'black', 'grey'), 1],
     [soufpaw('leash-split', 'black', 'olive', 'tan', 'grey'), 1],
-    [['2-20-03/2024-02-22-2.webp?v=2', '2-20-03/2024-02-22-1.webp?v=2', '2-20-03/2024-07-01.webp?v=2', '2-20-03/2024-07-31.webp?v=2'], 1],
-    [['2-20-03/2023-11-11.webp?v=2', '2-20-03/2023-11-10.webp?v=2'], 1],
-    ['2-20-03/2023-11-02.webp', 1],
+    [['2-20-03/2024-02-22-2.webp?v=3', '2-20-03/2024-02-22-1.webp?v=3', '2-20-03/2024-07-01.webp?v=3', '2-20-03/2024-07-31.webp?v=3'], 1],
+    [['2-20-03/2023-11-11.webp?v=3', '2-20-03/2023-11-10.webp?v=3'], 1],
+    ['2-20-03/2023-11-02.webp?v=3', 1],
   ];
 
   const music = {
@@ -376,80 +376,29 @@
     return img;
   }
 
-  function loadImage(img, done) {
+  function loadImage(img, done, src) {
     img.addEventListener('load', () => afterSectionEnter(img, () => img.classList.add('loaded')), { once: true });
     onLoad(img, done);
-    img.src = img.dataset.src;
+    img.src = src;
   }
 
-  // Safari turns a big image soft when it shrinks one that was swapped in, so swapped
-  // images are shrunk here first, to the exact pixels they fill. Gives back the file
-  // itself when there is nothing to shrink, and in other browsers, which stay sharp.
-  // Only the latest few copies are kept.
-  const softens = CSS.supports('font', '-apple-system-body');
-  const shrunk = new Map();
-  function shrink(src, box, cover) {
-    const key = [src, box.width, box.height, devicePixelRatio].join(' ');
-    if (shrunk.has(key)) return shrunk.get(key);
-    const made = new Promise(resolve => {
-      const pre = new Image();
-      onLoad(pre, () => {
-        const [w, h] = [pre.naturalWidth, pre.naturalHeight];
-        const [boxW, boxH] = [box.width, box.height].map(size => Math.round(size * devicePixelRatio));
-        const scale = (cover ? Math.max : Math.min)(boxW / w, boxH / h);
-        if (!softens || !w || !boxW || !boxH || scale >= 1) return resolve(src);
-        const canvas = document.createElement('canvas');
-        canvas.width = cover ? boxW : Math.round(w * scale);
-        canvas.height = cover ? boxH : Math.round(h * scale);
-        const pen = canvas.getContext('2d');
-        if (!pen) return resolve(src);
-        pen.imageSmoothingQuality = 'high';
-        const [drawW, drawH] = cover ? [w * scale, h * scale] : [canvas.width, canvas.height];
-        pen.drawImage(pre, (canvas.width - drawW) / 2, (canvas.height - drawH) / 2, drawW, drawH);
-        canvas.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : src));
-      }, 8000);
-      pre.src = src;
-    });
-    shrunk.set(key, made);
-    if (shrunk.size > 16) {
-      const [oldest, copy] = shrunk.entries().next().value;
-      shrunk.delete(oldest);
-      copy.then(url => { if (url.startsWith('blob:')) URL.revokeObjectURL(url); });
-    }
-    return made;
+  // The small file is 480 pixels, so anything shown bigger than that needs the full one.
+  const fileFor = (img, src) => img.offsetWidth * devicePixelRatio > 480 ? src : src.replace('design/', 'design/small/');
+
+  // Loads a design out of sight, then swaps it in, unless the square has moved on by then.
+  function swapIn(img, src) {
+    const pre = new Image();
+    pre.onload = () => { if (img.dataset.src === src) img.src = pre.src; };
+    pre.src = fileFor(img, src);
   }
 
-  // The whole pixels an image covers on the page.
-  function pixelBox(img) {
-    const { left, right, top, bottom } = img.getBoundingClientRect();
-    const snap = edge => Math.round(edge * devicePixelRatio) / devicePixelRatio;
-    return { width: snap(right) - snap(left), height: snap(bottom + scrollY) - snap(top + scrollY) };
-  }
-
-  let resizeTimer;
-  const swapped = new Map();
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      // A phone's address bar coming and going resizes the page but not the images.
-      swapped.forEach((size, img) => {
-        const box = pixelBox(img);
-        if (box.width && box.width + ' ' + box.height !== size) swapIn(img);
-      });
-      if (lightbox.classList.contains('lb-open')) lbShow();
-    }, 200);
-  });
-
-  // Gets a set's image ready out of sight, then swaps it in, unless the set has moved on by then.
-  function swapIn(img) {
-    const src = img.dataset.src;
-    const box = pixelBox(img);
-    const size = box.width + ' ' + box.height;
-    swapped.set(img, size);
-    shrink(src, box, true).then(url => {
-      if (img.dataset.src === src && swapped.get(img) === size) img.src = url;
-    });
-  }
+  // Designs load in the background while their tab is hidden and has no size yet,
+  // so each one picks its sharp file when it is about to scroll into view.
+  const sharpener = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    const { src } = target.dataset;
+    if (!target.src.endsWith('/' + fileFor(target, src))) swapIn(target, src);
+  }), { rootMargin: '200% 0px' });
 
   let lastSet = null;
 
@@ -474,14 +423,14 @@
       btn.className = 'set-btn';
       btn.innerHTML = document.getElementById(arrow).innerHTML;
       btn.setAttribute('aria-label', spoken + ' design in this set');
-      const warmUp = () => { shrink(files[step(by)], pixelBox(img), true); };
+      const warmUp = () => { new Image().src = fileFor(img, files[step(by)]); };
       btn.addEventListener('pointerenter', warmUp);
       btn.addEventListener('click', () => {
         at = step(by);
         lastSet = cell;
         img.dataset.src = files[at];
         show();
-        swapIn(img);
+        swapIn(img, files[at]);
         warmUp();
       });
       return btn;
@@ -534,7 +483,8 @@
         rowEl.appendChild(cell);
         queueLoad(section, 'image', done => {
           rowEl.style.display = '';
-          loadImage(img, done);
+          if (section === 'design') img.addEventListener('load', () => sharpener.observe(img), { once: true });
+          loadImage(img, done, section === 'design' ? files[0].replace('design/', 'design/small/') : files[0]);
         });
       });
       if (missing) {
@@ -695,17 +645,15 @@
   function lbShow(then) {
     const token = ++lbToken;
     const src = lbList[lbIndex];
-    // The same room the image is given in the stylesheet.
-    const room = { width: innerWidth * 0.8, height: Math.round(innerHeight * 0.9) };
-    shrink(src, room).then(url => {
+    const pre = new Image();
+    onLoad(pre, () => {
       if (token !== lbToken) return;
-      // The tiny pixelated designs are meant to be seen large.
-      lbImg.onload = () => { lbImg.style.objectFit = url === src && lbImg.naturalWidth < 200 ? 'contain' : ''; };
-      lbImg.src = url;
+      lbImg.src = src;
       lbImg.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
       if (then) then();
-    });
-    [-1, 1].forEach(d => { shrink(lbList[lbWrap(lbIndex + d)], room); });
+    }, 8000);
+    pre.src = src;
+    [-1, 1].forEach(d => { new Image().src = lbList[lbWrap(lbIndex + d)]; });
   }
 
   function lbNav(dir) {
