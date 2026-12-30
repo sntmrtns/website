@@ -633,6 +633,8 @@
     onLoad(pre, () => {
       if (token !== lbToken) return;
       lbImg.src = src;
+      // The tiny pixelated designs are meant to be seen large.
+      lbImg.style.objectFit = pre.naturalWidth < 200 ? 'contain' : '';
       lbImg.alt = 'Image ' + (lbIndex + 1) + ' of ' + lbList.length;
       if (then) then();
     }, 8000);
