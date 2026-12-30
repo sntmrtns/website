@@ -54,8 +54,8 @@
     ['DSC04300.webp', 4 / 5], ['DSC03885.webp', 4 / 5], ['DSC04340-2.webp', 4 / 5],
   ];
 
-  // One ad in several colours shares a square, starting with the first colour.
-  const soufpaw = (ad, ...colours) => colours.map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=6');
+  // One ad in several colours shares a square, always in this order.
+  const soufpaw = ad => ['grey', 'black', 'olive', 'tan'].map(colour => 'soufpaw/' + ad + '-' + colour + '.webp?v=6');
 
   const design = [
     [['richie-souf/2026-09-15-2.webp?v=5', 'richie-souf/2026-09-15-1.webp?v=5'], 1],
@@ -68,12 +68,12 @@
     ['not-a-human/2025-07-17.png', 1],
     [['sneak/2025-03-25-1.jpg?v=2', 'sneak/2025-03-25-2.jpg?v=2'], 1],
     ['sneak/2025-03-18.jpg?v=2', 1],
-    [soufpaw('collar-closeup', 'tan', 'olive', 'black', 'grey'), 1],
-    [soufpaw('collar-dog', 'grey', 'olive', 'tan', 'black'), 1],
-    [soufpaw('collar-split', 'tan', 'olive', 'black', 'grey'), 1],
-    [soufpaw('leash-closeup', 'black', 'olive', 'tan', 'grey'), 1],
-    [soufpaw('leash-dog', 'olive', 'tan', 'black', 'grey'), 1],
-    [soufpaw('leash-split', 'black', 'olive', 'tan', 'grey'), 1],
+    [soufpaw('collar-closeup'), 1],
+    [soufpaw('collar-dog'), 1],
+    [soufpaw('collar-split'), 1],
+    [soufpaw('leash-closeup'), 1],
+    [soufpaw('leash-dog'), 1],
+    [soufpaw('leash-split'), 1],
     [['2-20-03/2024-02-22-2.png?v=5', '2-20-03/2024-02-22-1.png?v=5', '2-20-03/2024-07-01.png?v=5', '2-20-03/2024-07-31.png?v=5'], 1],
     [['2-20-03/2023-11-11.png?v=5', '2-20-03/2023-11-10.png?v=5'], 1],
     ['2-20-03/2023-11-02.webp?v=5', 1],
